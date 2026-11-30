@@ -1,8 +1,16 @@
+# Artefactos generados (fuentes en website/docs/ y .storybook/)
 dist/
 storybook-static/
+# salida estática de Docusaurus (no es documentación fuente)
+website/build/
+# caché y archivos generados por Docusaurus
+website/.docusaurus/
 coverage/
 playwright-report/
 test-results/
+# Baselines visuales: contrato local regenerable con `pnpm test:visual --update-snapshots`.
+# No se versionan por decisión del DS Owner; un checkout limpio debe regenerarlas.
+e2e/visual/snapshots/
 .playwright-artifacts-*/
 *.log
 *.d.ts.map
