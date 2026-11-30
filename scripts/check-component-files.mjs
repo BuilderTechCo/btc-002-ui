@@ -8,10 +8,10 @@
  * - <nombre>.stories.tsx
  */
 
-import { readdirSync } from "fs";
-import { join } from "path";
+import { readdirSync } from 'fs';
+import { join } from 'path';
 
-const componentsDir = join(process.cwd(), "src", "components");
+const componentsDir = join(process.cwd(), 'src', 'components');
 
 function checkComponents() {
   let hasErrors = false;
@@ -29,7 +29,7 @@ function checkComponents() {
     const files = readdirSync(componentPath);
 
     // Check index.ts
-    if (!files.includes("index.ts")) {
+    if (!files.includes('index.ts')) {
       errors.push(`${component}: falta index.ts`);
       hasErrors = true;
       continue;
@@ -63,14 +63,14 @@ function checkComponents() {
   }
 
   if (hasErrors) {
-    console.error("\n❌ Errores encontrados:");
+    console.error('\n❌ Errores encontrados:');
     for (const error of errors) {
       console.error(`  - ${error}`);
     }
     process.exit(1);
   } else {
     console.warn(
-      "\n✅ check:component-files PASÓ - Todos los componentes tienen los 4 archivos requeridos",
+      '\n✅ check:component-files PASÓ - Todos los componentes tienen los 4 archivos requeridos',
     );
     process.exit(0);
   }

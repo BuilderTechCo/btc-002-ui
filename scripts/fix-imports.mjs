@@ -1,11 +1,11 @@
-import ts from "typescript";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, extname, join, resolve } from "node:path";
+import ts from 'typescript';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 
-const explicitExtensions = new Set([".js", ".mjs", ".cjs", ".json", ".css"]);
+const explicitExtensions = new Set(['.js', '.mjs', '.cjs', '.json', '.css']);
 
 function resolveRelativeSpecifier(specifier, importingFile) {
-  if (!specifier.startsWith("./") && !specifier.startsWith("../")) return null;
+  if (!specifier.startsWith('./') && !specifier.startsWith('../')) return null;
   if (explicitExtensions.has(extname(specifier))) return null;
 
   const resolvedFile = resolve(dirname(importingFile), specifier);
@@ -14,7 +14,7 @@ function resolveRelativeSpecifier(specifier, importingFile) {
     return `${specifier}.js`;
   }
 
-  const indexFile = join(resolvedFile, "index.js");
+  const indexFile = join(resolvedFile, 'index.js');
   if (statSync(indexFile, { throwIfNoEntry: false })?.isFile()) {
     return `${specifier}/index.js`;
   }
@@ -54,19 +54,35 @@ function collectSpecifierLiterals(sourceFile, literals) {
 }
 
 function fixImportsInFile(filePath) {
-  const sourceText = readFileSync(filePath, "utf8");
+  const sourceText = readFileSync(filePath, 'utf8');
   const sourceFile = ts.createSourceFile(
     filePath,
     sourceText,
     ts.ScriptTarget.Latest,
     true,
-    filePath.endsWith(".d.ts") ? ts.ScriptKind.TS : ts.ScriptKind.JS,
+    filePath.endsWith('.d.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS,
   );
   const literals = [];
   collectSpecifierLiterals(sourceFile, literals);
 
   const replacements = literals.flatMap((literal) => {
-    const updatedSpecifier = resolveRelativeSpecifier(literal.text, filePath);
+    let specifier = literal.text;
+
+    // Alias @/ de component-guidelines.md → ruta relativa dentro del dist
+    // compilado (src/<X> compila a dist/<X>). Los consumidores no conocen el
+    // alias; dist/ debe ser resoluble sin configuración adicional.
+    const aliasMatch = specifier.match(/^@\/(.+)$/);
+    if (aliasMatch) {
+      specifier = relative(
+        dirname(filePath),
+        resolve(dirname(filePath), '../..', aliasMatch[1]),
+      )
+        .split(sep)
+        .join('/');
+      if (!specifier.startsWith('.')) specifier = `./${specifier}`;
+    }
+
+    const updatedSpecifier = resolveRelativeSpecifier(specifier, filePath);
     if (!updatedSpecifier) return [];
 
     const start = literal.getStart(sourceFile);
@@ -99,7 +115,7 @@ export function fixImportsInDir(directory) {
       fixImportsInDir(filePath);
     } else if (
       entry.isFile() &&
-      (extname(entry.name) === ".js" || entry.name.endsWith(".d.ts"))
+      (extname(entry.name) === '.js' || entry.name.endsWith('.d.ts'))
     ) {
       fixImportsInFile(filePath);
     }
