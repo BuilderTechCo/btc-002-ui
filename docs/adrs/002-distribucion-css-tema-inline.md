@@ -14,7 +14,7 @@ Tailwind v4 introduce `@theme inline` para definir tokens CSS que se convierten 
 
 ```css
 /* src/styles/globals.css */
-@import "./tokens.css";
+@import './tokens.css';
 
 @theme inline {
   /* Colors */

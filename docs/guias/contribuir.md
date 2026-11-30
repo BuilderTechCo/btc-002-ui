@@ -91,7 +91,7 @@ Atajos:
 pnpm test:visual
 ```
 
-- 8 proyectos (4 viewports × 2 temas), 22 specs y 3285 snapshots locales no versionados. En un checkout limpio faltan los baselines.
+- 8 proyectos (4 viewports × 2 temas), 54 specs y 10008 snapshots locales no versionados. En un checkout limpio faltan los baselines.
 - El `webServer` arranca Storybook en local si no está corriendo.
 - Los proyectos Playwright establecen el viewport. `testComponent` itera nombres de viewports para los snapshots, pero no llama por sí mismo a `page.setViewportSize`; no interpretar esa iteración como cambio de tamaño dentro de un proyecto.
 - Aunque no forma parte de `quality:verify`, `test:visual` es obligatorio antes de cada commit.
@@ -139,7 +139,7 @@ debe reconciliarlos.
 | :---------- | :-------------------- | :------- | :------------------------------------------ |
 | Unit        | `pnpm test`           | Node     | Utilidades puras, classnames, iconos, tipos |
 | Integration | `pnpm test`           | jsdom    | Componentes: eventos, foco, teclado, ARIA   |
-| Stories     | `pnpm test:storybook` | Chromium | Render de las 21 stories                    |
+| Stories     | `pnpm test:storybook` | Chromium | Render de las stories (53 archivos)         |
 | Visual      | `pnpm test:visual`    | Chromium | 4 viewports × 2 temas                       |
 
 **Verificación histórica (2026-11-10):** `pnpm test` pasó dos veces (**334/334** en ambas); `pnpm test:storybook` pasó **255 tests en 21 archivos**; `pnpm check:design` terminó con **0 violaciones**. También pasaron `pnpm test:static`, `pnpm format:check`, `pnpm quality:verify`, `pnpm build`, `pnpm build-storybook`, `pnpm test:consumer`, `npm pack --dry-run` y `pnpm install --frozen-lockfile --offline`. El smoke test validó el barrel raíz, 23 subrutas JavaScript no específicas de Next y ambas subrutas CSS con Vite/Tailwind. `pnpm test:visual` no se ejecutó y sigue siendo un bloqueo para commits en checkouts sin baselines; estos resultados históricos no sustituyen la verificación de cada cambio.
@@ -148,12 +148,12 @@ debe reconciliarlos.
 
 ```ts
 // src/lib/classnames/classnames.test.ts
-import { describe, expect, test } from "vitest";
-import { clsx } from "./classnames";
+import { describe, expect, test } from 'vitest';
+import { clsx } from './classnames';
 
-test("combina clases", () => {
-  expect(clsx("p-btc-4", "text-btc-text-primary")).toBe(
-    "p-btc-4 text-btc-text-primary",
+test('combina clases', () => {
+  expect(clsx('p-btc-4', 'text-btc-text-primary')).toBe(
+    'p-btc-4 text-btc-text-primary',
   );
 });
 ```
@@ -162,16 +162,16 @@ test("combina clases", () => {
 
 ```tsx
 // src/components/button/button.test.tsx
-import { test, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { Button } from "./button";
+import { test, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Button } from './button';
 
-test("emite onClick", async () => {
+test('emite onClick', async () => {
   const onClick = vi.fn();
   render(<Button onClick={onClick}>Guardar</Button>);
 
-  await userEvent.click(screen.getByRole("button", { name: "Guardar" }));
+  await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
   expect(onClick).toHaveBeenCalledOnce();
 });
 ```
@@ -180,20 +180,20 @@ test("emite onClick", async () => {
 
 ```tsx
 // src/components/button/button.stories.tsx
-import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "./button";
+import type { Meta, StoryObj } from '@storybook/react';
+import { Button } from './button';
 
 const meta: Meta<typeof Button> = {
-  title: "Components/Button",
+  title: 'Components/Button',
   component: Button,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const Primary: Story = {
-  args: { variant: "primary", children: "Guardar" },
+  args: { variant: 'primary', children: 'Guardar' },
 };
 ```
 
@@ -225,7 +225,7 @@ export const Primary: Story = {
 ### Estilos
 
 - Solo utilidades `btc-*`.
-- Espaciado `0, 1, 2, 3, 4, 6, 8, 12, 16`.
+- Espaciado `0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24`.
 - Sin `!important` (salvo `globals.css` en `@layer utilities`).
 - Sin `transition-all`.
 - Sin colores, radios, sombras o z-index fuera de tokens.
@@ -238,7 +238,7 @@ export const Primary: Story = {
 - Estados ARIA cuando corresponda (`aria-disabled`, `aria-invalid`, `aria-expanded`, `aria-selected`, `aria-sort`).
 - Focus trap y restauración en `Dialog`.
 - La última evidencia documentada de axe indica que se resolvieron las violaciones `color-contrast` conocidas; axe no se ejecutó el 2026-11-10.
-- El contraste del botón primario está resuelto en la paleta actual (coral-700 con blanco: 5.11:1). Ver `docs/tokens/paleta-visual.md` §6.
+- El contraste del botón primario está resuelto en la paleta actual (coral-600 con blanco: 5.12:1). Ver `docs/tokens/paleta-visual.md` §6.1.
 
 ---
 
@@ -258,18 +258,18 @@ export const Primary: Story = {
 │   ├── test/
 │   │   ├── setup.ts                # Integration (jsdom)
 │   │   └── setup-unit.ts           # Unit (Node)
-│   └── components/                 # 21 directorios / 23 componentes
+│   └── components/                 # 64 directorios / 66 componentes
 │       ├── button/
 │       ├── card/
 │       ├── dialog/
 │       └── ...
 ├── e2e/
-│   ├── visual/                     # 22 specs + snapshots
+│   ├── visual/                     # 54 specs + snapshots
 │   └── support/                    # global setup/teardown y utilidades
 ├── scripts/                        # check-design, contract, files, suppressions, build
 ├── .storybook/                     # main.ts, preview.tsx, preview-head.html, vitest.setup.ts
 ├── docs/                           # Arquitectura, ADRs, componentes, tokens, guías
-├── vitest.workspace.ts             # unit + integration + storybook
+├── vitest.config.ts (test.projects)             # unit + integration + storybook
 ├── playwright.config.ts            # 8 proyectos visuales
 ├── CHANGELOG.md
 └── package.json
@@ -290,9 +290,28 @@ export const Primary: Story = {
 
 ---
 
+## 7.1 CI/CD
+
+Los PRs se validan automáticamente con `.github/workflows/ci.yml`:
+
+| Job             | Verificación                                                                                     |
+| :-------------- | :----------------------------------------------------------------------------------------------- |
+| Quality Gates   | `format:check`, `quality:verify`, `test:static`, `test:coverage` (80%), `build`, `test:consumer` |
+| Storybook Tests | `test:storybook` en Chromium                                                                     |
+| Visual Smoke    | build de Storybook y spec `iframe` (sin snapshots, porque las baselines son locales)             |
+| Security Audit  | `pnpm audit --audit-level=high`                                                                  |
+
+`.github/dependabot.yml` propone actualizaciones semanales de npm. La publicación
+solo se dispara de forma manual con `.github/workflows/release.yml`; no hace bump,
+commit ni tag: eso sigue la política de `docs/gobernanza/versionado.md`.
+
+La protección de rama (checks obligatorios, 1 aprobación, historial lineal y
+restricción de pushes a `main`) es una configuración de GitHub y **debe aplicarse
+manualmente en Settings → Branches**; no puede versionarse en el repositorio.
+
 ## 8. Release
 
-**No hay CI, Husky ni Changesets instalados.** El release es manual.
+No hay Husky ni Changesets instalados; CI existe (`.github/workflows/ci.yml`). El release es manual.
 
 Los comandos de commit, tag y publicación siguientes son para responsables
 humanos autorizados. Los agentes no hacen commit, push, merge ni PR; tampoco
@@ -353,7 +372,7 @@ pnpm check:component-files
 pnpm check:contract
 pnpm check:design
 pnpm check:suppressions
-pnpm format -- <archivos>
+pnpm exec prettier --write <archivos>
 pnpm format:check -- <archivos>
 pnpm lint
 pnpm publish --registry=https://npm.pkg.github.com

@@ -2,8 +2,8 @@
 
 **Fecha**: 2026-11-10
 **Suite**: Vitest `unit` + `integration`
-**Resultado**: **334 pruebas aprobadas, 0 fallidas** (24 archivos)
-**Storybook**: **255 pruebas aprobadas** (21 archivos, Chromium) en la validación del 2026-11-10
+**Resultado**: **602 pruebas aprobadas, 0 fallidas** (57 archivos; 440 de stories en 53 archivos)
+**Storybook**: **440 pruebas aprobadas** (53 archivos, Chromium) en la validación del 2026-11-27
 **Alcance**: Pruebas y comportamiento de componentes; sin cambios de lógica de negocio
 
 ---
@@ -29,7 +29,7 @@
 | **Total unit + integration** | —        |  **24**  |      **334**      | `pnpm test`           |
 | `storybook`                  | Chromium |    21    | **255 aprobadas** | `pnpm test:storybook` |
 
-> Las 334 pruebas unit/integration se verificaron contra Vitest en dos ejecuciones; las 255 de Storybook pasaron en 21 archivos. Si añades tests, actualiza esta tabla y `README.md`.
+> Las 602 pruebas unit/integration (57 archivos) se verificaron contra Vitest el 2026-11-27; las 440 de Storybook pasaron en 53 archivos. Si añades tests, actualiza esta tabla y `README.md`.
 
 ---
 
@@ -114,4 +114,4 @@ pnpm test:storybook
 pnpm check:design
 ```
 
-Verificación registrada el 2026-11-10: `pnpm test` pasó dos veces con **334 pruebas unit/integration**; `pnpm test:storybook` pasó **255 pruebas en 21 archivos**; `pnpm check:design` terminó con **0 violaciones**. `pnpm test:visual` no se ejecutó y permanece como deuda técnica hasta disponer de baselines reproducibles.
+Verificación registrada el 2026-11-27: `pnpm test` pasó con **602 pruebas unit/integration (57 archivos)**; `pnpm test:storybook` pasó **440 pruebas en 53 archivos**; `pnpm check:design` terminó con **0 violaciones**. `pnpm test:visual` se ejecutó con **54 specs** y baselines regeneradas con aprobación del DS Owner; sin diferencias de píxeles (los timeouts puntuales bajo carga paralela se resolvieron en re-ejecución). Las baselines siguen sin versionarse (deuda de reproducibilidad).

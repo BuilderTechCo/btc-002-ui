@@ -34,7 +34,7 @@ El validador `check:design` debe garantizar consistencia visual en el paquete y,
 | :-- | :---------------------- | :--------------------------------------------------------------------------- | :-------- |
 | 1   | `only-btc-color-tokens` | Solo tokens de color `btc-*`; prohíbe paletas Tailwind (`bg-blue-500`, etc.) | Error     |
 | 2   | `only-btc-utilities`    | Solo utilidades `btc-*` para spacing, radius y shadow                        | Error     |
-| 3   | `spacing-scale`         | Espaciado `btc-*` en escala `0,1,2,3,4,6,8,12,16`                            | Error     |
+| 3   | `spacing-scale`         | Espaciado `btc-*` en escala `0,1,2,3,4,5,6,7,8,10,12,16,20,24`               | Error     |
 | 4   | `sizing-scale`          | `w/h/min/max/size-btc-*` en escala definida o Tailwind estándar              | Error     |
 | 5   | `radius-defined`        | Radios `rounded-btc-*` definidos                                             | Error     |
 | 6   | `font-system`           | Solo `font-btc-sans` / `font-btc-mono`                                       | Error     |

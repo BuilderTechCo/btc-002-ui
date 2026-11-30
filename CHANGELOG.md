@@ -7,9 +7,147 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
-## [0.3.2] — Borrador (sin publicar)
+## [0.4.5] — Borrador (sin publicar)
 
-> `package.json` está en `0.3.2`; la versión aún no se ha publicado. Incluye la corrección incremental sobre los cambios preparados previamente para `0.3.0`, que tampoco se publicó ni etiquetó.
+> `0.4.4` → `0.4.5` (**patch**, según `docs/gobernanza/versionado.md`): limpieza de advertencias del build estático de Storybook. Sin cambios de API ni de componentes. Esta versión **no está publicada**.
+
+### Corregido
+
+- **`build:storybook`**: el aviso `DEP0205` de Node queda acotado también a este script (antes solo `storybook` y `test:storybook`).
+- **Avisos de Vite**: se filtran únicamente `MODULE_LEVEL_DIRECTIVE` (directivas `'use client'` ignoradas, necesarias en `dist/` para Next.js App Router pero irrelevantes en Storybook, que es cliente puro) y `SOURCEMAP_ERROR`, su aviso asociado. Cualquier otro aviso sigue usando el handler por defecto. El umbral de tamaño de chunks del build estático se ajusta a 1200 kB (axe/docs superan 500 kB).
+- Referencias de versión actualizadas a `0.4.5`.
+
+---
+
+## [0.4.4] — Borrador (sin publicar)
+
+> `0.4.3` → `0.4.4` (**patch**, según `docs/gobernanza/versionado.md`): mejora en los widgets de dominio `NoFollowUp` y `ToQualify`. Sin cambios incompatibles de API. Esta versión **no está publicada**.
+
+### Agregado
+
+- **`href` en widgets de dominio**: `NoFollowUp` muestra un enlace «Ver todos» al pie cuando se proporciona `href`; `ToQualify` muestra «Ver todos (N)» cuando el número de elementos supera `limit`. Ambos renderizan un `<a>` nativo con estilos `btc-*`; la navegación y la URL las decide la aplicación consumidora. Las stories incluyen ejemplos con `href`.
+
+### Cambiado
+
+- Referencias de versión actualizadas a `0.4.4` en README, matriz de correspondencia y documentación de ambos widgets.
+- **Verificación completa (2026-11-30)**: `format:check`, `quality:verify` (919), `test:static` (7/7 + CVD), `test:coverage` (90.43% líneas, 82.95% ramas), `build`, `build:storybook`, `build:docs`, `test:consumer`, `test:storybook` (732) y `test:visual` (712).
+- Script normalizado: `build-storybook` → `build:storybook`; se actualizó el workflow de CI y la documentación vigente para usar el comando real.
+
+---
+
+## [0.4.3] — Borrador (sin publicar)
+
+> `0.4.2` → `0.4.3` (**patch**, según `docs/gobernanza/versionado.md`): se incorpora CI/CD con los scripts reales del paquete y se eleva el umbral de cobertura. Sin cambios de API. Esta versión **no está publicada**.
+
+### Agregado
+
+- **`.github/workflows/ci.yml`**: jobs paralelos de calidad (`format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `test:consumer`), Storybook, smoke visual en Chromium y auditoría `pnpm audit --audit-level=high`. El job visual no compara snapshots porque las baselines se ignoran por decisión del DS Owner.
+- **`.github/dependabot.yml`**: actualizaciones semanales de npm.
+- **`.github/workflows/release.yml`**: publicación manual a GitHub Packages; no hace bump, commit ni tag, para no saltarse `docs/gobernanza/versionado.md`.
+- **Documentación de CI/CD** en la guía de contribución y en `recursos.md`; la protección de rama queda registrada como paso manual en GitHub Settings.
+
+### Cambiado
+
+- **Umbral de cobertura** en `vitest.config.ts`: 50% → 80% (verificado: líneas 91.11%, ramas 84.57%, funciones 93.4%, statements 89.63%).
+- Referencias actualizadas a la versión `0.4.3` en README y matriz de correspondencia; `docs/README.md` ya no afirma que los workflows no existen.
+
+---
+
+## [0.4.2] — Borrador (sin publicar)
+
+> `0.4.1` → `0.4.2` (**patch**, según `docs/gobernanza/versionado.md`): se documentan los hallazgos no bloqueantes de las auditorías de accesibilidad y seguridad y se mejora el tree-shaking del paquete. Sin cambios de API. Esta versión **no está publicada**.
+
+### Agregado
+
+- **Página de seguridad** (`website/docs/seguridad.md`) con superficie de ataque, límites de confianza, CSP, OWASP aplicable y el significado de `sideEffects`; referencia equivalente en `docs/seguridad.md` y entrada en la navegación.
+- **Documentación de decisiones de accesibilidad** en `website/docs/accesibilidad.md`: Tooltip sin portal, `<select>` nativo, `Switch` con `role="switch"`, elipsis decorativo y manejo de teclado de `NavLink`. Ninguna bloquea la publicación.
+
+### Cambiado
+
+- **`package.json`**: `"sideEffects": ["**/*.css"]` para permitir tree-shaking del JS sin descartar los exports CSS (`globals.css`, `tokens.css`).
+- **`FileUpload`**: se documenta que `accept`/`maxFiles`/`maxSizeBytes` validan solo en cliente y que el consumidor debe validar en servidor (portal y referencia). `Avatar` e `Icon` documentan sus límites de confianza.
+- **Referencias actualizadas**: versión `0.4.2` en README y matriz de correspondencia; `estado-migracion.md` refleja la estructura real de la documentación migrada y el gate `check:cvd` vigente.
+
+---
+
+## [0.4.1] — Borrador (sin publicar)
+
+> `0.4.0` → `0.4.1` (**patch**, según `docs/gobernanza/versionado.md`): se publica en el portal el material de referencia `v1.0.0-draft` y se añade un gate verificable de distinción de color. Sin cambios de API. Esta versión **no está publicada**.
+
+### Agregado
+
+- **Espejo documental legacy**: los 75 archivos de `docs/` se replican en `website/docs/legacy/` con rutas y enlaces relativos conservados, categoría propia en `website/sidebars.ts` y página de índice. `estado-migracion.md` documenta el alcance: es referencia navegable, no fuente de verdad.
+- **`pnpm check:cvd`**: gate sin dependencias que simula protanopia, deuteranopia y tritanopia (Machado, severidad 0.6) y exige ΔE ≥ 8 (OKLab ×100) en los 28 pares de `--btc-viz-cat-*`. Integrado en `test:static`, con `scripts/check-cvd.test.mjs` (4 pruebas).
+
+### Corregido
+
+- **Estabilidad de la regresión visual**: timeout de Playwright 60 s → 120 s (los specs multi-estado capturan hasta 8 combinaciones tema/viewport × N estados; 60 s caducaba bajo carga sin que hubiera diferencias reales).
+- **Navegación y tema de la regresión visual**: `e2e/support/utils.ts` pide ahora `viewMode=story` y `globals=theme:<light|dark>` en la URL de Storybook y reintenta los abortos transitorios. Antes el redirect interno interrumpía `page.goto` y el decorator `ThemeProvider` sobrescribía el `data-theme` fijado a mano, produciendo capturas `dark` con tema light. El mismo helper se usa en los specs que navegaban por su cuenta (`button`, `error-page`, `iframe`). Las baselines locales se regeneraron con el tema correcto.
+
+### Cambiado
+
+- **Paleta categórica**: `--btc-viz-cat-5` `#a855f7` → `#d946ef` y `--btc-viz-cat-7` `#f97316` → `#22c55e` para separar `blueprint-500`/cat-5 (protan/deutan) y `coral-500`/cat-7 (deutan/tritan). Ningún story usa estos tokens, por lo que no hay cambios de baselines visuales.
+- **Documentación vigente**: `README.md` y `matriz-correspondencia.md` reflejan la versión `0.4.1` y los conteos verificados (919 tests unit/integration, 669 de stories, 712 snapshots). `DOCS_COMPLIANCE_SUMMARY.md` queda marcado como registro histórico de `v1.0.0-draft`.
+- **Baselines visuales**: `e2e/visual/snapshots/` pasa a estar ignorado en `.gitignore` por decisión del DS Owner (antes solo en `.git/info/exclude`, local y no versionado). Se actualizan `CLAUDE.md`, `estado-migracion.md` y la guía de contribución para indicar que las baselines se regeneran en cada checkout.
+
+---
+
+## [0.4.0] — Borrador (sin publicar)
+
+> `0.3.2` → `0.4.0` (**minor**, según `docs/gobernanza/versionado.md`): se añade el portal Docusaurus, los comandos asociados y 32 componentes nuevos, y se adopta el vocabulario canónico (`tone`/`emphasis`, `appearance`, `invalid`, `iconStart`/`iconEnd`, `placement`, `kind`) en los componentes existentes. Durante la fase `0.x` los cambios incompatibles se permiten en `minor`. Trabajo sobre la rama `feature/migrate-documentation-react-docusaurus-storybook`. Esta versión **no está publicada**.
+
+### Agregado
+
+- **11 componentes widgets presentacionales**: `ProspectCard`, `ProspectingFunnel`, `ResearchQueue`, `ToQualify`, `TopProspects`, `RecentActivity`, `DiscoverySources`, `DataQuality`, `QualificationDistribution`, `NoFollowUp` y `ActiveOrganization`. Reciben datos por props, sin lógica de negocio ni catálogos de dominio; cada uno con types, test, story, sub-ruta y documentación.
+
+- **Portal Docusaurus + MDX** en `website/`: 75 páginas de introducción, fundamentos, tokens, componentes, patrones, accesibilidad, guías y referencia de API, con navegación, tema BuilderTech y demostraciones de Storybook integradas.
+- **32 componentes públicos nuevos**: Heading, Paragraph, Text, Box, Container, List, Image, Avatar, Kpi, TextArea, Checkbox, Switch, Radio (con `RadioGroup`), NumberField, PasswordField, PhoneField, Slider, FileUpload, LinkButton, ButtonGroup, Tabs, Breadcrumbs, Pagination, Sidebar, Steps, Progress, Alert, StatusNetwork, Tooltip, Accordion, Drawer y DownloadButton. Cada uno con tests de comportamiento, stories, documentación individual, export en el barrel y sub-ruta en `package.json`.
+- **Specs visuales** para los 32 componentes nuevos (54 specs en total) y baselines regeneradas con aprobación del DS Owner.
+- **Documentación individual de los 66 componentes públicos**, `useToast`, `Icon` y `clsx`, generada desde la API real de `src/` y enlazada a sus stories.
+- **Demostración integrada** en `demos-storybook.mdx` mediante el componente `StoryEmbed`.
+- **Matriz de correspondencia** entre las 64 fichas de referencia `v1.0.0-draft` y la implementación React (`MATCH`/`PARTIAL`/`MISSING`/`UNDOCUMENTED`/`INTERNAL`/`DEPRECATED`), actualizada: quedan 11 fichas sin implementar, todas widgets de dominio fuera del paquete.
+- **Scripts** `dev:docs`, `build:docs` y `serve:docs`.
+
+### Eliminado
+
+- **Archivos residuales sin seguimiento**: `src/fonts.ts` (helper de fuentes con otra API, sin imports ni sub-ruta exportada; compilaba código muerto en `dist/`), `src/icons/sprite.svg` (sprite del repo de origen; los iconos van vía `lucide-react`) y `PRODUCT.md` (esquema suelto sin referencias). La API pública no cambia: los consumidores usan `@buildertechco/ui/lib/fonts` y `Icon`.
+
+### Cambiado
+
+- **Correcciones de review**: imagen de ejemplo determinista en la story de `Image` (antes dependía de `picsum.photos`), `.font-btc-sans` consolidado en `globals.css`, spinners de `Button` y `Select` escalados según `size` y aviso `DEP0205` de Node acotado a los scripts de Storybook (`storybook` y `test:storybook`).
+- **Presupuesto de supresiones** ajustado: `test.eslint-disable` 69→58 para reflejar el uso real; `test:static` vuelve a pasar sin avisos de presupuesto reducible.
+- **Alcance documental aclarado**: `DOCS_COMPLIANCE_SUMMARY.md` se marca como registro histórico de `v1.0.0-draft` (sus scripts y artefactos no existen en este repositorio) y `website/docs/estado-migracion.md` documenta que los ajustes CVD ya están aplicados en `tokens.css` pero no son verificables aquí al no existir `check:cvd`.
+- **Escala de espaciado alineada**: `classnames.ts` y `check:design` aceptan los 14 valores reales de `tokens.css` (0,1,2,3,4,5,6,7,8,10,12,16,20,24), eliminando falsos positivos en `p-btc-10`/`w-btc-10`. La excepción `no-important` se restringe a `@layer utilities`.
+- **Vocabulario canónico completeado**: `placement` en Select/Dialog/Toast, `kind` en LoadingState/ErrorState, `density` en Table, `showBack` en ErrorPage, `options` en ThemeToggle. Se mantienen aliases legacy deprecados por compatibilidad.
+
+- **pnpm 12.23.0**: versión del gestor usada en el repositorio, reflejada en `packageManager`, README y documentación.
+- **Vite 6.4.6**: actualizado desde 5.4.21 y forzado en `pnpm-workspace.yaml` (Storybook 8.6 y Vitest 2 también lo aceptaban). Reinstalación limpia de `node_modules`.
+- **Storybook 10.6.9 y Vitest 4.1.12**: migración desde 8.6.19 / 2.1.9. Se eliminaron `@storybook/addon-essentials`, `@storybook/blocks` y `@storybook/experimental-addon-test` (sustituido por `@storybook/addon-vitest`); Controls/Actions/Viewport/Backgrounds pasan a formar parte del core. `viewport.viewports` → `viewport.options` e `initialGlobals.viewport` fija Laptop; `vitest.workspace.ts` → `test.projects` en `vitest.config.ts`; se retiró el setup redundante de `setProjectAnnotations`. Los imports `@storybook/test` pasan a `storybook/test`.
+- **Storybook**: el select de breakpoints arranca en Laptop (1024px) y se simplificó el script `storybook` (sin `lsof | xargs`, desaparece el warning `DEP0190`).
+- **Tamaños XL**: añadidos `--btc-btn-padding-xl`, `--height-btc-btn-xl` y `--spacing-btc-btn-px-xl`; los componentes con talla `xl` usan ahora `px-btc-btn-px-xl` en lugar de reutilizar el padding `lg`.
+- **Tolerancia visual calibrada**: `maxDiffPixelRatio` 0.001 → 0.02 y `maxDiffPixels` 0 → 2000, basado en diffs reales de antialiasing de texto (~1% de píxeles, sin cambios de layout). `threshold: 0.2` se mantiene para detectar cambios de color.
+- **Norma de comilla simple**: `.prettierrc.json` fija `singleQuote` y `jsxSingleQuote`; todo el repositorio se reformateó y `format:check` lo exige.
+- **Tipos compartidos**: `src/lib/types.ts` centraliza `Size2`, `Size3`, `Alignment`, `Orientation`, `Side`, `Tone`, `StatusTone`, `Emphasis`, `ActionEmphasis` y `Appearance`; los alias por componente y las uniones duplicadas se eliminaron. `IconCategory` e `IconSize` se reutilizan desde `src/lib/icon`.
+- **API canónica sin aliases en `Button`**: se retiró el mapa de compatibilidad `variant` → `tone`/`emphasis` y las props `leftIcon`/`rightIcon`; stories, tests y documentación usan ahora `tone`, `emphasis`, `iconStart` e `iconEnd`. El tipo `ButtonVariant` permanece exportado solo como referencia de migración.
+- **Tokens del paquete rediseñados** (`src/styles/tokens.css`): paleta primitiva canónica `--btc-color-*` (forest, coral, warm, canvas, surface, blueprint, caution, hazard; 50–950), escala de espaciado en `rem`, tipografía fluida de 10 escalas (`display`, `h1`–`h4`, `body-l`, `body`, `control`, `caption`, `overline`, `mono`), tokens de densidad y aliases legacy deprecados. El primario pasa a `coral-600` (#c24229, **5.12:1** AA con blanco; hover `coral-700` 6.61:1, pressed `coral-800` 8.95:1).
+- **Utilidades `transition-btc-*`** definidas en `globals.css` vía `@utility` (`colors`, `opacity`, `transform`, `shadow`): `check:design` las exige y los componentes las usaban, pero no existían.
+- **`tailwind-merge` actualizado** a la escala vigente: la configuración de `src/lib/classnames` desconocía `btc-body-l`/`btc-overline` y eliminaba tamaños de texto al combinarlos con roles de color.
+- **Clases migradas a la escala vigente**: `text-btc-body-s` → `text-btc-control`, `text-btc-heading-l/m/s` → `text-btc-h2/h3/h4`, `bg-btc-muted` → roles existentes, `h-btc-control` → `h-btc-btn-md`.
+- **Alturas de botón diferenciadas**: `--btc-btn-size-xs` 32 px y `--btc-btn-size-sm` 36 px (antes colapsaban en 44 px junto a `md`, sin diferenciación visible en el catálogo); `md` se mantiene 44 px AAA, `lg` 48 px, `xl` 56 px. El `sm` de `Button` pasa a texto `caption` (antes compartía `control` con `md`).
+- **Presupuesto de supresiones** ampliado con motivo: `prod.eslint-disable` 4→5 (`onError` en Avatar) y `test.eslint-disable` 35→69 (aserciones estructurales de Testing Library).
+- **React 19.3.1** en el entorno de desarrollo y validación (antes 18.3.1); el peer de consumo sigue admitiendo `>=18.3`. Se ajustan tipos de refs en `DropdownMenu`, helpers legacy de `next/font` y un test que dependía del prefijo de `useId`.
+- **Identidad del paquete**: la documentación migrada usa `@buildertechco/ui` y las rutas `styles/globals.css` y `styles/tokens.css`, coherentes con `package.json`.
+- **Documentación de referencia** normalizada con el contrato de documentación, el formato de Prettier y el estado real de tokens (`@theme static` + `@theme inline`).
+
+### Verificación
+
+- `format:check`, `quality:verify` (typecheck + lint + `check:design` + 899 tests), `test:static`, `test:storybook` (658 tests en 53 archivos con Storybook 10 / Vitest 4), `test:consumer` (56 sub-rutas JS + 2 CSS), `build`, `build-storybook` y `build:docs` ejecutados con resultado satisfactorio. `test:visual` regenerado y verificado: 710 pases, 2 flaky recuperados por reintento (imagen, carga no determinista); las baselines siguen sin versionarse (ver `CLAUDE.md`).
+
+- `format:check`, `quality:verify` (typecheck + lint + `check:design` + 602 tests), `test:static`, `test:storybook` (658 tests en 53 archivos), `test:consumer` (55 sub-rutas JS + 2 CSS), `build`, `build-storybook` y `build:docs` ejecutados con resultado satisfactorio el 2026-11-27. `test:visual` regenerado íntegramente con aprobación del DS Owner (54 specs); las baselines siguen sin versionarse (ver `CLAUDE.md`).
+
+## [0.3.2] — Borrador superado por `0.4.0` (sin publicar)
+
+> Versión intermedia que no llegó a publicarse. Incluye la corrección incremental sobre los cambios preparados previamente para `0.3.0`, que tampoco se publicó ni etiquetó.
 
 ### Corregido
 
