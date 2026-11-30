@@ -1,31 +1,30 @@
-import { test } from "@playwright/test";
-import { testComponent, StateHelpers } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent, StateHelpers } from '../support/utils';
 
 /** Card visual regression tests */
-test.describe("Card", () => {
-  const STORY_URL = "/iframe.html?id=components-card--default";
+test.describe('Card', () => {
+  const STORY_URL = '/iframe.html?id=components-card--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "card",
+      componentName: 'card',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "default" },
-        { name: "hover", setup: StateHelpers.hover },
+        { name: 'default' },
+        { name: 'hover', setup: StateHelpers.hover },
         {
-          name: "outlined",
+          name: 'outlined',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "outlined");
+              (node as HTMLElement).setAttribute('data-variant', 'outlined');
             });
           },
         },
         {
-          name: "elevated",
+          name: 'elevated',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "elevated");
+              (node as HTMLElement).setAttribute('data-variant', 'elevated');
             });
           },
         },

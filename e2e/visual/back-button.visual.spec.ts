@@ -1,48 +1,47 @@
-import { test } from "@playwright/test";
-import { testComponent, StateHelpers } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent, StateHelpers } from '../support/utils';
 
 /** BackButton visual regression tests */
-test.describe("BackButton", () => {
-  const STORY_URL = "/iframe.html?id=components-back-button--default";
+test.describe('BackButton', () => {
+  const STORY_URL = '/iframe.html?id=components-backbutton--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "back-button",
+      componentName: 'back-button',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "default" },
-        { name: "hover", setup: StateHelpers.hover },
-        { name: "focus", setup: StateHelpers.focus },
+        { name: 'default' },
+        { name: 'hover', setup: StateHelpers.hover },
+        { name: 'focus', setup: StateHelpers.focus },
         {
-          name: "variant-primary",
+          name: 'variant-primary',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "primary");
+              (node as HTMLElement).setAttribute('data-variant', 'primary');
             });
           },
         },
         {
-          name: "variant-secondary",
+          name: 'variant-secondary',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "secondary");
+              (node as HTMLElement).setAttribute('data-variant', 'secondary');
             });
           },
         },
         {
-          name: "size-md",
+          name: 'size-md',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-size", "md");
+              (node as HTMLElement).setAttribute('data-size', 'md');
             });
           },
         },
         {
-          name: "with-fallback",
+          name: 'with-fallback',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-fallback", "true");
+              (node as HTMLElement).setAttribute('data-fallback', 'true');
             });
           },
         },

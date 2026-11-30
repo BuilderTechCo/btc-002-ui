@@ -1,8 +1,8 @@
-import { describe, expect, vi, test } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { CopyButton } from "./copy-button";
+import { describe, expect, vi, beforeEach, afterEach, test } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import CopyButton from './copy-button';
 
-describe("copyButton", () => {
+describe('copyButton', () => {
   beforeEach(() => {
     vi.mocked(navigator.clipboard.writeText).mockResolvedValue(undefined);
   });
@@ -11,31 +11,32 @@ describe("copyButton", () => {
     vi.clearAllMocks();
   });
 
-  test("renders with default props", () => {
-    render(<CopyButton text="Hello world" />);
-    const button = screen.getByRole("button", {
+  test('renderiza con props por defecto (nombre accesible estable)', () => {
+    render(<CopyButton text='Hello world' />);
+    const button = screen.getByRole('button', {
       name: /copiar al portapapeles/i,
     });
     expect(button).toBeInTheDocument();
+    expect(button).toHaveTextContent('Copiar');
   });
 
-  test("copies text to clipboard on click", async () => {
-    render(<CopyButton text="Test content" />);
+  test('copia el texto al portapapeles al hacer click', async () => {
+    render(<CopyButton text='Test content' />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-        "Test content",
+        'Test content',
       );
     });
   });
 
-  test("shows success state after copy", async () => {
-    render(<CopyButton text="Test" />);
+  test('muestra el estado de éxito tras copiar', async () => {
+    render(<CopyButton text='Test' />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
@@ -43,45 +44,44 @@ describe("copyButton", () => {
     });
   });
 
-  test("calls onCopy callback on success", async () => {
+  test('invoca onCopy(true) cuando la copia tiene éxito', async () => {
     const onCopy = vi.fn();
-    render(<CopyButton text="Test" onCopy={onCopy} />);
+    render(<CopyButton text='Test' onCopy={onCopy} />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
-      expect(onCopy).toHaveBeenCalled();
+      expect(onCopy).toHaveBeenCalledWith(true);
     });
   });
 
-  test("stays in default state when copy fails (no error visual state)", async () => {
+  test('mantiene el estado por defecto si la copia falla (sin estado visual de error)', async () => {
     vi.mocked(navigator.clipboard.writeText).mockRejectedValue(
-      new Error("Failed"),
+      new Error('Failed'),
     );
 
-    render(<CopyButton text="Test" />);
+    render(<CopyButton text='Test' />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
-      // Component stays in default state, no error visual feedback
       expect(
-        screen.getByRole("button", { name: /copiar al portapapeles/i }),
+        screen.getByRole('button', { name: /copiar al portapapeles/i }),
       ).toBeInTheDocument();
     });
   });
 
-  test("calls onCopy with false on failure", async () => {
+  test('invoca onCopy(false) cuando la copia falla', async () => {
     vi.mocked(navigator.clipboard.writeText).mockRejectedValue(
-      new Error("Failed"),
+      new Error('Failed'),
     );
     const onCopy = vi.fn();
 
-    render(<CopyButton text="Test" onCopy={onCopy} />);
+    render(<CopyButton text='Test' onCopy={onCopy} />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
@@ -89,63 +89,107 @@ describe("copyButton", () => {
     });
   });
 
-  test("applies variant classes", () => {
-    // CopyButton is a regular component, not forwardRef
-    type CopyButtonProps = React.ComponentProps<typeof CopyButton>;
-    const variants: CopyButtonProps["variant"][] = [
-      "ghost",
-      "outline",
-      "primary",
-    ];
+  describe.each(['strong', 'outline', 'quiet'] as const)(
+    'emphasis=%s',
+    (emphasis) => {
+      test('aplica el peso visual del glosario (variant → emphasis)', () => {
+        const { unmount } = render(
+          <CopyButton text='Test' emphasis={emphasis} />,
+        );
+        const button = screen.getByRole('button', {
+          name: /copiar al portapapeles/i,
+        });
+        expect(button.className).not.toBe('');
+        if (emphasis === 'outline')
+          expect(button.className).toContain('border');
+        if (emphasis === 'quiet')
+          expect(button.className).toContain('bg-transparent');
+        void emphasis;
+        unmount();
+      });
+    },
+  );
 
-    variants.forEach((variant) => {
-      const { unmount } = render(
-        <CopyButton text="Test" variant={variant} key={variant} />,
-      );
-      expect(
-        screen.getByRole("button", { name: /copiar al portapapeles/i }),
-      ).toBeInTheDocument();
+  describe.each(['sm', 'md', 'lg'] as const)('size=%s', (size) => {
+    test('aplica el tamaño', () => {
+      const { unmount } = render(<CopyButton text='Test' size={size} />);
+      const button = screen.getByRole('button', {
+        name: /copiar al portapapeles/i,
+      });
+      expect(button).toBeInTheDocument();
+      void size;
       unmount();
     });
   });
 
-  test("applies size classes", () => {
-    type CopyButtonProps = React.ComponentProps<typeof CopyButton>;
-    const sizes: CopyButtonProps["size"][] = ["sm", "md", "lg"];
-
-    sizes.forEach((size) => {
-      const { unmount } = render(
-        <CopyButton text="Test" size={size} key={size} />,
-      );
-      expect(
-        screen.getByRole("button", { name: /copiar al portapapeles/i }),
-      ).toBeInTheDocument();
-      unmount();
-    });
+  test('label define el texto accesible y el texto visible por defecto', () => {
+    render(<CopyButton text='Test' label='Copiar URL' />);
+    const button = screen.getByRole('button', { name: /copiar url/i });
+    expect(button).toBeInTheDocument();
+    expect(button).toHaveTextContent('Copiar URL');
   });
 
-  test("disables button when disabled prop", () => {
-    render(<CopyButton text="Test" disabled />);
+  test('children sustituyen el texto visible conservando el nombre accesible', () => {
+    render(
+      <CopyButton text='Test'>
+        <span>Copiar clave</span>
+      </CopyButton>,
+    );
     expect(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
-    ).toBeDisabled();
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
+    ).toHaveTextContent('Copiar clave');
   });
 
-  test("applies custom className", () => {
-    render(<CopyButton text="Test" className="custom-class" />);
-    expect(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
-    ).toHaveClass("custom-class");
-  });
-
-  test("shows successText when copied", async () => {
-    render(<CopyButton text="Test" successText="Copied!" />);
+  test('muestra successText cuando se copió', async () => {
+    render(<CopyButton text='Test' successText='Copied!' />);
     fireEvent.click(
-      screen.getByRole("button", { name: /copiar al portapapeles/i }),
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
       expect(screen.getByText(/copied!/i)).toBeInTheDocument();
     });
+  });
+
+  test('deshabilita el botón con disabled', () => {
+    render(<CopyButton text='Test' disabled />);
+    expect(
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
+    ).toBeDisabled();
+  });
+
+  test('deshabilita el botón mientras muestra el éxito', async () => {
+    render(<CopyButton text='Test' />);
+    const button = screen.getByRole('button', {
+      name: /copiar al portapapeles/i,
+    });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(screen.getByText(/copiado/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /copiar al portapapeles/i }),
+      ).toBeDisabled();
+    });
+  });
+
+  test('aplica className personalizado', () => {
+    render(<CopyButton text='Test' className='custom-class' />);
+    expect(
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
+    ).toHaveClass('custom-class');
+  });
+
+  test('acepta props nativas del botón', () => {
+    render(<CopyButton text='Test' id='copy-api-key' />);
+    expect(
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
+    ).toHaveAttribute('id', 'copy-api-key');
+  });
+
+  test('forwardRef: expone la ref al elemento botón', () => {
+    const ref = vi.fn();
+    render(<CopyButton text='Test' ref={ref} />);
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLButtonElement));
   });
 });

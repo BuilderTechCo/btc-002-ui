@@ -1,62 +1,61 @@
-import { test } from "@playwright/test";
-import { testComponent } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent } from '../support/utils';
 
 /** EmptyState visual regression tests */
-test.describe("EmptyState", () => {
-  const STORY_URL = "/iframe.html?id=components-empty-state--default";
+test.describe('EmptyState', () => {
+  const STORY_URL = '/iframe.html?id=components-emptystate--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "empty-state",
+      componentName: 'empty-state',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "default" },
+        { name: 'default' },
         {
-          name: "search",
+          name: 'search',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-illustration", "search");
+              (node as HTMLElement).setAttribute('data-illustration', 'search');
             });
           },
         },
         {
-          name: "folder",
+          name: 'folder',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-illustration", "folder");
+              (node as HTMLElement).setAttribute('data-illustration', 'folder');
             });
           },
         },
         {
-          name: "inbox",
+          name: 'inbox',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-illustration", "inbox");
+              (node as HTMLElement).setAttribute('data-illustration', 'inbox');
             });
           },
         },
         {
-          name: "users",
+          name: 'users',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-illustration", "users");
+              (node as HTMLElement).setAttribute('data-illustration', 'users');
             });
           },
         },
         {
-          name: "with-action",
+          name: 'with-action',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-action", "true");
+              (node as HTMLElement).setAttribute('data-action', 'true');
             });
           },
         },
         {
-          name: "custom-icon",
+          name: 'custom-icon',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-custom-icon", "true");
+              (node as HTMLElement).setAttribute('data-custom-icon', 'true');
             });
           },
         },

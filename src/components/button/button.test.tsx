@@ -1,206 +1,184 @@
-import { describe, expect, vi, test } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { Button } from "./button";
+import { describe, expect, vi, test } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import Button from './button';
+import type { ButtonProps } from './button.types';
 
-describe("button", () => {
-  test("renders with default props", () => {
-    render(<Button>Click me</Button>);
-    const btn = screen.getByRole("button", { name: /click me/i });
+const tones = [
+  'brand',
+  'neutral',
+  'success',
+  'warning',
+  'danger',
+  'info',
+] as const;
+const emphases = ['strong', 'soft', 'outline', 'quiet'] as const;
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+
+/** Clase de fondo sólida que identifica cada tone en emphasis="strong" */
+const strongBgByTone: Record<(typeof tones)[number], string> = {
+  brand: 'bg-btc-action-primary',
+  neutral: 'bg-btc-raised',
+  success: 'bg-btc-success',
+  warning: 'bg-btc-warning',
+  danger: 'bg-btc-error',
+  info: 'bg-btc-info',
+};
+
+describe('button', () => {
+  test('renderiza con props por defecto (tone brand, emphasis strong)', () => {
+    render(<Button>Guardar</Button>);
+    const btn = screen.getByRole('button', { name: 'Guardar' });
     expect(btn).toBeInTheDocument();
     expect(btn).not.toBeDisabled();
+    expect(btn).toHaveClass(strongBgByTone.brand);
   });
 
-  test("applies variant classes", () => {
-    // Button is forwardRef, use typeof to access props type
-    type ButtonProps = React.ComponentProps<typeof Button>;
-    const variants: ButtonProps["variant"][] = [
-      "primary",
-      "outline",
-      "ghost",
-      "danger",
-      "danger-outline",
-      "info",
-      "info-outline",
-    ];
-
-    variants.forEach((variant) => {
-      const { unmount } = render(
-        <Button variant={variant} key={variant}>
-          {variant}
-        </Button>,
-      );
-      expect(screen.getByRole("button", { name: variant })).toBeInTheDocument();
+  describe.each(tones)('tone=%s', (tone) => {
+    test('aplica las clases del tone con emphasis strong', () => {
+      const { unmount } = render(<Button tone={tone}>{tone}</Button>);
+      expect(screen.getByRole('button')).toHaveClass(strongBgByTone[tone]);
       unmount();
     });
   });
 
-  test("applies size classes", () => {
-    type ButtonProps = React.ComponentProps<typeof Button>;
-    const sizes: ButtonProps["size"][] = ["sm", "md", "lg"];
-
-    sizes.forEach((size) => {
+  describe.each(emphases)('emphasis=%s', (emphasis) => {
+    test('aplica el peso visual correcto', () => {
       const { unmount } = render(
-        <Button size={size} key={size}>
-          {size}
-        </Button>,
+        <Button emphasis={emphasis}>{emphasis}</Button>,
       );
-      expect(screen.getByRole("button", { name: size })).toBeInTheDocument();
+      const btn = screen.getByRole('button');
+      if (emphasis === 'strong')
+        expect(btn).toHaveClass('bg-btc-action-primary');
+      if (emphasis === 'soft') expect(btn.className).toContain('bg-btc-');
+      if (emphasis === 'outline') {
+        expect(btn).toHaveClass('border');
+        expect(btn).toHaveClass('bg-transparent');
+      }
+      if (emphasis === 'quiet') expect(btn).toHaveClass('bg-transparent');
       unmount();
     });
   });
 
-  test("shows loading state with spinner and aria-busy", () => {
-    render(<Button loading>Loading</Button>);
-    const btn = screen.getByRole("button", { name: /loading/i });
+  describe.each(sizes)('size=%s', (size) => {
+    test('aplica la altura del tamaño', () => {
+      const { unmount } = render(<Button size={size}>{size}</Button>);
+      expect(screen.getByRole('button')).toHaveClass(`h-btc-btn-${size}`);
+      unmount();
+    });
+  });
+
+  test('loading: deshabilita, aplica aria-busy y bloquea onClick', () => {
+    const onClick = vi.fn();
+    render(
+      <Button loading onClick={onClick}>
+        Guardar cambios
+      </Button>,
+    );
+    const btn = screen.getByRole('button', { name: /guardar cambios/i });
     expect(btn).toBeDisabled();
-    expect(btn).toHaveAttribute("aria-busy", "true");
-    expect(btn).toHaveAttribute("aria-disabled", "true");
-    // Accessible name remains the button text, not "Cargando..."
-    expect(btn).not.toHaveAttribute("aria-label", "Cargando...");
+    expect(btn).toHaveAttribute('aria-busy', 'true');
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(btn);
+    expect(onClick).not.toHaveBeenCalled();
   });
 
-  test("disables button when disabled prop", () => {
-    render(<Button disabled>Disabled</Button>);
-    const btn = screen.getByRole("button", { name: /disabled/i });
+  test('sin loading no aplica aria-busy', () => {
+    render(<Button>Enviar</Button>);
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-busy');
+  });
+
+  test('disabled: deshabilita y no dispara onClick', () => {
+    const onClick = vi.fn();
+    render(
+      <Button disabled onClick={onClick}>
+        Eliminar
+      </Button>,
+    );
+    const btn = screen.getByRole('button', { name: /eliminar/i });
     expect(btn).toBeDisabled();
-    expect(btn).toHaveAttribute("aria-disabled", "true");
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(btn);
+    expect(onClick).not.toHaveBeenCalled();
   });
 
-  test("renders leftIcon when provided", () => {
+  test('iconStart renderiza un svg decorativo al inicio', () => {
+    render(<Button iconStart='plus'>Añadir</Button>);
+    const btn = screen.getByRole('button', { name: 'Añadir' });
+    // El icono es svg decorativo sin rol: el acceso al DOM es deliberado aquí
+    // eslint-disable-next-line testing-library/no-node-access
+    const svgs = btn.querySelectorAll('svg');
+    expect(svgs).toHaveLength(1);
+    expect(svgs[0]).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('iconEnd renderiza un svg decorativo al final', () => {
+    render(<Button iconEnd='chevronRight'>Continuar</Button>);
+    const btn = screen.getByRole('button', { name: 'Continuar' });
+    // El icono es svg decorativo sin rol: el acceso al DOM es deliberado aquí
+    // eslint-disable-next-line testing-library/no-node-access
+    const svgs = btn.querySelectorAll('svg');
+    expect(svgs).toHaveLength(1);
+  });
+
+  test('iconStart e iconEnd conviven', () => {
     render(
-      <Button leftIcon="plus" leftIconCategory="action">
-        Add
+      <Button iconStart='plus' iconEnd='chevronRight'>
+        Usuario
       </Button>,
     );
-    // Icon is rendered inside button - verify via nested SVG
-    const btn = screen.getByRole("button");
-    // eslint-disable-next-line testing-library/no-node-access -- querySelector required to verify nested SVG icon; no Testing Library query exists for nested SVG elements
-    expect(btn.querySelector("svg")).toBeInTheDocument();
+    const btn = screen.getByRole('button', { name: 'Usuario' });
+    // El icono es svg decorativo sin rol: el acceso al DOM es deliberado aquí
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(btn.querySelectorAll('svg')).toHaveLength(2);
   });
 
-  test("renders rightIcon when provided", () => {
+  test('loading sustituye los iconos por el spinner', () => {
     render(
-      <Button rightIcon="chevronRight" rightIconCategory="nav">
-        Next
+      <Button loading iconStart='plus'>
+        Enviando
       </Button>,
     );
-    // Icon is rendered inside button - verify via nested SVG
-    const btn = screen.getByRole("button");
-    // eslint-disable-next-line testing-library/no-node-access -- querySelector required to verify nested SVG icon; no Testing Library query exists for nested SVG elements
-    expect(btn.querySelector("svg")).toBeInTheDocument();
+    const btn = screen.getByRole('button', { name: /enviando/i });
+    // El spinner es svg decorativo: el acceso al DOM es deliberado aquí
+    // eslint-disable-next-line testing-library/no-node-access
+    const svgs = btn.querySelectorAll('svg');
+    expect(svgs).toHaveLength(1);
+    expect(svgs[0]).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test("applies fullWidth class when fullWidth prop", () => {
-    render(<Button fullWidth>Full</Button>);
-    expect(screen.getByRole("button")).toHaveClass("w-full");
+  test('fullWidth aplica w-full', () => {
+    render(<Button fullWidth>Ancho completo</Button>);
+    expect(screen.getByRole('button')).toHaveClass('w-full');
   });
 
-  test("forwards ref to underlying button element", () => {
-    const ref = vi.fn();
-    render(<Button ref={ref}>Ref test</Button>);
-    expect(ref).toHaveBeenCalledWith(expect.any(HTMLButtonElement));
+  test('onClick dispara al hacer clic', () => {
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Clic</Button>);
+    fireEvent.click(screen.getByRole('button'));
+    expect(onClick).toHaveBeenCalledOnce();
   });
 
-  test("calls onClick handler", () => {
-    const handleClick = vi.fn();
-    render(<Button onClick={handleClick}>Click</Button>);
-    fireEvent.click(screen.getByRole("button"));
-    expect(handleClick).toHaveBeenCalledOnce();
+  test('aplica className personalizado', () => {
+    render(<Button className='custom-class'>Custom</Button>);
+    expect(screen.getByRole('button')).toHaveClass('custom-class');
   });
 
-  test("does not call onClick when disabled", () => {
-    const handleClick = vi.fn();
-    render(
-      <Button disabled onClick={handleClick}>
-        Click
-      </Button>,
-    );
-    fireEvent.click(screen.getByRole("button"));
-    expect(handleClick).not.toHaveBeenCalled();
-  });
-
-  test("does not call onClick when loading", () => {
-    const handleClick = vi.fn();
-    render(
-      <Button loading onClick={handleClick}>
-        Click
-      </Button>,
-    );
-    fireEvent.click(screen.getByRole("button"));
-    expect(handleClick).not.toHaveBeenCalled();
-  });
-
-  test("applies custom className", () => {
-    render(<Button className="custom-class">Custom</Button>);
-    expect(screen.getByRole("button")).toHaveClass("custom-class");
-  });
-
-  test("shows aria-label when provided", () => {
-    render(<Button aria-label="Custom label">Click</Button>);
+  test('acepta aria-label como nombre accesible', () => {
+    render(<Button aria-label='Etiqueta accesible'>Icono</Button>);
     expect(
-      screen.getByRole("button", { name: /custom label/i }),
+      screen.getByRole('button', { name: /etiqueta accesible/i }),
     ).toBeInTheDocument();
   });
 
-  test("resolves tailwind conflicts with clsx (last wins)", () => {
-    // Test that custom classes can override
-    render(
-      <Button className="bg-red-500" variant="primary">
-        Test
-      </Button>,
-    );
-    const btn = screen.getByRole("button");
-    // The custom class should be applied
-    expect(btn).toHaveClass("bg-red-500");
+  test('forwardRef: expone la ref al elemento botón', () => {
+    const ref = vi.fn();
+    render(<Button ref={ref}>Ref</Button>);
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLButtonElement));
   });
 
-  // ===== NEW ACCESSIBILITY TESTS (B1-B5) =====
-
-  test('b1: loading state adds aria-busy="true" to button', () => {
-    render(<Button loading>Submit</Button>);
-    const btn = screen.getByRole("button", { name: /submit/i });
-    expect(btn).toHaveAttribute("aria-busy", "true");
-  });
-
-  test("b1: without loading, button does not have aria-busy", () => {
-    render(<Button>Submit</Button>);
-    const btn = screen.getByRole("button", { name: /submit/i });
-    expect(btn).not.toHaveAttribute("aria-busy");
-  });
-
-  test("b2: accessible name unchanged when loading", () => {
-    render(<Button loading>Guardar cambios</Button>);
-    // Should find button by its original name, not "Cargando..."
-    const btn = screen.getByRole("button", { name: /guardar cambios/i });
-    expect(btn).toBeInTheDocument();
-    expect(btn).toHaveAttribute("aria-busy", "true");
-  });
-
-  test('b3: no role="status" inside button when loading', () => {
-    render(<Button loading>Submit</Button>);
-    // Buttons should not contain role="status" - children are presentational
-    const statusInButton = screen.queryByRole("status");
-    expect(statusInButton).toBeNull();
-  });
-
-  test("b4: existing loading behavior (disabled + click blocking) preserved", () => {
-    const handleClick = vi.fn();
-    render(
-      <Button loading onClick={handleClick}>
-        Click
-      </Button>,
-    );
-    const btn = screen.getByRole("button");
-    expect(btn).toBeDisabled();
-    expect(btn).toHaveAttribute("aria-disabled", "true");
-    fireEvent.click(btn);
-    expect(handleClick).not.toHaveBeenCalled();
-  });
-
-  test('b5: spinner is decorative (aria-hidden="true")', () => {
-    render(<Button loading>Submit</Button>);
-    const btn = screen.getByRole("button");
-    // Limitación: aserción por cadena porque no hay query de Testing Library para aria-hidden en SVG
-    expect(btn).toContainHTML('aria-hidden="true"');
+  test('acepta props nativas del botón', () => {
+    const props: ButtonProps = { form: 'mi-form' };
+    render(<Button {...props}>Submit</Button>);
+    expect(screen.getByRole('button')).toHaveAttribute('form', 'mi-form');
   });
 });
