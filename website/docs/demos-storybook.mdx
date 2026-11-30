@@ -1,0 +1,53 @@
+---
+title: Demostraciones con Storybook
+sidebar_label: Demos con Storybook
+---
+
+import StoryEmbed from '@site/src/components/StoryEmbed';
+
+# Demostraciones con Storybook
+
+Storybook es el laboratorio interactivo oficial del Design System. Cada demostración usa el componente real de `@buildertechco/ui`; no hay copias ni implementaciones paralelas.
+
+## Cómo usar este portal
+
+- **Docusaurus** explica fundamentos, API, patrones y accesibilidad.
+- **Storybook** permite explorar variantes, estados, controles, viewports, backgrounds y resultados de axe.
+
+Inicia el catálogo con `pnpm storybook` (puerto 6006). Para un despliegue, compila con `pnpm build-storybook` y sirve `storybook-static/`.
+
+## Ejemplo integrado: Button
+
+La historia se sirve desde el Storybook configurado en `STORYBOOK_URL` (por defecto `http://127.0.0.1:6006`). Inícialo con `pnpm storybook` para verla aquí dentro.
+
+<StoryEmbed
+  storyId='components-button--primary'
+  title='Demostración de Button'
+/>
+
+## Enlaces por componente
+
+Cada ficha del [catálogo](./componentes/index.md) incluye un enlace a su story. Los identificadores siguen el patrón `components-<nombre>--<story>`:
+
+| Componente   | Story base                          |
+| :----------- | :---------------------------------- |
+| Button       | `components-button--primary`        |
+| Card         | `components-card--default`          |
+| Dialog       | `components-dialog--default`        |
+| TextField    | `components-textfield--default`     |
+| Select       | `components-select--default`        |
+| Table        | `components-table--default`         |
+| Toast        | `components-toast--default`         |
+| DropdownMenu | `components-dropdown-menu--default` |
+| ThemeToggle  | `components-theme-toggle--default`  |
+
+> Los nombres exactos de las stories se pueden consultar en `src/components/**/*.stories.tsx`. Si un id no abre, usa el navegador de Storybook y busca el componente por nombre.
+
+## Verificación
+
+```bash
+pnpm test:storybook
+pnpm build-storybook
+```
+
+El comando `test:storybook` ejecuta las stories en Chromium y valida interacción y accesibilidad con axe.
