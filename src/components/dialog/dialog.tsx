@@ -1,8 +1,8 @@
-// @buildertech/ui - Dialog Component
+// @buildertechco/ui - Dialog Component
 // Modal accesible (ARIA role="dialog", focus trap, ESC para cerrar, Portal)
 // Tamaños: sm, md, lg, xl, full | Alineación: center, top, bottom
 
-"use client";
+'use client';
 
 import {
   forwardRef,
@@ -11,13 +11,13 @@ import {
   useRef,
   type HTMLAttributes,
   type ReactNode,
-} from "react";
-import { createPortal } from "react-dom";
-import { clsx } from "../../lib/classnames";
-import { Icon } from "../../lib/icon";
+} from 'react';
+import { createPortal } from 'react-dom';
+import { clsx } from '../../lib/classnames';
+import { Icon } from '../../lib/icon';
 
-export type DialogSize = "sm" | "md" | "lg" | "xl" | "full";
-export type DialogAlign = "center" | "top" | "bottom";
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type DialogPlacement = 'center' | 'top' | 'bottom';
 
 export interface DialogProps {
   /** Si el dialog está abierto */
@@ -39,7 +39,7 @@ export interface DialogProps {
   size?: DialogSize;
 
   /** Alineación vertical */
-  align?: DialogAlign;
+  placement?: DialogPlacement;
 
   /** Si se cierra al click fuera */
   closeOnOverlayClick?: boolean;
@@ -62,17 +62,17 @@ export interface DialogCloseProps extends HTMLAttributes<HTMLButtonElement> {
 }
 
 const sizeClasses: Record<DialogSize, string> = {
-  sm: "max-w-sm",
-  md: "max-w-md",
-  lg: "max-w-lg",
-  xl: "max-w-xl",
-  full: "max-w-4xl w-full mx-btc-4",
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  full: 'max-w-4xl w-full mx-btc-4',
 };
 
-const alignClasses: Record<DialogAlign, string> = {
-  center: "items-center justify-center",
-  top: "items-start justify-center pt-btc-16",
-  bottom: "items-end justify-center pb-btc-16",
+const placementClasses: Record<DialogPlacement, string> = {
+  center: 'items-center justify-center',
+  top: 'items-start justify-center pt-btc-16',
+  bottom: 'items-end justify-center pb-btc-16',
 };
 
 const focusableSelector =
@@ -86,8 +86,8 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
       title,
       description,
       children,
-      size = "md",
-      align = "center",
+      size = 'md',
+      placement = 'center',
       closeOnOverlayClick = true,
       closeOnEscape = true,
       portal = true,
@@ -97,7 +97,7 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
   ) => {
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const previousActiveElement = useRef<HTMLElement | null>(null);
-    const previousBodyOverflow = useRef<string>("");
+    const previousBodyOverflow = useRef<string>('');
     const titleId = useId();
     const descriptionId = useId();
     const hasHeader = Boolean(title || description);
@@ -109,12 +109,12 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
       previousBodyOverflow.current = document.body.style.overflow;
 
       const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape" && closeOnEscape) {
+        if (e.key === 'Escape' && closeOnEscape) {
           onClose();
           return;
         }
 
-        if (e.key === "Tab") {
+        if (e.key === 'Tab') {
           const focusableElements =
             dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector);
           if (!focusableElements?.length) return;
@@ -134,8 +134,8 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
         }
       };
 
-      document.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
+      document.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
 
       const focusTimer = window.setTimeout(() => {
         const firstFocusable =
@@ -145,7 +145,7 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
 
       return () => {
         window.clearTimeout(focusTimer);
-        document.removeEventListener("keydown", handleKeyDown);
+        document.removeEventListener('keydown', handleKeyDown);
         document.body.style.overflow = previousBodyOverflow.current;
         previousActiveElement.current?.focus();
       };
@@ -155,7 +155,7 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
 
     function setDialogNode(node: HTMLDivElement | null) {
       dialogRef.current = node;
-      if (typeof ref === "function") {
+      if (typeof ref === 'function') {
         ref(node);
       } else if (ref) {
         ref.current = node;
@@ -165,36 +165,36 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
     const dialogContent = (
       <div
         className={clsx(
-          "fixed inset-0 z-btc-modal flex bg-black/50 backdrop-blur-sm animate-fade-in",
-          alignClasses[align],
+          'fixed inset-0 z-btc-modal flex bg-black/50 backdrop-blur-sm animate-fade-in',
+          placementClasses[placement],
         )}
         onClick={(e) => {
           if (closeOnOverlayClick && e.target === e.currentTarget) {
             onClose();
           }
         }}
-        role="presentation"
+        role='presentation'
       >
         <div
           ref={setDialogNode}
-          role="dialog"
-          aria-modal="true"
+          role='dialog'
+          aria-modal='true'
           aria-labelledby={title ? titleId : undefined}
           aria-describedby={description ? descriptionId : undefined}
           className={clsx(
-            "relative flex w-full max-h-[var(--btc-dialog-max-h,85vh)] flex-col overflow-hidden",
-            "rounded-btc-lg border border-btc-border-default bg-btc-surface shadow-btc-5",
-            "animate-zoom-in",
+            'relative flex w-full max-h-[var(--btc-dialog-max-h,85vh)] flex-col overflow-hidden',
+            'rounded-btc-lg border border-btc-border-default bg-btc-surface shadow-btc-5',
+            'animate-zoom-in',
             sizeClasses[size],
           )}
         >
           {hasHeader ? (
-            <div className="flex items-start justify-between gap-btc-4 border-b border-btc-border-subtle px-btc-6 py-btc-4">
-              <div className="min-w-0 flex-1">
+            <div className='flex items-start justify-between gap-btc-4 border-b border-btc-border-subtle px-btc-6 py-btc-4'>
+              <div className='min-w-0 flex-1'>
                 {title && (
                   <h2
                     id={titleId}
-                    className="truncate text-btc-h4 font-semibold text-btc-text-primary"
+                    className='truncate text-btc-h4 font-semibold text-btc-text-primary'
                   >
                     {title}
                   </h2>
@@ -202,23 +202,23 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
                 {description && (
                   <p
                     id={descriptionId}
-                    className="mt-btc-1 text-btc-body-s text-btc-text-secondary"
+                    className='mt-btc-1 text-btc-control text-btc-text-secondary'
                   >
                     {description}
                   </p>
                 )}
               </div>
-              <DialogClose onClose={onClose} className="-mr-btc-2 -mt-btc-1" />
+              <DialogClose onClose={onClose} className='-mr-btc-2 -mt-btc-1' />
             </div>
           ) : (
             <DialogClose
               onClose={onClose}
-              className="absolute right-btc-3 top-btc-3 z-btc-sticky"
+              className='absolute right-btc-3 top-btc-3 z-btc-sticky'
             />
           )}
 
-          <div className="flex-1 overflow-y-auto" role="document">
-            <div className="p-btc-6 has-[>[data-dialog-content]]:p-btc-0 has-[>[data-dialog-footer]]:pb-btc-0">
+          <div className='flex-1 overflow-y-auto' role='document'>
+            <div className='p-btc-6 has-[>[data-dialog-content]]:p-btc-0 has-[>[data-dialog-footer]]:pb-btc-0'>
               {children}
             </div>
           </div>
@@ -226,7 +226,7 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
       </div>
     );
 
-    if (portal && typeof document !== "undefined") {
+    if (portal && typeof document !== 'undefined') {
       // Importante: por defecto se monta en <body>. Un contenedor con
       // transform/filter/contain rompería position:fixed y anclaría el
       // overlay arriba a la izquierda.
@@ -238,18 +238,18 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
   },
 );
 
-DialogRoot.displayName = "Dialog";
+DialogRoot.displayName = 'Dialog';
 
 /** Header - Se usa internamente, expuesto para casos avanzados */
 export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
-  ({ className = "", children, ...props }, ref) => {
+  ({ className = '', children, ...props }, ref) => {
     return (
       <div
         ref={ref}
-        data-dialog-header=""
+        data-dialog-header=''
         className={clsx(
-          "flex items-start justify-between gap-btc-4",
-          "border-b border-btc-border-subtle px-btc-6 py-btc-4",
+          'flex items-start justify-between gap-btc-4',
+          'border-b border-btc-border-subtle px-btc-6 py-btc-4',
           className,
         )}
         {...props}
@@ -260,16 +260,16 @@ export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
   },
 );
 
-DialogHeader.displayName = "DialogHeader";
+DialogHeader.displayName = 'DialogHeader';
 
 /** Content */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className = "", children, ...props }, ref) => {
+  ({ className = '', children, ...props }, ref) => {
     return (
       <div
         ref={ref}
-        data-dialog-content=""
-        className={clsx("flex-1 overflow-y-auto p-btc-6", className)}
+        data-dialog-content=''
+        className={clsx('flex-1 overflow-y-auto p-btc-6', className)}
         {...props}
       >
         {children}
@@ -278,18 +278,18 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   },
 );
 
-DialogContent.displayName = "DialogContent";
+DialogContent.displayName = 'DialogContent';
 
 /** Footer */
 export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
-  ({ className = "", children, ...props }, ref) => {
+  ({ className = '', children, ...props }, ref) => {
     return (
       <div
         ref={ref}
-        data-dialog-footer=""
+        data-dialog-footer=''
         className={clsx(
-          "flex items-center justify-end gap-btc-2",
-          "border-t border-btc-border-subtle px-btc-6 py-btc-4",
+          'flex items-center justify-end gap-btc-2',
+          'border-t border-btc-border-subtle px-btc-6 py-btc-4',
           className,
         )}
         {...props}
@@ -300,33 +300,33 @@ export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
   },
 );
 
-DialogFooter.displayName = "DialogFooter";
+DialogFooter.displayName = 'DialogFooter';
 
 /** Close Button */
 export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
-  ({ onClose, className = "", ...props }, ref) => {
+  ({ onClose, className = '', ...props }, ref) => {
     return (
       <button
         ref={ref}
-        type="button"
+        type='button'
         onClick={onClose}
         className={clsx(
-          "rounded-btc-md p-btc-1",
-          "text-btc-text-muted hover:bg-btc-raised hover:text-btc-text-primary",
-          "transition-btc-colors duration-btc-fast",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus",
+          'rounded-btc-md p-btc-1',
+          'text-btc-text-muted hover:bg-btc-raised hover:text-btc-text-primary',
+          'transition-btc-colors duration-btc-fast',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
           className,
         )}
-        aria-label="Cerrar"
+        aria-label='Cerrar'
         {...props}
       >
-        <Icon name="close" category="action" size="md" aria-hidden="true" />
+        <Icon name='close' category='action' size='md' aria-hidden='true' />
       </button>
     );
   },
 );
 
-DialogClose.displayName = "DialogClose";
+DialogClose.displayName = 'DialogClose';
 
 /**
  * API pública: `Dialog` expone los sub-componentes como estáticos

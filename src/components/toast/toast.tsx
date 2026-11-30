@@ -1,7 +1,7 @@
-// @buildertech/ui - Toast Component
+// @buildertechco/ui - Toast Component
 // Sistema de notificaciones toast accesible (ARIA live region)
 
-"use client";
+'use client';
 
 import {
   createContext,
@@ -11,12 +11,31 @@ import {
   useState,
   type HTMLAttributes,
   type ReactNode,
-} from "react";
-import { createPortal } from "react-dom";
-import { clsx } from "../../lib/classnames";
-import { Icon } from "../../lib/icon";
+} from 'react';
+import { createPortal } from 'react-dom';
+import { clsx } from '../../lib/classnames';
+import { Icon } from '../../lib/icon';
 
-export type ToastVariant = "default" | "success" | "warning" | "error" | "info";
+export type ToastVariant = 'default' | 'success' | 'warning' | 'error' | 'info';
+
+/** @deprecated Usa `tone` con valores semánticos. */
+export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+
+const toneToVariant: Record<ToastTone, ToastVariant> = {
+  neutral: 'default',
+  success: 'success',
+  warning: 'warning',
+  danger: 'error',
+  info: 'info',
+};
+
+/** Resuelve la variante interna desde la API canónica o el alias legacy. */
+export function resolveToastVariant(
+  tone?: ToastTone,
+  variant?: ToastVariant,
+): ToastVariant {
+  return tone ? toneToVariant[tone] : (variant ?? 'default');
+}
 
 export interface ToastStyle {
   bg: string;
@@ -35,9 +54,6 @@ export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   /** Mensaje */
   message?: string;
 
-  /** Variante */
-  variant?: ToastVariant;
-
   /** Duración en ms (0 = no auto-cerrar) */
   duration?: number;
 
@@ -47,8 +63,20 @@ export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
     onClick: () => void;
   };
 
-  /** Callback al cerrar */
+  /** @deprecated Usa `tone`. */
+  variant?: ToastVariant;
+
+  /** Tono semántico (default: `neutral`) */
+  tone?: ToastTone;
+
+  /** @deprecated Usa `onDismiss`. */
   onClose?: (id: string) => void;
+
+  /** Callback al descartar (canónico) */
+  onDismiss?: (id: string) => void;
+
+  /** Texto accesible del botón de cierre */
+  dismissLabel?: string;
 
   /** Si se puede descartar */
   dismissible?: boolean;
@@ -63,23 +91,27 @@ export interface ToastProviderProps {
   portalId?: string;
   /** Posición */
   position?:
-    | "top-right"
-    | "top-left"
-    | "bottom-right"
-    | "bottom-left"
-    | "top-center"
-    | "bottom-center";
+    | 'top-right'
+    | 'top-left'
+    | 'bottom-right'
+    | 'bottom-left'
+    | 'top-center'
+    | 'bottom-center';
+  /** @deprecated Usa `placement`. */
+  placement?: ToastPlacement;
   /** Máximo toasts visibles */
   maxToasts?: number;
   /** Gap entre toasts */
   gap?: number;
 }
 
+export type ToastPlacement = NonNullable<ToastProviderProps['position']>;
+
 export type ToastViewportProps = HTMLAttributes<HTMLDivElement>;
 
 interface ToastContextValue {
   toasts: ToastProps[];
-  addToast: (toast: Omit<ToastProps, "id"> & { id?: string }) => string;
+  addToast: (toast: Omit<ToastProps, 'id'> & { id?: string }) => string;
   removeToast: (id: string) => void;
   clearToasts: () => void;
 }
@@ -88,53 +120,54 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 const variantStyles: Record<ToastVariant, ToastStyle> = {
   default: {
-    bg: "bg-btc-surface",
-    border: "border-btc-border-default",
-    icon: "info",
-    color: "text-btc-info",
+    bg: 'bg-btc-surface',
+    border: 'border-btc-border-default',
+    icon: 'info',
+    color: 'text-btc-info',
   },
   success: {
-    bg: "bg-btc-success-bg",
-    border: "border-btc-success/20",
-    icon: "checkCircle",
-    color: "text-btc-success",
+    bg: 'bg-btc-success-bg',
+    border: 'border-btc-success/20',
+    icon: 'checkCircle',
+    color: 'text-btc-success',
   },
   warning: {
-    bg: "bg-btc-warning-bg",
-    border: "border-btc-warning/20",
-    icon: "alertTriangle",
-    color: "text-btc-warning",
+    bg: 'bg-btc-warning-bg',
+    border: 'border-btc-warning/20',
+    icon: 'alertTriangle',
+    color: 'text-btc-warning',
   },
   error: {
-    bg: "bg-btc-error-bg",
-    border: "border-btc-error/20",
-    icon: "alertCircle",
-    color: "text-btc-error",
+    bg: 'bg-btc-error-bg',
+    border: 'border-btc-error/20',
+    icon: 'alertCircle',
+    color: 'text-btc-error',
   },
   info: {
-    bg: "bg-btc-info-bg",
-    border: "border-btc-info/20",
-    icon: "info",
-    color: "text-btc-info",
+    bg: 'bg-btc-info-bg',
+    border: 'border-btc-info/20',
+    icon: 'info',
+    color: 'text-btc-info',
   },
 };
 
 const positionClasses: Record<
-  NonNullable<ToastProviderProps["position"]>,
+  NonNullable<ToastProviderProps['position']>,
   string
 > = {
-  "top-right": "top-0 right-0 items-end",
-  "top-left": "top-0 left-0 items-start",
-  "bottom-right": "bottom-0 right-0 items-end",
-  "bottom-left": "bottom-0 left-0 items-start",
-  "top-center": "top-0 left-1/2 -translate-x-1/2 items-center",
-  "bottom-center": "bottom-0 left-1/2 -translate-x-1/2 items-center",
+  'top-right': 'top-0 right-0 items-end',
+  'top-left': 'top-0 left-0 items-start',
+  'bottom-right': 'bottom-0 right-0 items-end',
+  'bottom-left': 'bottom-0 left-0 items-start',
+  'top-center': 'top-0 left-1/2 -translate-x-1/2 items-center',
+  'bottom-center': 'bottom-0 left-1/2 -translate-x-1/2 items-center',
 };
 
 export function ToastProvider({
   children,
   portalId,
-  position = "top-right",
+  position = 'top-right',
+  placement,
   maxToasts = 5,
   gap = 8,
 }: ToastProviderProps) {
@@ -146,7 +179,7 @@ export function ToastProvider({
   }, []);
 
   const addToast = useCallback(
-    (toast: Omit<ToastProps, "id"> & { id?: string }) => {
+    (toast: Omit<ToastProps, 'id'> & { id?: string }) => {
       const id =
         toast.id ??
         `toast-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
@@ -168,19 +201,21 @@ export function ToastProvider({
   const viewport = (
     <div
       className={clsx(
-        "fixed z-btc-toast flex w-full max-w-md flex-col p-btc-4 pointer-events-none",
-        positionClasses[position],
+        'fixed z-btc-toast flex w-full max-w-md flex-col p-btc-4 pointer-events-none',
+        positionClasses[placement ?? position],
       )}
       style={{ gap }}
-      aria-label="Notificaciones"
+      aria-label='Notificaciones'
     >
       {toasts.map((toast) => (
         <Toast
           key={toast.id}
           {...toast}
           onClose={removeToast}
-          variantStyle={variantStyles[toast.variant ?? "default"]}
-          className="pointer-events-auto"
+          variantStyle={
+            variantStyles[resolveToastVariant(toast.tone, toast.variant)]
+          }
+          className='pointer-events-auto'
         />
       ))}
     </div>
@@ -205,72 +240,81 @@ function Toast({
   id,
   title,
   message,
-  variant: _variant = "default",
+  variant: legacyVariant,
+  tone,
   duration = 5000,
   action,
   onClose,
+  onDismiss,
+  dismissLabel = 'Cerrar notificación',
   dismissible = true,
-  variantStyle = variantStyles.default,
-  className = "",
+  variantStyle,
+  className = '',
   ...props
 }: ToastProps & { variantStyle?: ToastStyle }) {
+  const resolvedVariant = resolveToastVariant(tone, legacyVariant);
+  const resolvedStyle = variantStyle ?? variantStyles[resolvedVariant];
+
   useEffect(() => {
     if (duration > 0) {
-      const timer = window.setTimeout(() => onClose?.(id), duration);
+      const timer = window.setTimeout(
+        () => (onDismiss ?? onClose)?.(id),
+        duration,
+      );
       return () => window.clearTimeout(timer);
     }
-  }, [id, duration, onClose]);
+  }, [id, duration, onClose, onDismiss]);
 
   return (
     <div
-      role="alert"
-      aria-live="polite"
-      aria-atomic="true"
+      role='alert'
+      aria-live='polite'
+      aria-atomic='true'
       className={clsx(
-        "flex w-full items-start gap-btc-3",
-        "rounded-btc-lg border p-btc-4 shadow-btc-4",
-        "animate-slide-in-right",
-        variantStyle.bg,
-        variantStyle.border,
+        'flex w-full items-start gap-btc-3',
+        'rounded-btc-lg border p-btc-4 shadow-btc-4',
+        'animate-slide-in-right',
+        resolvedStyle.bg,
+        resolvedStyle.border,
         className,
       )}
       {...props}
     >
       <div
         className={clsx(
-          "flex size-8 shrink-0 items-center justify-center rounded-btc-full",
-          variantStyle.color,
+          'flex size-8 shrink-0 items-center justify-center rounded-btc-full',
+          resolvedStyle.color,
         )}
         style={{
-          backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)",
+          backgroundColor: 'color-mix(in srgb, currentColor 12%, transparent)',
         }}
       >
         <Icon
-          name={variantStyle.icon}
-          category="status"
-          size="sm"
-          aria-hidden="true"
+          name={resolvedStyle.icon}
+          category='status'
+          size='sm'
+          aria-hidden='true'
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-btc-1">
+      <div className='flex min-w-0 flex-1 flex-col gap-btc-1'>
         {title && (
-          <h4 className="text-btc-control font-semibold text-btc-text-primary">
+          <h4 className='text-btc-control font-semibold text-btc-text-primary'>
             {title}
           </h4>
         )}
         {message && (
-          <p className="text-btc-body-s text-btc-text-secondary">{message}</p>
+          <p className='text-btc-control text-btc-text-secondary'>{message}</p>
         )}
         {action && (
           <button
-            type="button"
+            type='button'
             onClick={action.onClick}
             className={clsx(
-              "mt-btc-1 w-fit self-start rounded-btc-sm",
-              "text-btc-caption font-semibold text-btc-text-primary underline underline-offset-2",
-              "transition-btc-colors duration-btc-fast hover:opacity-80",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus",
+              'mt-btc-1 w-fit self-start rounded-btc-sm',
+              'text-btc-caption font-semibold text-btc-text-primary underline underline-offset-2',
+              'transition-btc-colors duration-btc-fast hover:opacity-80',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
             )}
           >
             {action.label}
@@ -280,17 +324,17 @@ function Toast({
 
       {dismissible && (
         <button
-          type="button"
-          onClick={() => onClose?.(id)}
+          type='button'
+          onClick={() => (onDismiss ?? onClose)?.(id)}
           className={clsx(
-            "shrink-0 rounded-btc-md p-btc-1 text-btc-text-muted",
-            "hover:bg-btc-raised hover:text-btc-text-primary",
-            "transition-btc-colors duration-btc-fast",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus",
+            'shrink-0 rounded-btc-md p-btc-1 text-btc-text-muted',
+            'hover:bg-btc-raised hover:text-btc-text-primary',
+            'transition-btc-colors duration-btc-fast',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
           )}
-          aria-label="Cerrar notificación"
+          aria-label={dismissLabel}
         >
-          <Icon name="close" category="action" size="xs" aria-hidden="true" />
+          <Icon name='close' category='action' size='xs' aria-hidden='true' />
         </button>
       )}
     </div>
@@ -300,17 +344,17 @@ function Toast({
 export function useToast() {
   const context = useContext(ToastContext);
   if (!context) {
-    throw new Error("useToast must be used within a ToastProvider");
+    throw new Error('useToast must be used within a ToastProvider');
   }
   return context;
 }
 
 export function ToastViewport({
-  className = "",
+  className = '',
   ...props
 }: ToastViewportProps) {
   return (
-    <div className={clsx("flex flex-col gap-btc-2", className)} {...props} />
+    <div className={clsx('flex flex-col gap-btc-2', className)} {...props} />
   );
 }
 

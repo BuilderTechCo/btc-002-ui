@@ -1,4 +1,4 @@
-// @buildertech/ui - LoadingState Barrel Export
+// @buildertechco/ui - LoadingState Barrel Export
 
-export { LoadingState } from "./loading-state";
-export type { LoadingStateProps, LoadingStateVariant } from "./loading-state";
+export { LoadingState } from './loading-state';
+export type { LoadingStateProps, LoadingStateKind } from './loading-state';

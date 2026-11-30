@@ -1,4 +1,12 @@
-// @buildertech/ui - Badge Barrel Export
+// @buildertechco/ui - Badge Barrel Export
+// ÚNICA responsabilidad: re-exportar la API pública
 
-export { Badge } from "./badge";
-export type { BadgeProps, BadgeVariant, BadgeSize } from "./badge";
+export { Badge } from './badge';
+export type {
+  BadgeVariant,
+  BadgeProps,
+  BadgeTone,
+  BadgeEmphasis,
+  BadgeSize,
+  BadgeIconCategory,
+} from './badge.types';

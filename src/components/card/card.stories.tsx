@@ -1,51 +1,79 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import {
-  Card,
+import type { Meta, StoryObj } from '@storybook/react';
+import Card, {
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
   CardFooter,
   CardActions,
-  type CardVariant,
-  type CardPadding,
-} from "./card";
-import { Button } from "../button";
-import { Icon } from "../../lib/icon";
-import { useState } from "react";
+} from './card';
+import type { CardProps, CardPadding } from './card.types';
+import { Button } from '../button';
+import { Icon } from '../../lib/icon';
+import { useState } from 'react';
 
-const meta: Meta<typeof Card> = {
-  title: "Components/Card",
+const paddings: CardPadding[] = ['none', 'sm', 'md', 'lg'];
+
+const meta: Meta<CardProps> = {
+  title: 'Components/Card',
   component: Card,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: "select",
-      options: [
-        "default",
-        "outlined",
-        "elevated",
-        "elevated-bordered",
-      ] as CardVariant[],
-      description: "Visual variant of the card",
+    raised: {
+      control: 'boolean',
+      description: 'Eleva la tarjeta con sombra',
+      table: { category: 'Apariencia', defaultValue: { summary: 'false' } },
+    },
+    bordered: {
+      control: 'boolean',
+      description: 'Añade borde a la tarjeta',
+      table: { category: 'Apariencia', defaultValue: { summary: 'false' } },
     },
     padding: {
-      control: "select",
-      options: ["none", "sm", "md", "lg"] as CardPadding[],
-      description: "Internal padding",
+      control: 'select',
+      options: paddings,
+      description: 'Padding interno',
+      table: { category: 'Apariencia', defaultValue: { summary: 'md' } },
+    },
+    children: {
+      control: 'text',
+      description: 'Contenido de la tarjeta',
+      table: { category: 'Contenido' },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof Card>;
+type Story = StoryObj<CardProps>;
 
 export const Default: Story = {
   args: {
-    children: "Card content",
+    children: 'Card content',
+  },
+};
+
+export const Bordered: Story = {
+  args: {
+    bordered: true,
+    children: 'Tarjeta con borde',
+  },
+};
+
+export const Raised: Story = {
+  args: {
+    raised: true,
+    children: 'Tarjeta elevada',
+  },
+};
+
+export const RaisedBordered: Story = {
+  args: {
+    raised: true,
+    bordered: true,
+    children: 'Tarjeta elevada con borde',
   },
 };
 
@@ -53,12 +81,12 @@ export const WithHeader: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Card Title</CardTitle>
+        <CardTitle>Tarjeta</CardTitle>
         <CardDescription>
-          This is a card description providing additional context.
+          Descripción con contexto adicional para la tarjeta.
         </CardDescription>
       </CardHeader>
-      <CardContent>Card content goes here</CardContent>
+      <CardContent>Contenido de la tarjeta</CardContent>
     </Card>
   ),
 };
@@ -67,19 +95,19 @@ export const WithHeaderClosable: Story = {
   render: () => {
     const [open, setOpen] = useState(true);
     if (!open)
-      return <div className="text-btc-text-muted text-sm">Card closed</div>;
+      return <div className='text-btc-text-muted text-sm'>Card closed</div>;
     return (
       <Card>
         <CardHeader
           onClose={() => setOpen(false)}
-          closeAriaLabel="Cerrar tarjeta"
+          closeAriaLabel='Cerrar tarjeta'
         >
-          <CardTitle>Closable Card</CardTitle>
+          <CardTitle>Tarjeta cerrable</CardTitle>
           <CardDescription>
-            Click the × button to close this card.
+            Pulsa la × para cerrar esta tarjeta.
           </CardDescription>
         </CardHeader>
-        <CardContent>Card content goes here</CardContent>
+        <CardContent>Contenido de la tarjeta</CardContent>
       </Card>
     );
   },
@@ -87,21 +115,24 @@ export const WithHeaderClosable: Story = {
 
 export const WithIcon: Story = {
   args: {
-    variant: "elevated-bordered",
-    padding: "lg",
+    raised: true,
+    bordered: true,
+    padding: 'lg',
   },
 
   render: () => (
     <Card>
       <CardHeader
         leftIcon={
-          <Icon name="user" category="nav" size="md" aria-hidden="true" />
+          <Icon name='user' category='nav' size='md' aria-hidden='true' />
         }
       >
-        <CardTitle>User Profile</CardTitle>
-        <CardDescription>Manage your account settings</CardDescription>
+        <CardTitle>Perfil de usuario</CardTitle>
+        <CardDescription>
+          Gestiona la configuración de tu cuenta
+        </CardDescription>
       </CardHeader>
-      <CardContent>Profile content goes here</CardContent>
+      <CardContent>Contenido del perfil</CardContent>
     </Card>
   ),
 };
@@ -109,63 +140,86 @@ export const WithIcon: Story = {
 export const WithFooter: Story = {
   render: () => (
     <Card>
-      <CardContent>Card content goes here</CardContent>
+      <CardContent>Contenido de la tarjeta</CardContent>
       <CardFooter>
         <CardActions>
-          <Button size="sm">Action</Button>
+          <Button size='sm' emphasis='quiet'>
+            Cancelar
+          </Button>
+          <Button size='sm'>Confirmar</Button>
         </CardActions>
       </CardFooter>
     </Card>
   ),
 };
 
-export const Outlined: Story = {
-  args: {
-    variant: "outlined",
-    children: "Outlined card content",
-  },
-};
-
-export const Elevated: Story = {
-  args: {
-    variant: "elevated",
-    children: "Elevated card content",
-  },
-};
-
-export const ElevatedBordered: Story = {
-  args: {
-    variant: "elevated-bordered",
-    children: "Elevated bordered card content",
-  },
-};
-
 export const NoPadding: Story = {
   args: {
-    padding: "none",
-    children: "No padding card",
+    padding: 'none',
+    children: 'Tarjeta sin padding',
   },
 };
 
-export const AllVariants: Story = {
+export const AllSurfaces: Story = {
   render: () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-btc-4 max-w-2xl">
+    <div className='grid grid-cols-1 md:grid-cols-2 gap-btc-4 max-w-2xl'>
       {(
         [
-          "default",
-          "outlined",
-          "elevated",
-          "elevated-bordered",
-        ] as CardVariant[]
-      ).map((variant) => (
-        <Card key={variant} variant={variant}>
+          { label: 'Base', raised: false, bordered: false },
+          { label: 'Bordered', raised: false, bordered: true },
+          { label: 'Raised', raised: true, bordered: false },
+          { label: 'Raised bordered', raised: true, bordered: true },
+        ] as const
+      ).map(({ label, raised, bordered }) => (
+        <Card key={label} raised={raised} bordered={bordered}>
           <CardHeader>
-            <CardTitle>
-              {variant.charAt(0).toUpperCase() +
-                variant.slice(1).replace("-", " ")}
-            </CardTitle>
+            <CardTitle>{label}</CardTitle>
           </CardHeader>
-          <CardContent>This is a {variant} card variant.</CardContent>
+          <CardContent>
+            raised={String(raised)} · bordered={String(bordered)}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  ),
+};
+
+export const AllPaddings: Story = {
+  render: () => (
+    <div className='grid grid-cols-1 md:grid-cols-2 gap-btc-4 max-w-2xl'>
+      {paddings.map((padding) => (
+        <Card key={padding} padding={padding} bordered>
+          <CardHeader>
+            <CardTitle>Padding {padding}</CardTitle>
+          </CardHeader>
+          <CardContent>Contenido con padding {padding}.</CardContent>
+        </Card>
+      ))}
+    </div>
+  ),
+};
+
+export const DarkMode: Story = {
+  decorators: [
+    (Story) => (
+      <div className='p-btc-4 bg-btc-app' data-theme='dark'>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <div className='grid grid-cols-1 md:grid-cols-2 gap-btc-4 max-w-2xl'>
+      {(
+        [
+          { label: 'Base', raised: false, bordered: false },
+          { label: 'Raised', raised: true, bordered: true },
+        ] as const
+      ).map(({ label, raised, bordered }) => (
+        <Card key={label} raised={raised} bordered={bordered}>
+          <CardHeader>
+            <CardTitle>{label}</CardTitle>
+          </CardHeader>
+          <CardContent>Tarjeta en modo oscuro.</CardContent>
         </Card>
       ))}
     </div>
@@ -174,29 +228,38 @@ export const AllVariants: Story = {
 
 export const ComplexCard: Story = {
   render: () => (
-    <Card variant="elevated" className="w-[350px]">
+    <Card raised className='w-[350px]'>
       <CardHeader>
-        <CardTitle>Complex Card Example</CardTitle>
+        <CardTitle>Tarjeta compleja</CardTitle>
         <CardDescription>
-          This card demonstrates all sub-components working together.
+          Esta tarjeta demuestra todos los sub-componentes juntos.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-btc-text-primary">
-          Card content with multiple paragraphs and elements.
+        <p className='text-btc-text-primary'>
+          Contenido con múltiples párrafos y elementos.
         </p>
-        <div className="mt-btc-4 p-btc-3 bg-btc-raised rounded-btc-md">
-          <strong>Highlighted section</strong> with additional context.
+        <div className='mt-btc-4 p-btc-3 bg-btc-raised rounded-btc-md'>
+          <strong>Sección destacada</strong> con contexto adicional.
         </div>
       </CardContent>
-      <CardFooter className="border-t border-btc-border-default">
-        <CardActions className="justify-end gap-btc-2">
-          <Button variant="ghost" size="sm">
-            Cancel
+      <CardFooter className='border-t border-btc-border-default'>
+        <CardActions className='justify-end gap-btc-2'>
+          <Button emphasis='quiet' size='sm'>
+            Cancelar
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size='sm'>Confirmar</Button>
         </CardActions>
       </CardFooter>
     </Card>
   ),
+};
+
+export const Playground: Story = {
+  args: {
+    children: 'Tarjeta de playground',
+    raised: false,
+    bordered: true,
+    padding: 'md',
+  },
 };

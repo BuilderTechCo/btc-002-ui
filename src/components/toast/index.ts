@@ -1,9 +1,17 @@
-// @buildertech/ui - Toast Barrel Export
+// @buildertechco/ui - Toast Barrel Export
 
-export { Toast, ToastProvider, ToastViewport, useToast } from "./toast";
+export {
+  Toast,
+  ToastProvider,
+  ToastViewport,
+  useToast,
+  resolveToastVariant,
+} from './toast';
 export type {
   ToastProps,
   ToastProviderProps,
   ToastViewportProps,
   ToastVariant,
-} from "./toast";
+  ToastTone,
+  ToastPlacement,
+} from './toast';

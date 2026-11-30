@@ -1,4 +1,5 @@
-// @buildertech/ui - Card Barrel Export
+// @buildertechco/ui - Card Barrel Export
+// ÚNICA responsabilidad: re-exportar la API pública
 
 export {
   Card,
@@ -8,10 +9,10 @@ export {
   CardContent,
   CardFooter,
   CardActions,
-} from "./card";
+} from './card';
 export type {
-  CardProps,
   CardVariant,
+  CardProps,
   CardPadding,
   CardHeaderProps,
   CardTitleProps,
@@ -19,4 +20,4 @@ export type {
   CardContentProps,
   CardFooterProps,
   CardActionsProps,
-} from "./card";
+} from './card.types';

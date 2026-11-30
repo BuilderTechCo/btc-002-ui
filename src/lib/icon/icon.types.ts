@@ -1,4 +1,4 @@
-// @buildertech/ui - Icon Types
+// @buildertechco/ui - Icon Types
 // Tipos para el componente Icon (Lucide React wrapper semántico)
 
 import type { LucideIcon } from 'lucide-react';

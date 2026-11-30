@@ -1,88 +1,216 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { CopyButton } from "./copy-button";
+import type { Meta, StoryObj } from '@storybook/react';
+import CopyButton from './copy-button';
+import type {
+  CopyButtonEmphasis,
+  CopyButtonProps,
+  CopyButtonSize,
+} from './copy-button.types';
 
-const meta: Meta<typeof CopyButton> = {
-  title: "Components/CopyButton",
+const meta: Meta<CopyButtonProps> = {
+  title: 'Components/CopyButton',
   component: CopyButton,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: "select",
-      options: ["ghost", "outline", "primary"],
+    text: {
+      control: 'text',
+      description: 'Texto a copiar al portapapeles',
+      table: { category: 'Contenido' },
+    },
+    label: {
+      control: 'text',
+      description: 'Texto accesible y visible por defecto (glosario: `label`)',
+      table: {
+        category: 'Contenido',
+        defaultValue: { summary: 'Copiar al portapapeles' },
+      },
+    },
+    successText: {
+      control: 'text',
+      description: 'Texto visible tras copiar',
+      table: { category: 'Contenido', defaultValue: { summary: '¡Copiado!' } },
+    },
+    emphasis: {
+      control: 'select',
+      options: ['strong', 'outline', 'quiet'],
+      description: 'Peso visual (glosario: variant → emphasis)',
+      table: { category: 'Apariencia', defaultValue: { summary: 'quiet' } },
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Tamaño',
+      table: { category: 'Apariencia', defaultValue: { summary: 'md' } },
+    },
+    icon: {
+      control: 'text',
+      description: 'Icono por defecto (nombre del icono)',
+      table: { category: 'Iconos', defaultValue: { summary: 'copy' } },
+    },
+    successIcon: {
+      control: 'text',
+      description: 'Icono de éxito (nombre del icono)',
+      table: { category: 'Iconos', defaultValue: { summary: 'check' } },
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Deshabilita la interacción',
+      table: { category: 'Estado' },
+    },
+    feedbackDuration: {
+      control: 'number',
+      description: 'Duración del feedback en ms',
+      table: { category: 'Estado', defaultValue: { summary: '2000' } },
+    },
+    onCopy: {
+      action: 'copy',
+      description: 'Callback con el resultado de la copia',
+      table: { category: 'Eventos' },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof CopyButton>;
+type Story = StoryObj<CopyButtonProps>;
 
 export const Default: Story = {
   args: {
-    text: "Text to copy to clipboard",
+    text: 'Text to copy to clipboard',
   },
 };
 
-export const WithCustomText: Story = {
+export const EmphasisStrong: Story = {
   args: {
-    text: "https://example.com/very/long/url/that/gets/copied",
-    defaultText: "Copy URL",
-    successText: "URL Copied!",
+    text: 'Strong emphasis',
+    emphasis: 'strong',
   },
 };
 
-export const Primary: Story = {
+export const EmphasisOutline: Story = {
   args: {
-    text: "Primary variant",
-    variant: "primary",
+    text: 'Outline emphasis',
+    emphasis: 'outline',
   },
 };
 
-export const Outline: Story = {
+export const EmphasisQuiet: Story = {
   args: {
-    text: "Outline variant",
-    variant: "outline",
+    text: 'Quiet emphasis (default)',
+    emphasis: 'quiet',
   },
 };
 
-export const Small: Story = {
+export const SizeSm: Story = {
   args: {
-    text: "Small size",
-    size: "sm",
+    text: 'Small size',
+    size: 'sm',
   },
 };
 
-export const Large: Story = {
+export const SizeMd: Story = {
   args: {
-    text: "Large size",
-    size: "lg",
+    text: 'Medium size (default)',
+    size: 'md',
+  },
+};
+
+export const SizeLg: Story = {
+  args: {
+    text: 'Large size',
+    size: 'lg',
+  },
+};
+
+export const WithLabel: Story = {
+  args: {
+    text: 'https://example.com/very/long/url/that/gets/copied',
+    label: 'Copiar URL',
+    successText: 'URL Copiada!',
+  },
+};
+
+export const WithChildren: Story = {
+  args: {
+    text: 'BTC-2024-11-28',
+    children: 'Copiar ID',
   },
 };
 
 export const WithCustomIcons: Story = {
   args: {
-    text: "Custom icons",
-    icon: "copy",
-    successIcon: "check",
+    text: 'Custom icons',
+    icon: 'copy',
+    successIcon: 'check',
   },
 };
 
 export const Disabled: Story = {
   args: {
-    text: "Disabled",
+    text: 'Disabled',
     disabled: true,
   },
 };
 
 export const WithCallback: Story = {
   args: {
-    text: "With callback",
-    onCopy: (success) => console.warn("Copy result:", success),
+    text: 'With callback',
+    onCopy: (success) => console.warn('Copy result:', success),
+  },
+};
+
+// --- Matrices ---
+
+export const AllEmphases: Story = {
+  render: () => (
+    <div className='flex flex-wrap items-center gap-btc-3'>
+      {(['strong', 'outline', 'quiet'] as CopyButtonEmphasis[]).map(
+        (emphasis) => (
+          <CopyButton key={emphasis} text={emphasis} emphasis={emphasis} />
+        ),
+      )}
+    </div>
+  ),
+};
+
+export const AllSizes: Story = {
+  render: () => (
+    <div className='flex flex-wrap items-center gap-btc-3'>
+      {(['sm', 'md', 'lg'] as CopyButtonSize[]).map((size) => (
+        <CopyButton key={size} text={size} size={size} />
+      ))}
+    </div>
+  ),
+};
+
+// --- Dark Mode ---
+
+export const DarkMode: Story = {
+  decorators: [
+    (Story) => (
+      <div className='p-btc-4 bg-btc-app' data-theme='dark'>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <div className='flex flex-wrap items-center gap-btc-3'>
+      {(['strong', 'outline', 'quiet'] as CopyButtonEmphasis[]).map(
+        (emphasis) => (
+          <CopyButton key={emphasis} text={emphasis} emphasis={emphasis} />
+        ),
+      )}
+    </div>
+  ),
+};
+
+// --- Playground (controles interactivos) ---
+
+export const Playground: Story = {
+  args: {
+    text: 'Edita este texto y cópialo',
+    emphasis: 'quiet',
+    size: 'md',
   },
 };
