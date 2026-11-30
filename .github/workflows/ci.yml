@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format
+        run: pnpm format:check
+      - name: Typecheck, lint, design y tests
+        run: pnpm quality:verify
+      - name: Contratos y verificaciones estáticas
+        run: pnpm test:static
+      - name: Cobertura (umbral 80%)
+        run: pnpm test:coverage
+      - name: Build
+        run: pnpm build
+      - name: Consumo del paquete
+        run: pnpm test:consumer
+
+  storybook:
+    name: Storybook Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Storybook component tests
+        run: pnpm test:storybook
+
+  visual-smoke:
+    name: Visual Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build Storybook
+        run: pnpm build:storybook
+      # Las baselines se ignoran por decisión del DS Owner, así que CI no puede
+      # comparar snapshots. Este job valida que Storybook renderiza en Chromium
+      # (spec sin aserciones de imagen) y deja el reporte si falla.
+      - name: Smoke de render en Chromium
+        run: pnpm exec playwright test e2e/visual/iframe.visual.spec.ts --project=light-laptop --project=dark-desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Auditoría de dependencias
+        run: pnpm audit --audit-level=high
