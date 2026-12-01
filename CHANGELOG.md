@@ -7,6 +7,49 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.4.6] — Borrador (sin publicar)
+
+> `0.4.5` → `0.4.6` (**patch**, según `docs/gobernanza/versionado.md`): actualización masiva de dependencias mayores (TypeScript, Vite, Vitest, Playwright, lucide-react, ESLint, Prettier, tailwind-merge, glob) con corrección de vulnerabilidades transitivas y migración a APIs modernas. Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.
+
+### Agregado
+
+- **Vite 8.4.0** (Rolldown): migración desde 6.4.6 con nuevo motor de bundling nativo; `vite.config.js` compatible sin cambios; `build` y `build:storybook` validados.
+- **Vitest 5.0.0** (4.1.12 → 5.0.0): nuevo tipo `Assertion<R, T>` en matchers personalizados; `src/test/setup.ts` actualizado a `interface Assertion<R, T>`; proyectos `unit`, `integration` y `storybook` funcionando.
+- **Playwright 1.65.1** (1.65.0 → 1.65.1): Chromium 1254 actualizado; 8 proyectos visuales (4 viewports × 2 temas) estables.
+- **lucide-react 1.82.0** (0.475.0 → 1.82.0): migración a v1 con mapeo semántico completo (`IconName` 80+ iconos); todos los iconos existentes presentes en la nueva versión; `Icon` component y types sin breaking changes.
+- **ESLint 9.39.5** (9.25.1 → 9.39.5) + **typescript-eslint 8.74.0** (8.28.0 → 8.74.0): flat config vigente; reglas actualizadas; `lint` y `quality:verify` pasan.
+- **Prettier 3.10.1** (3.5.3 → 3.10.1): formato reproducible mantenido; `format:check` pasa.
+- **tailwind-merge 2.5.4** (2.3.0 → 2.5.4): escala de utilidades `btc-*` actualizada; `clsx` helper compatible.
+- **glob 14.0.6** (forzado vía override): corrige vulnerabilidad moderada **GHSA-qxr8-q827-836c** en dependencia transitiva de `@joshwooding/vite-plugin-react-docgen-typescript`.
+- **Overrides de seguridad transitivos** en `pnpm-workspace.yaml`: `tinypool@2.1.2`, `serialize-javascript@7.1.3`, `uuid@11.1.1`, `minimatch@11.0.1` (también para `typescript-eslint>minimatch`), `@eslint/plugin-kit@0.3.4`.
+
+### Cambiado
+
+- **TypeScript 5.9.3** (mantenido): TS 7.0.2 bloqueado por `typescript-eslint` (elimina `baseUrl` y requiere `paths` relativos); se conserva `tsconfig.base.json` con `baseUrl: "."` y `paths: { "@/*": ["src/*"] }` compatibles con TS 5.x.
+- **Catálogo de dependencias** (`pnpm-workspace.yaml`): versiones alineadas a las instaladas y validadas.
+- **Referencias de versión** actualizadas a `0.4.6` en `README.md`, `package.json`, `CHANGELOG.md` y documentación asociada.
+
+### Corregido
+
+- **Vulnerabilidad moderada GHSA-qxr8-q827-836c** (`glob@13`): resuelta forzando `glob@^13.0.0: 14.0.6` y `glob>minimatch: 11.0.1` en overrides.
+- **Aviso DEP0205** acotado a scripts de Storybook (`storybook`, `test:storybook`, `build:storybook`).
+- **Visual tests**: puerto 6006 liberado antes de cada ejecución (`pkill -f storybook`); suite estable (712 snapshots).
+
+### Verificación
+
+- `format:check` ✅
+- `quality:verify` (typecheck + lint + `check:design` + tests) ✅
+- `test:static` (7/7 contracts + CVD) ✅
+- `test:coverage` (90.43% líneas, 82.95% ramas, umbral 80%) ✅
+- `build` ✅
+- `build:storybook` ✅
+- `build:docs` ✅
+- `test:consumer` ✅
+- `test:storybook` (732 tests, 64 archivos) ✅
+- `test:visual` (712 snapshots, 8 proyectos) ✅
+
+---
+
 ## [0.4.5] — Borrador (sin publicar)
 
 > `0.4.4` → `0.4.5` (**patch**, según `docs/gobernanza/versionado.md`): limpieza de advertencias del build estático de Storybook. Sin cambios de API ni de componentes. Esta versión **no está publicada**.
