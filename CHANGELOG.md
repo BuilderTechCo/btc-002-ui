@@ -7,6 +7,14 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.4.7] — Borrador (sin publicar)
+
+> `0.4.6` → `0.4.7` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible del build Docker de Storybook, sin cambios de API pública. Esta versión **no está publicada**.
+
+### Corregido
+
+- **Build Docker de Storybook**: instala la versión de pnpm declarada en `packageManager` para leer el lockfile generado por pnpm 12 y ejecuta el script vigente `build:storybook`.
+
 ## [0.4.6] — Borrador (sin publicar)
 
 > `0.4.5` → `0.4.6` (**patch**, según `docs/gobernanza/versionado.md`): actualización masiva de dependencias mayores (TypeScript, Vite, Vitest, Playwright, lucide-react, ESLint, Prettier, tailwind-merge, glob) con corrección de vulnerabilidades transitivas y migración a APIs modernas. Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.
