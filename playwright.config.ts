@@ -87,16 +87,14 @@ export default defineConfig({
     navigationTimeout: 30_000,
   },
 
-  // ── Web Server (opcional: levanta Storybook/preview local) ──
-  webServer: process.env.CI
-    ? undefined
-    : {
-        command: 'pnpm exec storybook dev -p 6006 --ci --no-open',
-        url: 'http://localhost:6006',
-        reuseExistingServer: !process.env.CI,
-        timeout: 60_000,
-        stderr: 'pipe',
-      },
+  // ── Web Server (levanta Storybook para el smoke visual) ──
+  webServer: {
+    command: 'pnpm exec storybook dev -p 6006 --ci --no-open',
+    url: 'http://localhost:6006',
+    reuseExistingServer: false,
+    timeout: 60_000,
+    stderr: 'pipe',
+  },
 
   // ── Global setup/teardown ─────────────────────────────────
   globalSetup: './e2e/support/global-setup.ts',
