@@ -1,5 +1,4 @@
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import React from 'react';
 
 interface Props {
   storyId: string;
