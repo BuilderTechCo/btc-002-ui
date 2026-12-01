@@ -1,6 +1,4 @@
-import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from 'storybook/test';
 import Select from './select';
 import type {
   SelectProps,
@@ -383,6 +381,6 @@ export const Playground: Story = {
     placeholder: 'Seleccionar...',
     appearance: 'default',
     size: 'md',
-    onChange: fn(),
+    onChange: () => {},
   },
 };

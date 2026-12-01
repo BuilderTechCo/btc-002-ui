@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Skeleton from './skeleton';
-import type { SkeletonKind, SkeletonProps } from './skeleton.types';
 import { Separator } from '../separator';
+import type { SkeletonKind, SkeletonProps } from './skeleton.types';
 
 const meta: Meta<SkeletonProps> = {
   title: 'Components/Skeleton',
