@@ -1,4 +1,4 @@
-// @buildertech/ui - Font Helpers
+// @buildertechco/ui - Font Helpers
 // Wrappers de next/font con variable CSS para --btc-font-sans/mono/display
 
 export {
@@ -8,6 +8,6 @@ export {
   getFontSans,
   getFontMono,
   getFontDisplay,
-} from "./fonts";
+} from './fonts';
 
-export type { FontHelpers } from "./fonts";
+export type { FontHelpers } from './fonts';

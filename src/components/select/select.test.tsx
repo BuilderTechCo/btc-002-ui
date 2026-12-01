@@ -1,404 +1,442 @@
-import { describe, expect, vi, beforeEach, afterEach, test } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { Select } from "./select";
+import { describe, expect, vi, beforeEach, afterEach, test } from 'vitest';
+import { render, screen, fireEvent, within } from '@testing-library/react';
+import Select from './select';
 
-describe("select", () => {
+const appearances = ['default', 'filled', 'outline'] as const;
+const sizes = ['sm', 'md', 'lg'] as const;
+
+describe('select', () => {
   const defaultOptions = [
-    { value: "1", label: "Option 1" },
-    { value: "2", label: "Option 2" },
-    { value: "3", label: "Option 3", disabled: true },
+    { value: '1', label: 'Option 1' },
+    { value: '2', label: 'Option 2' },
+    { value: '3', label: 'Option 3', disabled: true },
   ];
 
   const groupedOptions = [
     {
-      label: "Group A",
+      label: 'Group A',
       options: [
-        { value: "a1", label: "Option A1" },
-        { value: "a2", label: "Option A2" },
+        { value: 'a1', label: 'Option A1' },
+        { value: 'a2', label: 'Option A2' },
       ],
     },
-    { label: "Group B", options: [{ value: "b1", label: "Option B1" }] },
+    { label: 'Group B', options: [{ value: 'b1', label: 'Option B1' }] },
   ];
 
   beforeEach(() => {
     vi.clearAllMocks();
-    document.body.innerHTML = "";
+    document.body.innerHTML = '';
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  test("renders with default props", () => {
-    render(<Select options={defaultOptions} placeholder="Select..." />);
-    const select = screen.getByRole("combobox");
+  test('renderiza con props por defecto (combobox no deshabilitado)', () => {
+    render(<Select options={defaultOptions} placeholder='Select...' />);
+    const select = screen.getByRole('combobox');
     expect(select).toBeInTheDocument();
     expect(select).not.toBeDisabled();
   });
 
-  test("renders label when provided", () => {
-    render(<Select options={defaultOptions} label="Choose option" />);
-    expect(screen.getByLabelText("Choose option")).toBeInTheDocument();
-  });
-
-  test("shows required indicator when required", () => {
-    render(<Select options={defaultOptions} label="Required" required />);
-    expect(screen.getByText("*")).toBeInTheDocument();
-  });
-
-  test("applies size classes", () => {
-    const sizes: ("sm" | "md" | "lg")[] = ["sm", "md", "lg"];
-
-    sizes.forEach((size) => {
+  describe.each(appearances)('appearance=%s', (appearance) => {
+    test('aplica las clases de la apariencia', () => {
       const { unmount } = render(
-        <Select key={size} options={defaultOptions} size={size} />,
+        <Select options={defaultOptions} appearance={appearance} />,
       );
-      expect(screen.getByRole("combobox")).toBeInTheDocument();
+      const select = screen.getByRole('combobox');
+      if (appearance === 'default')
+        expect(select).toHaveClass(
+          'bg-btc-surface',
+          'border-btc-border-default',
+        );
+      if (appearance === 'filled')
+        expect(select).toHaveClass('bg-btc-raised', 'border-transparent');
+      if (appearance === 'outline')
+        expect(select).toHaveClass(
+          'bg-transparent',
+          'border-btc-border-strong',
+        );
       unmount();
     });
   });
 
-  test("shows placeholder when no value selected", () => {
-    render(<Select options={defaultOptions} placeholder="Choose..." />);
-    expect(screen.getByDisplayValue("Choose...")).toBeInTheDocument();
+  describe.each(sizes)('size=%s', (size) => {
+    test('aplica la altura del tamaño', () => {
+      const { unmount } = render(
+        <Select options={defaultOptions} size={size} />,
+      );
+      expect(screen.getByRole('combobox')).toHaveClass(`h-btc-btn-${size}`);
+      unmount();
+    });
   });
 
-  test("shows selected value when value prop provided", () => {
-    render(<Select options={defaultOptions} value="2" />);
-    expect(screen.getByDisplayValue("Option 2")).toBeInTheDocument();
+  test('renderiza el label y lo asocia', () => {
+    render(<Select options={defaultOptions} label='Choose option' />);
+    expect(screen.getByLabelText('Choose option')).toBeInTheDocument();
   });
 
-  test("shows defaultValue when provided", () => {
-    render(<Select options={defaultOptions} defaultValue="1" />);
-    expect(screen.getByDisplayValue("Option 1")).toBeInTheDocument();
+  test('required muestra el indicador y el atributo', () => {
+    render(<Select options={defaultOptions} label='Required' required />);
+    expect(screen.getByText('*')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toHaveAttribute('required');
   });
 
-  test("calls onChange when selection changes", () => {
+  test('muestra el placeholder cuando no hay valor', () => {
+    render(<Select options={defaultOptions} placeholder='Choose...' />);
+    expect(screen.getByDisplayValue('Choose...')).toBeInTheDocument();
+  });
+
+  test('muestra el valor controlado', () => {
+    render(<Select options={defaultOptions} value='2' />);
+    expect(screen.getByDisplayValue('Option 2')).toBeInTheDocument();
+  });
+
+  test('muestra defaultValue cuando se proporciona', () => {
+    render(<Select options={defaultOptions} defaultValue='1' />);
+    expect(screen.getByDisplayValue('Option 1')).toBeInTheDocument();
+  });
+
+  test('onChange recibe el valor seleccionado', () => {
     const onChange = vi.fn();
     render(<Select options={defaultOptions} onChange={onChange} />);
 
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
-    expect(onChange).toHaveBeenCalledWith("2");
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '2' } });
+    expect(onChange).toHaveBeenCalledWith('2');
   });
 
-  test("applies error state", () => {
+  test('invalid: aria-invalid, borde de error y mensaje con role alert', () => {
     render(
       <Select
         options={defaultOptions}
-        error
-        errorMessage="Invalid selection"
+        invalid
+        errorMessage='Invalid selection'
       />,
     );
-    const select = screen.getByRole("combobox");
-    expect(select).toHaveAttribute("aria-invalid", "true");
-    expect(select).toHaveClass("border-btc-error");
-    expect(screen.getByRole("alert")).toHaveTextContent("Invalid selection");
+    const select = screen.getByRole('combobox');
+    expect(select).toHaveAttribute('aria-invalid', 'true');
+    expect(select).toHaveClass('border-btc-error');
+    expect(screen.getByRole('alert')).toHaveTextContent('Invalid selection');
   });
 
-  test("shows help text when provided", () => {
-    render(<Select options={defaultOptions} helpText="Select an option" />);
-    expect(screen.getByText("Select an option")).toBeInTheDocument();
+  test('muestra helpText cuando no es inválido', () => {
+    render(<Select options={defaultOptions} helpText='Select an option' />);
+    expect(screen.getByText('Select an option')).toBeInTheDocument();
   });
 
-  test("hides help text when error is shown", () => {
+  test('oculta helpText cuando es inválido', () => {
     render(
       <Select
         options={defaultOptions}
-        error
-        errorMessage="Error"
-        helpText="Help text"
+        invalid
+        errorMessage='Error'
+        helpText='Help text'
       />,
     );
-    expect(screen.getByText("Error")).toBeInTheDocument();
-    expect(screen.queryByText("Help text")).not.toBeInTheDocument();
+    expect(screen.getByText('Error')).toBeInTheDocument();
+    expect(screen.queryByText('Help text')).not.toBeInTheDocument();
   });
 
-  test("disables select when disabled", () => {
+  test('deshabilitado: combobox deshabilitado', () => {
     render(<Select options={defaultOptions} disabled />);
-    const select = screen.getByRole("combobox");
+    const select = screen.getByRole('combobox');
     expect(select).toBeDisabled();
-    expect(select).toHaveAttribute("disabled", "");
+    expect(select).toHaveAttribute('disabled', '');
   });
 
-  test("shows loading spinner when loading", () => {
+  test('loading deshabilita la interacción', () => {
     render(<Select options={defaultOptions} loading />);
-    expect(screen.getByRole("combobox")).toBeDisabled();
-    // Loading state is verified by disabled combobox; spinner is implementation detail
+    expect(screen.getByRole('combobox')).toBeDisabled();
   });
 
-  test("renders clear button when clearable and has value", () => {
-    render(<Select options={defaultOptions} value="1" clearable />);
+  test('clearable: muestra el botón de limpiar cuando hay valor', () => {
+    render(<Select options={defaultOptions} value='1' clearable />);
     expect(
-      screen.getByRole("button", { name: /limpiar selección/i }),
+      screen.getByRole('button', { name: /limpiar selección/i }),
     ).toBeInTheDocument();
   });
 
-  test("hides clear button when no value", () => {
+  test('clearable: oculta el botón cuando no hay valor', () => {
     render(<Select options={defaultOptions} clearable />);
     expect(
-      screen.queryByRole("button", { name: /limpiar selección/i }),
+      screen.queryByRole('button', { name: /limpiar selección/i }),
     ).not.toBeInTheDocument();
   });
 
-  test("hides clear button when disabled", () => {
-    render(<Select options={defaultOptions} value="1" clearable disabled />);
+  test('clearable: oculta el botón cuando está deshabilitado', () => {
+    render(<Select options={defaultOptions} value='1' clearable disabled />);
     expect(
-      screen.queryByRole("button", { name: /limpiar selección/i }),
+      screen.queryByRole('button', { name: /limpiar selección/i }),
     ).not.toBeInTheDocument();
   });
 
-  test("clears selection when clear button clicked", () => {
+  test('clearable: al limpiar llama onChange con cadena vacía', () => {
     const onChange = vi.fn();
     render(
       <Select
         options={defaultOptions}
-        value="1"
+        value='1'
         clearable
         onChange={onChange}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /limpiar selección/i }));
-    expect(onChange).toHaveBeenCalledWith("");
+    fireEvent.click(screen.getByRole('button', { name: /limpiar selección/i }));
+    expect(onChange).toHaveBeenCalledWith('');
   });
 
-  test("renders search input when searchable and open", () => {
+  test('searchable: muestra el buscador al abrir', () => {
     render(<Select options={defaultOptions} searchable />);
-    const select = screen.getByRole("combobox");
+    const select = screen.getByRole('combobox');
 
     fireEvent.click(select);
-    expect(screen.getByPlaceholderText("Buscar...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Buscar...')).toBeInTheDocument();
   });
 
-  test("filters options when searching", () => {
+  test('searchable: filtra opciones al buscar', () => {
     render(<Select options={defaultOptions} searchable />);
-    const select = screen.getByRole("combobox");
+    const select = screen.getByRole('combobox');
 
     fireEvent.click(select);
-    fireEvent.change(screen.getByPlaceholderText("Buscar..."), {
-      target: { value: "Option 1" },
+    fireEvent.change(screen.getByPlaceholderText('Buscar...'), {
+      target: { value: 'Option 1' },
     });
 
-    // The filtered options appear in the dropdown listbox, check there
-    const listbox = screen.getByRole("listbox");
-    expect(listbox).toHaveTextContent("Option 1");
-    expect(listbox).not.toHaveTextContent("Option 2");
-    expect(listbox).not.toHaveTextContent("Option 3");
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveTextContent('Option 1');
+    expect(listbox).not.toHaveTextContent('Option 2');
+    expect(listbox).not.toHaveTextContent('Option 3');
   });
 
-  test("shows noResultsText when no matches", () => {
+  test('searchable: muestra noResultsText sin coincidencias', () => {
     render(
       <Select
         options={defaultOptions}
         searchable
-        noResultsText="No matches found"
+        noResultsText='No matches found'
       />,
     );
-    const select = screen.getByRole("combobox");
+    const select = screen.getByRole('combobox');
 
     fireEvent.click(select);
-    fireEvent.change(screen.getByPlaceholderText("Buscar..."), {
-      target: { value: "xyz" },
+    fireEvent.change(screen.getByPlaceholderText('Buscar...'), {
+      target: { value: 'xyz' },
     });
 
-    expect(screen.getByText("No matches found")).toBeInTheDocument();
+    expect(screen.getByText('No matches found')).toBeInTheDocument();
   });
 
-  test("renders grouped options with optgroup", () => {
+  test('searchable: Escape cierra el listbox', () => {
+    render(<Select options={defaultOptions} searchable />);
+    const select = screen.getByRole('combobox');
+
+    fireEvent.click(select);
+    expect(screen.getByPlaceholderText('Buscar...')).toBeInTheDocument();
+
+    fireEvent.keyDown(select, { key: 'Escape' });
+    expect(screen.queryByPlaceholderText('Buscar...')).not.toBeInTheDocument();
+  });
+
+  test('searchable: click por fuera cierra el listbox', () => {
+    render(<Select options={defaultOptions} searchable />);
+    const select = screen.getByRole('combobox');
+
+    fireEvent.click(select);
+    expect(screen.getByPlaceholderText('Buscar...')).toBeInTheDocument();
+
+    fireEvent.mouseDown(document.body);
+    expect(screen.queryByPlaceholderText('Buscar...')).not.toBeInTheDocument();
+  });
+
+  test('searchable con opciones agrupadas filtra por grupo', () => {
+    render(<Select options={groupedOptions} searchable />);
+    const select = screen.getByRole('combobox');
+
+    fireEvent.click(select);
+    fireEvent.change(screen.getByPlaceholderText('Buscar...'), {
+      target: { value: 'A1' },
+    });
+
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveTextContent('Option A1');
+    expect(listbox).not.toHaveTextContent('Option B1');
+  });
+
+  test('opciones agrupadas renderizan sus grupos', () => {
     render(<Select options={groupedOptions} />);
-    // grouped options render in the listbox
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
-  test("renders multiple combobox with chips and multiselectable listbox", () => {
-    render(
-      <Select options={defaultOptions} multiple defaultValue={["1", "2"]} />,
+  test('opciones deshabilitadas declaran aria-disabled', () => {
+    render(<Select options={defaultOptions} searchable />);
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('option', { name: 'Option 3' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
     );
-    const combobox = screen.getByRole("combobox");
-    expect(combobox).toHaveTextContent("Option 1");
-    expect(combobox).toHaveTextContent("Option 2");
+  });
+
+  test('opciones aceptan la forma compartida del glosario (className)', () => {
+    const options = [{ value: '1', label: 'Option 1', className: 'opt-class' }];
+    render(<Select options={options} searchable />);
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('option', { name: 'Option 1' })).toHaveClass(
+      'opt-class',
+    );
+  });
+
+  test('múltiple: chips con selección y listbox multiselectable', () => {
+    render(
+      <Select options={defaultOptions} multiple defaultValue={['1', '2']} />,
+    );
+    const combobox = screen.getByRole('combobox');
+    expect(combobox).toHaveTextContent('Option 1');
+    expect(combobox).toHaveTextContent('Option 2');
 
     fireEvent.click(combobox);
 
-    const listbox = screen.getByRole("listbox");
-    expect(listbox).toHaveAttribute("aria-multiselectable", "true");
-    expect(screen.getByRole("option", { name: "Option 1" })).toHaveAttribute(
-      "aria-selected",
-      "true",
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveAttribute('aria-multiselectable', 'true');
+    expect(screen.getByRole('option', { name: 'Option 1' })).toHaveAttribute(
+      'aria-selected',
+      'true',
     );
-    expect(screen.getByRole("option", { name: "Option 3" })).toHaveAttribute(
-      "aria-selected",
-      "false",
+    expect(screen.getByRole('option', { name: 'Option 3' })).toHaveAttribute(
+      'aria-selected',
+      'false',
     );
   });
 
-  test("toggles multiple options and emits an array", () => {
+  test('múltiple: alterna opciones y emite un array', () => {
     const onChange = vi.fn();
     render(<Select options={defaultOptions} multiple onChange={onChange} />);
 
-    fireEvent.click(screen.getByRole("combobox"));
-    fireEvent.click(screen.getByRole("option", { name: "Option 2" }));
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: 'Option 2' }));
 
-    expect(onChange).toHaveBeenCalledWith(["2"]);
-    expect(screen.getByRole("combobox")).toHaveTextContent("Option 2");
+    expect(onChange).toHaveBeenCalledWith(['2']);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Option 2');
 
-    fireEvent.click(screen.getByRole("option", { name: "Option 2" }));
+    fireEvent.click(screen.getByRole('option', { name: 'Option 2' }));
     expect(onChange).toHaveBeenLastCalledWith([]);
-    expect(screen.getByRole("combobox")).not.toHaveTextContent("Option 2");
+    expect(screen.getByRole('combobox')).not.toHaveTextContent('Option 2');
   });
 
-  test("removes a chip without closing the listbox", () => {
+  test('múltiple: quita un chip sin cerrar el listbox', () => {
     const onChange = vi.fn();
     render(
       <Select
         options={defaultOptions}
         multiple
-        defaultValue={["1", "2"]}
+        defaultValue={['1', '2']}
         onChange={onChange}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /quitar option 1/i }));
-    expect(onChange).toHaveBeenCalledWith(["2"]);
-    expect(screen.getByRole("combobox")).not.toHaveTextContent("Option 1");
+    fireEvent.click(screen.getByRole('button', { name: /quitar option 1/i }));
+    expect(onChange).toHaveBeenCalledWith(['2']);
+    expect(screen.getByRole('combobox')).not.toHaveTextContent('Option 1');
   });
 
-  test("clears all multiple values", () => {
+  test('múltiple: limpia todos los valores', () => {
     const onChange = vi.fn();
     render(
       <Select
         options={defaultOptions}
         multiple
         clearable
-        defaultValue={["1", "2"]}
+        defaultValue={['1', '2']}
         onChange={onChange}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /limpiar selección/i }));
+    fireEvent.click(screen.getByRole('button', { name: /limpiar selección/i }));
     expect(onChange).toHaveBeenCalledWith([]);
   });
 
-  test("filters multiple options when searchable", () => {
+  test('múltiple searchable: filtra opciones', () => {
     render(<Select options={defaultOptions} multiple searchable />);
 
-    fireEvent.click(screen.getByRole("combobox"));
-    fireEvent.change(screen.getByPlaceholderText("Buscar..."), {
-      target: { value: "Option 2" },
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.change(screen.getByPlaceholderText('Buscar...'), {
+      target: { value: 'Option 2' },
     });
 
-    const listbox = screen.getByRole("listbox");
-    expect(listbox).toHaveTextContent("Option 2");
-    expect(listbox).not.toHaveTextContent("Option 1");
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveTextContent('Option 2');
+    expect(listbox).not.toHaveTextContent('Option 1');
   });
 
-  test("applies custom className to wrapper", () => {
-    render(<Select options={defaultOptions} className="custom-select" />);
-    // className is applied to the wrapper div (first div in the component)
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
+  test('aplica la clase adicional al contenedor y no al control', () => {
+    render(<Select options={defaultOptions} className='custom-select' />);
+    expect(screen.getByRole('combobox')).not.toHaveClass('custom-select');
   });
 
-  test("forwards ref to select element", () => {
+  test('aplica el atributo name para formularios', () => {
+    render(<Select options={defaultOptions} name='my-select' />);
+    expect(screen.getByRole('combobox')).toHaveAttribute('name', 'my-select');
+  });
+
+  test('forwardRef: expone la ref al elemento select nativo', () => {
     const ref = vi.fn();
     render(<Select options={defaultOptions} ref={ref} />);
-    // Component uses internal selectRef, so forwarded ref may not be called directly
-    // This test documents expected behavior - ref should be forwarded in a real forwardRef implementation
-    expect(typeof ref).toBe("function");
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLSelectElement));
   });
 
-  test("applies name attribute for forms", () => {
-    render(<Select options={defaultOptions} name="my-select" />);
-    expect(screen.getByRole("combobox")).toHaveAttribute("name", "my-select");
-  });
-
-  test("applies required attribute", () => {
-    render(<Select options={defaultOptions} required />);
-    expect(screen.getByRole("combobox")).toHaveAttribute("required");
-  });
-
-  test("shows disabled options as disabled", () => {
-    render(<Select options={defaultOptions} />);
-    // Disabled options are tested implicitly by the combobox being accessible
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
-  });
-
-  test("closes dropdown on Escape key when searchable", () => {
-    render(<Select options={defaultOptions} searchable />);
-    const select = screen.getByRole("combobox");
-
-    fireEvent.click(select);
-    expect(screen.getByPlaceholderText("Buscar...")).toBeInTheDocument();
-
-    // Escape key on the select element closes the dropdown
-    fireEvent.keyDown(select, { key: "Escape" });
-    expect(screen.queryByPlaceholderText("Buscar...")).not.toBeInTheDocument();
-  });
-
-  test("renders chevron down icon", () => {
-    render(<Select options={defaultOptions} />);
-    // Chevron icon is implementation detail; component renders without error
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
-  });
-
-  test("applies error ring and border focus", () => {
-    render(<Select options={defaultOptions} error errorMessage="Error" />);
-    const select = screen.getByRole("combobox");
-    // Focus styles are tested via error state; classes verified indirectly
-    expect(select).toHaveAttribute("aria-invalid", "true");
-  });
-
-  test("clicks outside closes dropdown when searchable", () => {
-    render(<Select options={defaultOptions} searchable />);
-    const select = screen.getByRole("combobox");
-
-    fireEvent.click(select);
-    expect(screen.getByPlaceholderText("Buscar...")).toBeInTheDocument();
-
-    fireEvent.mouseDown(document.body);
-    expect(screen.queryByPlaceholderText("Buscar...")).not.toBeInTheDocument();
-  });
-
-  test("stops propagation on clear button click", () => {
+  test('limpiar no propaga el click al trigger', () => {
     const onChange = vi.fn();
     const onClick = vi.fn();
     render(
       <Select
         options={defaultOptions}
-        value="1"
+        value='1'
         clearable
         onChange={onChange}
         onClick={onClick}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /limpiar selección/i }));
-    expect(onChange).toHaveBeenCalledWith("");
+    fireEvent.click(screen.getByRole('button', { name: /limpiar selección/i }));
+    expect(onChange).toHaveBeenCalledWith('');
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  test("handles searchable with grouped options", () => {
+  test('acepta props nativas del select', () => {
+    render(<Select options={defaultOptions} autoFocus />);
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
+  });
+
+  test('navegación por teclado: ArrowDown abre el listbox del combobox', () => {
+    render(<Select options={defaultOptions} searchable />);
+    const select = screen.getByRole('combobox');
+
+    fireEvent.keyDown(select, { key: 'ArrowDown' });
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    fireEvent.keyDown(select, { key: 'Enter' });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  test('selección con teclado emite el valor', () => {
+    const onChange = vi.fn();
+    render(<Select options={defaultOptions} searchable onChange={onChange} />);
+    const select = screen.getByRole('combobox');
+
+    fireEvent.keyDown(select, { key: 'ArrowDown' });
+    fireEvent.keyDown(select, { key: 'ArrowDown' });
+    fireEvent.keyDown(select, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledWith('2');
+  });
+
+  test('el buscador filtra el listbox con las opciones del grupo visible', () => {
     render(<Select options={groupedOptions} searchable />);
-    const select = screen.getByRole("combobox");
-
-    fireEvent.click(select);
-    fireEvent.change(screen.getByPlaceholderText("Buscar..."), {
-      target: { value: "A1" },
-    });
-
-    const listbox = screen.getByRole("listbox");
-    expect(listbox).toHaveTextContent("Option A1");
-    expect(listbox).not.toHaveTextContent("Option B1");
-  });
-
-  test("shows loading state disables select", () => {
-    render(<Select options={defaultOptions} loading />);
-    const select = screen.getByRole("combobox");
-    expect(select).toBeDisabled();
-    // Loading spinner is implementation detail
-  });
-
-  test("applies disabled styles to wrapper when disabled", () => {
-    render(<Select options={defaultOptions} disabled />);
-    expect(screen.getByRole("combobox")).toHaveClass("disabled:opacity-50");
+    fireEvent.click(screen.getByRole('combobox'));
+    const listbox = screen.getByRole('listbox');
+    expect(
+      within(listbox).getByRole('option', { name: 'Option A1' }),
+    ).toBeInTheDocument();
+    expect(
+      within(listbox).getByRole('option', { name: 'Option B1' }),
+    ).toBeInTheDocument();
   });
 });

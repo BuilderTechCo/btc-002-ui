@@ -1,4 +1,4 @@
-// @buildertech/ui - Icon Barrel Export
+// @buildertechco/ui - Icon Barrel Export
 
 export { Icon } from './icon';
 export type { IconProps, IconName, IconCategory, IconSize, IconMap } from './icon.types';

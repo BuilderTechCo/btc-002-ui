@@ -2,43 +2,64 @@
 # Configuración de workspaces para monorepo
 
 packages:
-  - "packages/*"
-  - "apps/*"
+  - 'packages/*'
+  - 'apps/*'
+
+overrides:
+  vite: 6.4.6
+  # Dependencias transitivas vulnerables de Docusaurus (pnpm audit --audit-level=high)
+  # Forzadas a versiones parcheadas; no se usan 'latest' por política del repositorio.
+  tinypool@^1.1.1: 2.1.2
+  serialize-javascript@^6.0.0: 7.1.3
+  uuid@^8.3.2: 11.1.1
+  minimatch@^3.0.5: 11.0.1
+  # glob@13 trae minimatch@10.2.6 internamente; forzar a 11.0.1
+  'glob>minimatch': 11.0.1
+  # typescript-eslint trae minimatch@10.2.6 internamente; forzar a 11.0.1
+  'typescript-eslint>minimatch': 11.0.1
+  # @eslint/plugin-kit <0.3.4 vulnerable via eslint; forzar >=0.3.4
+  'eslint>@eslint/plugin-kit': 0.3.4
+  # Mantener versiones probadas para evitar romper Storybook y lint
+  playwright@^1.65.0: 1.65.0
+  '@playwright/test@^1.65.0': 1.65.0
+  prettier@^3.9.10: 3.9.10
 
 allowBuilds:
+  core-js: false
   core-js-pure: true
   esbuild: true
+  msw: false
   sharp: true
 
 catalog:
   # React ecosystem
-  react: "18.3.1"
-  react-dom: "18.3.1"
-  "@types/react": "18.3.12"
-  "@types/react-dom": "18.3.1"
+  react: '19.3.1'
+  react-dom: '19.3.1'
+  '@types/react': '19.3.3'
+  '@types/react-dom': '19.3.0'
 
   # Tailwind
-  tailwindcss: "3.4.14"
-  tailwind-merge: "2.5.4"
+  tailwindcss: '3.4.14'
+  tailwind-merge: '2.5.4'
 
   # Testing
-  playwright: "1.48.1"
-  "@playwright/test": "1.48.1"
-  tsx: "4.19.1"
+  playwright: '1.48.1'
+  '@playwright/test': '1.48.1'
+  tsx: '4.19.1'
 
   # Code quality
-  typescript: "5.6.3"
-  eslint: "9.13.0"
-  "@eslint/js": "9.13.0"
-  typescript-eslint: "8.11.0"
-  prettier: "3.3.3"
-  eslint-config-prettier: "9.1.0"
+  typescript: '5.6.3'
+  eslint: '9.13.0'
+  '@eslint/js': '9.13.0'
+  typescript-eslint: '8.11.0'
+  prettier: '3.3.3'
+  eslint-config-prettier: '9.1.0'
 
   # Utilities
-  clsx: "2.1.1"
-  lucide-react: "0.453.0"
-  glob: "11.0.0"
-  changesets: "2.27.9"
+  clsx: '2.1.1'
+  lucide-react: '0.453.0'
+  glob: '11.0.0'
+  changesets: '2.27.9'
 
   # Next.js (apps/web)
-  next: "14.2.16"
+  next: '14.2.16'

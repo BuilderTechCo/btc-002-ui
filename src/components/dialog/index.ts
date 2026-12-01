@@ -1,4 +1,4 @@
-// @buildertech/ui - Dialog Barrel Export
+// @buildertechco/ui - Dialog Barrel Export
 
 export {
   Dialog,
@@ -6,13 +6,13 @@ export {
   DialogContent,
   DialogFooter,
   DialogClose,
-} from "./dialog";
+} from './dialog';
 export type {
   DialogProps,
   DialogSize,
-  DialogAlign,
+  DialogPlacement,
   DialogHeaderProps,
   DialogContentProps,
   DialogFooterProps,
   DialogCloseProps,
-} from "./dialog";
+} from './dialog';

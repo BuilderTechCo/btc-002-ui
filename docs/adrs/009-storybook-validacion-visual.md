@@ -17,16 +17,16 @@ Se necesitaba una herramienta que no duplicara la suite visual ni sustituyera lo
 
 ## Decisión
 
-**Storybook 8.6.19** como catálogo vivo y entorno de validación, con **Vitest browser mode** para ejecutar las stories en Chromium.
+**Storybook 10.6.9** como catálogo vivo y entorno de validación, con **Vitest browser mode** para ejecutar las stories en Chromium.
 
 ### Addons
 
-| Addon                                | Uso                                                                  |
-| :----------------------------------- | :------------------------------------------------------------------- |
-| `@storybook/addon-essentials`        | Controls, Actions, Viewport, Backgrounds, Measure, Outline, Toolbars |
-| `@storybook/addon-links`             | Enlaces entre stories                                                |
-| `@storybook/addon-a11y`              | Auditoría axe por story                                              |
-| `@storybook/experimental-addon-test` | Panel de component tests + plugin de Vitest                          |
+| Addon                     | Uso                                                                  |
+| :------------------------ | :------------------------------------------------------------------- |
+| (core de Storybook)       | Controls, Actions, Viewport, Backgrounds, Measure, Outline, Toolbars |
+| `@storybook/addon-links`  | Enlaces entre stories                                                |
+| `@storybook/addon-a11y`   | Auditoría axe por story                                              |
+| `@storybook/addon-vitest` | Panel de component tests + plugin de Vitest                          |
 
 ### Configuración
 
@@ -35,10 +35,9 @@ Se necesitaba una herramienta que no duplicara la suite visual ni sustituyera lo
 ```ts
 stories: ["../src/components/**/*.stories.@(ts|tsx)"],
 addons: [
-  "@storybook/addon-essentials",
   "@storybook/addon-links",
   "@storybook/addon-a11y",
-  "@storybook/experimental-addon-test",
+  "@storybook/addon-vitest",
 ],
 framework: "@storybook/react-vite",
 viteFinal: (config) => {
@@ -64,7 +63,7 @@ viteFinal: (config) => {
 
 ### Vitest browser mode
 
-El proyecto `storybook` de `vitest.workspace.ts`:
+El proyecto `storybook` de `vitest.config.ts (test.projects)`:
 
 ```ts
 {
@@ -96,13 +95,13 @@ El proyecto `storybook` de `vitest.workspace.ts`:
 
 ```bash
 pnpm storybook           # catálogo en http://127.0.0.1:6006 (auto-open)
-pnpm build-storybook     # build estático en storybook-static/
-pnpm test:storybook      # stories en Chromium (21 archivos / 251 tests)
+pnpm build:storybook     # build estático en storybook-static/
+pnpm test:storybook      # stories en Chromium (53 archivos / 658 tests en 0.4.0)
 ```
 
 ## Resultado
 
-- Catálogo de **21 stories**.
+- Catálogo de **53 archivos de stories** (21 en la validación original del ADR).
 - **251 tests** de stories en Chromium en la ejecución registrada al aceptar este ADR (2026-11-09). Es una cifra histórica; el valor posterior de 255 citado en la documentación aún requiere revalidación.
 - Panel de accesibilidad con axe y panel de component tests operativos.
 - Toolbar verificada: viewports, backgrounds, tema, measure, outline y simulador de visión.
@@ -114,7 +113,7 @@ La ejecución histórica de la suite registrada al aceptar este ADR reportó **1
 
 - `--btc-bg-brand` = `coral-600` `#E84B29` con texto blanco = **3.84:1**.
 - No alcanza AA para texto normal (4.5:1).
-- En esa fecha era deuda conocida y no se corrigió la paleta como parte de este ADR. La paleta actual usa `coral-700` para el botón primario (5.11:1); axe no se reejecutó en la revisión del 2026-11-10.
+- En esa fecha era deuda conocida y no se corrigió la paleta como parte de este ADR. _Actualización 0.4.0 (2026-11-27): la paleta vigente usa `coral-600` para el botón primario (5.12:1) y axe se ejecutó con la suite de stories (658 tests)._
 
 ## Consecuencias
 
@@ -138,7 +137,7 @@ La ejecución histórica de la suite registrada al aceptar este ADR reportó **1
 - `.storybook/preview.tsx`
 - `.storybook/preview-head.html`
 - `.storybook/vitest.setup.ts`
-- `vitest.workspace.ts`
+- `vitest.config.ts (test.projects)`
 - `docs/arquitectura/indice.md` §5
 - `docs/adrs/005-pruebas-sin-dom.md`
 - `docs/adrs/006-playwright-regresion-visual.md`

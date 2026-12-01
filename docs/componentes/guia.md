@@ -46,8 +46,8 @@ No se usa `tailwind.config.ts`. La configuración vive en CSS:
 
 ```css
 /* app/globals.css */
-@import "tailwindcss";
-@import "@buildertechco/ui/styles/globals.css";
+@import 'tailwindcss';
+@import '@buildertechco/ui/styles/globals.css';
 
 /* Necesario para que Tailwind detecte las clases usadas por el paquete
    publicado en node_modules. Ajusta la ruta respecto a este archivo. */
@@ -69,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light">
+    <html lang='es' data-theme='light'>
       <body>{children}</body>
     </html>
   );
@@ -82,7 +82,7 @@ export default function RootLayout({
 
 ```tsx
 // app/layout.tsx
-import { getFontSans, getFontMono } from "@buildertechco/ui/lib/fonts";
+import { getFontSans, getFontMono } from '@buildertechco/ui/lib/fonts';
 
 const sans = getFontSans();
 const mono = getFontMono();
@@ -93,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${sans.variable} ${mono.variable}`}>
+    <html lang='es' className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
@@ -111,13 +111,13 @@ export default function RootLayout({
 
 ```tsx
 // app/providers.tsx
-"use client";
+'use client';
 
-import { ToastProvider } from "@buildertechco/ui";
+import { ToastProvider } from '@buildertechco/ui';
 
 export function UIProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ToastProvider position="top-right" maxToasts={5}>
+    <ToastProvider position='top-right' maxToasts={5}>
       {children}
     </ToastProvider>
   );
@@ -126,7 +126,7 @@ export function UIProviders({ children }: { children: React.ReactNode }) {
 
 ```tsx
 // app/layout.tsx
-import { UIProviders } from "./providers";
+import { UIProviders } from './providers';
 
 export default function RootLayout({
   children,
@@ -134,7 +134,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light">
+    <html lang='es' data-theme='light'>
       <body>
         <UIProviders>{children}</UIProviders>
       </body>
@@ -152,13 +152,13 @@ export default function RootLayout({
 ```tsx
 import { Button } from "@buildertechco/ui";
 
-<Button variant="primary" size="md" leftIcon="plus" leftIconCategory="action">
+<Button tone="brand" emphasis="strong" size="md" iconStart="plus" iconStartCategory="action">
   Nuevo usuario
 </Button>
 
-<Button variant="outline" size="sm">Cancelar</Button>
+<Button tone="brand" emphasis="outline" size="sm">Cancelar</Button>
 
-<Button variant="danger" loading>
+<Button tone="danger" emphasis="strong" loading>
   Eliminando…
 </Button>
 ```
@@ -170,25 +170,29 @@ import { Button } from "@buildertechco/ui";
 ### 4.2 Card
 
 ```tsx
-import { Button, Card } from "@buildertechco/ui";
+import { Button, Card } from '@buildertechco/ui';
 
-<Card variant="elevated" padding="lg">
+<Card variant='elevated' padding='lg'>
   <Card.Header>
     <Card.Title>Usuarios</Card.Title>
     <Card.Description>Lista de usuarios activos</Card.Description>
   </Card.Header>
-  <Card.Content className="space-y-btc-3">{/* contenido */}</Card.Content>
+  <Card.Content className='space-y-btc-3'>{/* contenido */}</Card.Content>
   <Card.Footer>
     <Card.Actions>
-      <Button variant="ghost">Cancelar</Button>
-      <Button variant="primary">Guardar</Button>
+      <Button tone='brand' emphasis='quiet'>
+        Cancelar
+      </Button>
+      <Button tone='brand' emphasis='strong'>
+        Guardar
+      </Button>
     </Card.Actions>
   </Card.Footer>
 </Card>;
 
-<Card variant="elevated-bordered" padding="md">
+<Card variant='elevated-bordered' padding='md'>
   <Card.Header
-    leftIcon={<Icon name="user" category="nav" size="md" aria-hidden="true" />}
+    leftIcon={<Icon name='user' category='nav' size='md' aria-hidden='true' />}
   >
     <Card.Title>Perfil</Card.Title>
     <Card.Description>Configuración de cuenta</Card.Description>
@@ -204,27 +208,27 @@ import { Button, Card } from "@buildertechco/ui";
 ### 4.3 Dialog
 
 ```tsx
-"use client";
+'use client';
 
-import { Button, Dialog } from "@buildertechco/ui";
+import { Button, Dialog } from '@buildertechco/ui';
 
 const [open, setOpen] = useState(false);
 
 <Dialog
   open={open}
   onClose={() => setOpen(false)}
-  title="Eliminar proyecto"
-  description="Esta acción no se puede deshacer."
-  size="md"
+  title='Eliminar proyecto'
+  description='Esta acción no se puede deshacer.'
+  size='md'
 >
-  <p className="text-btc-body text-btc-text-secondary">
+  <p className='text-btc-body text-btc-text-secondary'>
     ¿Eliminar el proyecto seleccionado?
   </p>
-  <Dialog.Footer className="flex justify-end gap-btc-2 mt-btc-4">
-    <Button variant="ghost" onClick={() => setOpen(false)}>
+  <Dialog.Footer className='flex justify-end gap-btc-2 mt-btc-4'>
+    <Button tone='brand' emphasis='quiet' onClick={() => setOpen(false)}>
       Cancelar
     </Button>
-    <Button variant="danger" onClick={confirm}>
+    <Button tone='danger' emphasis='strong' onClick={confirm}>
       Eliminar
     </Button>
   </Dialog.Footer>
@@ -242,14 +246,14 @@ const [open, setOpen] = useState(false);
 Single:
 
 ```tsx
-import { Select } from "@buildertechco/ui";
+import { Select } from '@buildertechco/ui';
 
 <Select
-  label="Rol"
-  placeholder="Selecciona un rol"
+  label='Rol'
+  placeholder='Selecciona un rol'
   options={[
-    { value: "admin", label: "Administrador" },
-    { value: "editor", label: "Editor" },
+    { value: 'admin', label: 'Administrador' },
+    { value: 'editor', label: 'Editor' },
   ]}
   value={role}
   onChange={setRole}
@@ -262,7 +266,7 @@ Multiple:
 
 ```tsx
 <Select
-  label="Permisos"
+  label='Permisos'
   multiple
   options={permissions}
   value={selected}
@@ -280,16 +284,16 @@ Multiple:
 ### 4.5 Table
 
 ```tsx
-import { Table } from "@buildertechco/ui";
+import { Table } from '@buildertechco/ui';
 
 <Table
   columns={[
-    { key: "name", header: "Nombre", accessor: "name", sortable: true },
-    { key: "email", header: "Email", accessor: "email" },
-    { key: "role", header: "Rol", accessor: "role", align: "center" },
+    { key: 'name', header: 'Nombre', accessor: 'name', sortable: true },
+    { key: 'email', header: 'Email', accessor: 'email' },
+    { key: 'role', header: 'Rol', accessor: 'role', align: 'center' },
   ]}
   data={users}
-  rowKey="id"
+  rowKey='id'
   sortable
   sortColumn={sortColumn}
   sortDirection={sortDirection}
@@ -300,7 +304,7 @@ import { Table } from "@buildertechco/ui";
   selectable
   selectedRows={selected}
   onSelectionChange={setSelected}
-  caption="Usuarios del sistema"
+  caption='Usuarios del sistema'
 />;
 ```
 
@@ -442,9 +446,9 @@ import { ThemeToggle } from "@buildertechco/ui";
 ### 4.12 Toast
 
 ```tsx
-"use client";
+'use client';
 
-import { Button, useToast } from "@buildertechco/ui";
+import { Button, useToast } from '@buildertechco/ui';
 
 export function SaveButton() {
   const { addToast } = useToast();
@@ -453,9 +457,9 @@ export function SaveButton() {
     <Button
       onClick={() =>
         addToast({
-          title: "Guardado",
-          message: "Los cambios se guardaron correctamente.",
-          variant: "success",
+          title: 'Guardado',
+          message: 'Los cambios se guardaron correctamente.',
+          variant: 'success',
           duration: 4000,
         })
       }
@@ -474,21 +478,21 @@ export function SaveButton() {
 ### 4.13 DropdownMenu
 
 ```tsx
-import { DropdownMenu } from "@buildertechco/ui";
+import { DropdownMenu } from '@buildertechco/ui';
 
 <DropdownMenu>
   <DropdownMenu.Trigger>Acciones</DropdownMenu.Trigger>
-  <DropdownMenu.Content align="end">
+  <DropdownMenu.Content align='end'>
     <DropdownMenu.Label>Cuenta</DropdownMenu.Label>
-    <DropdownMenu.Item icon="user" onSelect={() => goProfile()}>
+    <DropdownMenu.Item icon='user' onSelect={() => goProfile()}>
       Perfil
     </DropdownMenu.Item>
-    <DropdownMenu.Item shortcut="⌘K" onSelect={() => openSearch()}>
+    <DropdownMenu.Item shortcut='⌘K' onSelect={() => openSearch()}>
       Buscar
     </DropdownMenu.Item>
     <DropdownMenu.Separator />
     <DropdownMenu.CheckboxItem
-      value="notifications"
+      value='notifications'
       checked={on}
       onCheckedChange={setOn}
     >
@@ -511,7 +515,7 @@ import { DropdownMenu } from "@buildertechco/ui";
 | Área         | Utilidades                                                                                                                                                                                |
 | :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Colores      | `bg-btc-app`, `bg-btc-surface`, `bg-btc-raised`, `text-btc-text-primary`, `text-btc-text-secondary`, `text-btc-text-muted`, `text-btc-brand`, `bg-btc-brand`, `border-btc-border-default` |
-| Espaciado    | `p-btc-{0,1,2,3,4,6,8,12,16}`, `m-btc-*`, `gap-btc-*`, `space-y-btc-*`                                                                                                                    |
+| Espaciado    | `p-btc-{0,1,2,3,4,5,6,7,8,10,12,16,20,24}`, `m-btc-*`, `gap-btc-*`, `space-y-btc-*`                                                                                                       |
 | Radios       | `rounded-btc-xs                                                                                                                                                                           | sm       | md        | lg                          | xl      | 2xl                        | full`  |
 | Sombras      | `shadow-btc-1` … `shadow-btc-5`                                                                                                                                                           |
 | Tipografía   | `text-btc-display                                                                                                                                                                         | h1       | h2        | h3                          | h4      | body                       | body-s | control | caption | mono` |
@@ -522,7 +526,7 @@ import { DropdownMenu } from "@buildertechco/ui";
 
 - No uses colores Tailwind por defecto (`bg-blue-500`, `text-gray-900`).
 - No uses espaciado Tailwind por defecto (`p-4`, `gap-10`); usa `p-btc-4`, `gap-btc-8`.
-- Espaciado permitido: `0, 1, 2, 3, 4, 6, 8, 12, 16`.
+- Espaciado permitido: `0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24`.
 - No uses `!important` ni `transition-all`.
 - `check:design` valida estas reglas; ver [`cumplimiento.md`](../gobernanza/cumplimiento.md).
 
@@ -537,7 +541,7 @@ import { DropdownMenu } from "@buildertechco/ui";
 - `Toast` usa `role="alert"` y `aria-live="polite"`.
 - `DropdownMenu` usa `role="menu"` y variantes `menuitem*`.
 
-**Deuda de contraste implementada** (v0.1.0): el botón primario usa `coral-700` (`#C93A1E`) con texto blanco: **5.11:1** ✅ WCAG AA. Hover `coral-800` (6.97:1), pressed `coral-900` (10.28:1). La documentación registra una ejecución histórica de axe sin `color-contrast` en el botón primario; axe no se volvió a ejecutar en la revisión del 2026-11-10, así que ese resultado queda pendiente de revalidación.
+**Contraste vigente** (0.4.0): el botón primario usa `coral-600` (`#C24229`) con texto blanco: **5.12:1** ✅ WCAG AA. Hover `coral-700` (6.61:1), pressed `coral-800` (8.95:1). Ratios y deuda en [`paleta-visual.md`](../tokens/paleta-visual.md). La ejecución histórica de axe sin `color-contrast` corresponde a la paleta anterior; axe se ejecutó con la suite de stories el 2026-11-27 (658 tests).
 
 ---
 

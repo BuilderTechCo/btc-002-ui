@@ -1,33 +1,32 @@
-import { test } from "@playwright/test";
-import { testComponent } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent } from '../support/utils';
 
 /** Separator visual regression tests */
-test.describe("Separator", () => {
-  const STORY_URL = "/iframe.html?id=components-separator--horizontal";
+test.describe('Separator', () => {
+  const STORY_URL = '/iframe.html?id=components-separator--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "separator",
+      componentName: 'separator',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "horizontal" },
+        { name: 'horizontal' },
         {
-          name: "vertical",
+          name: 'vertical',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
               (node as HTMLElement).setAttribute(
-                "data-orientation",
-                "vertical",
+                'data-orientation',
+                'vertical',
               );
             });
           },
         },
         {
-          name: "decorative-false",
+          name: 'decorative-false',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-decorative", "false");
+              (node as HTMLElement).setAttribute('data-decorative', 'false');
             });
           },
         },

@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+import assert from 'node:assert/strict';
 import {
   mkdirSync,
   mkdtempSync,
@@ -6,31 +6,31 @@ import {
   rmSync,
   symlinkSync,
   writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import test from "node:test";
-import ts from "typescript";
-import { fixImportsInDir } from "./fix-imports.mjs";
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import ts from 'typescript';
+import { fixImportsInDir } from './fix-imports.mjs';
 
 function createDist() {
-  const root = mkdtempSync(join(tmpdir(), "buildertech-ui-dist-"));
-  const dist = join(root, "dist");
-  mkdirSync(join(dist, "components", "button"), { recursive: true });
-  mkdirSync(join(dist, "components", "empty-state"), { recursive: true });
-  mkdirSync(join(dist, "lib", "classnames"), { recursive: true });
-  writeFileSync(join(dist, "components", "button", "index.js"), "");
-  writeFileSync(join(dist, "components", "empty-state", "index.js"), "");
-  writeFileSync(join(dist, "components", "empty-state", "empty-state.js"), "");
-  writeFileSync(join(dist, "lib", "classnames", "classnames.js"), "");
-  writeFileSync(join(dist, "lib", "classnames.js"), "");
+  const root = mkdtempSync(join(tmpdir(), 'buildertech-ui-dist-'));
+  const dist = join(root, 'dist');
+  mkdirSync(join(dist, 'components', 'button'), { recursive: true });
+  mkdirSync(join(dist, 'components', 'empty-state'), { recursive: true });
+  mkdirSync(join(dist, 'lib', 'classnames'), { recursive: true });
+  writeFileSync(join(dist, 'components', 'button', 'index.js'), '');
+  writeFileSync(join(dist, 'components', 'empty-state', 'index.js'), '');
+  writeFileSync(join(dist, 'components', 'empty-state', 'empty-state.js'), '');
+  writeFileSync(join(dist, 'lib', 'classnames', 'classnames.js'), '');
+  writeFileSync(join(dist, 'lib', 'classnames.js'), '');
   return { root, dist };
 }
 
-test("rewrites ESM relative imports against the emitted dist structure", () => {
+test('rewrites ESM relative imports against the emitted dist structure', () => {
   const { root, dist } = createDist();
-  const entry = join(dist, "index.js");
-  const component = join(dist, "components", "empty-state", "empty-state.js");
+  const entry = join(dist, 'index.js');
+  const component = join(dist, 'components', 'empty-state', 'empty-state.js');
   writeFileSync(
     entry,
     [
@@ -38,49 +38,49 @@ test("rewrites ESM relative imports against the emitted dist structure", () => {
       'export * from "./components/empty-state";',
       'import "./components/button";',
       'const component = import("./components/empty-state");',
-    ].join("\n"),
+    ].join('\n'),
   );
   writeFileSync(
     component,
     [
       'import { clsx } from "../../lib/classnames";',
-      "import {",
-      "  Button,",
+      'import {',
+      '  Button,',
       '} from "../button";',
-    ].join("\n"),
+    ].join('\n'),
   );
 
   try {
     fixImportsInDir(dist);
 
     assert.equal(
-      readFileSync(entry, "utf8"),
+      readFileSync(entry, 'utf8'),
       [
         'export { Button } from "./components/button/index.js";',
         'export * from "./components/empty-state/index.js";',
         'import "./components/button/index.js";',
         'const component = import("./components/empty-state/index.js");',
-      ].join("\n"),
+      ].join('\n'),
     );
     assert.equal(
-      readFileSync(component, "utf8"),
+      readFileSync(component, 'utf8'),
       [
         'import { clsx } from "../../lib/classnames.js";',
-        "import {",
-        "  Button,",
+        'import {',
+        '  Button,',
         '} from "../button/index.js";',
-      ].join("\n"),
+      ].join('\n'),
     );
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("leaves package imports, explicit extensions, comments, and source maps unchanged", () => {
+test('leaves package imports, explicit extensions, comments, and source maps unchanged', () => {
   const { root, dist } = createDist();
-  const entry = join(dist, "index.js");
-  const declarations = join(dist, "index.d.ts");
-  const sourceMap = join(dist, "index.js.map");
+  const entry = join(dist, 'index.js');
+  const declarations = join(dist, 'index.d.ts');
+  const sourceMap = join(dist, 'index.js.map');
   const source = [
     'import React from "react";',
     'import styles from "./theme.css";',
@@ -88,8 +88,8 @@ test("leaves package imports, explicit extensions, comments, and source maps unc
     'import legacy from "./legacy.cjs";',
     'import modern from "./modern.mjs";',
     '// import "./missing";',
-    "const note = 'import \"./also-missing\"';",
-  ].join("\n");
+    'const note = \'import "./also-missing"\';',
+  ].join('\n');
   writeFileSync(entry, source);
   writeFileSync(
     declarations,
@@ -100,27 +100,27 @@ test("leaves package imports, explicit extensions, comments, and source maps unc
   try {
     fixImportsInDir(dist);
 
-    assert.equal(readFileSync(entry, "utf8"), source);
+    assert.equal(readFileSync(entry, 'utf8'), source);
     assert.equal(
-      readFileSync(declarations, "utf8"),
+      readFileSync(declarations, 'utf8'),
       'export type { ButtonProps } from "./components/button/index.js";',
     );
-    assert.equal(readFileSync(sourceMap, "utf8"), '{"sources":["./missing"]}');
+    assert.equal(readFileSync(sourceMap, 'utf8'), '{"sources":["./missing"]}');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("fails with the importing file and unresolved relative specifier", () => {
+test('fails with the importing file and unresolved relative specifier', () => {
   const { root, dist } = createDist();
-  const entry = join(dist, "index.js");
+  const entry = join(dist, 'index.js');
   writeFileSync(entry, 'export * from "./missing";');
 
   try {
     assert.throws(
       () => fixImportsInDir(dist),
       (error) =>
-        error.message.includes("dist/index.js") &&
+        error.message.includes('dist/index.js') &&
         error.message.includes('"./missing"'),
     );
   } finally {
@@ -128,9 +128,9 @@ test("fails with the importing file and unresolved relative specifier", () => {
   }
 });
 
-test("does not add extensions again on repeated builds", () => {
+test('does not add extensions again on repeated builds', () => {
   const { root, dist } = createDist();
-  const entry = join(dist, "index.js");
+  const entry = join(dist, 'index.js');
   writeFileSync(entry, 'export { Button } from "./components/button";');
 
   try {
@@ -138,7 +138,7 @@ test("does not add extensions again on repeated builds", () => {
     fixImportsInDir(dist);
 
     assert.equal(
-      readFileSync(entry, "utf8"),
+      readFileSync(entry, 'utf8'),
       'export { Button } from "./components/button/index.js";',
     );
   } finally {
@@ -146,56 +146,56 @@ test("does not add extensions again on repeated builds", () => {
   }
 });
 
-test("rewrites declaration imports so package types resolve with NodeNext", () => {
-  const root = mkdtempSync(join(tmpdir(), "buildertech-ui-types-"));
-  const packageRoot = join(root, "package");
-  const packageDist = join(packageRoot, "dist");
-  const scopedPackage = join(root, "node_modules", "@fixture");
-  mkdirSync(join(packageDist, "components", "button"), { recursive: true });
+test('rewrites declaration imports so package types resolve with NodeNext', () => {
+  const root = mkdtempSync(join(tmpdir(), 'buildertech-ui-types-'));
+  const packageRoot = join(root, 'package');
+  const packageDist = join(packageRoot, 'dist');
+  const scopedPackage = join(root, 'node_modules', '@fixture');
+  mkdirSync(join(packageDist, 'components', 'button'), { recursive: true });
   mkdirSync(scopedPackage, { recursive: true });
   writeFileSync(
-    join(packageRoot, "package.json"),
+    join(packageRoot, 'package.json'),
     JSON.stringify({
-      name: "@fixture/ui",
-      type: "module",
+      name: '@fixture/ui',
+      type: 'module',
       exports: {
-        ".": {
-          types: "./dist/index.d.ts",
-          import: "./dist/index.js",
+        '.': {
+          types: './dist/index.d.ts',
+          import: './dist/index.js',
         },
-        "./button": {
-          types: "./dist/components/button/index.d.ts",
-          import: "./dist/components/button/index.js",
+        './button': {
+          types: './dist/components/button/index.d.ts',
+          import: './dist/components/button/index.js',
         },
       },
     }),
   );
-  writeFileSync(join(packageDist, "index.js"), "export {};");
+  writeFileSync(join(packageDist, 'index.js'), 'export {};');
   writeFileSync(
-    join(packageDist, "index.d.ts"),
+    join(packageDist, 'index.d.ts'),
     [
       'export type { ButtonProps } from "./components/button";',
       'export type ButtonReference = import("./components/button").ButtonProps;',
-    ].join("\n"),
+    ].join('\n'),
   );
   writeFileSync(
-    join(packageDist, "components", "button", "index.js"),
-    "export {};",
+    join(packageDist, 'components', 'button', 'index.js'),
+    'export {};',
   );
   writeFileSync(
-    join(packageDist, "components", "button", "index.d.ts"),
+    join(packageDist, 'components', 'button', 'index.d.ts'),
     'export type { ButtonProps } from "./button";',
   );
   writeFileSync(
-    join(packageDist, "components", "button", "button.js"),
-    "export {};",
+    join(packageDist, 'components', 'button', 'button.js'),
+    'export {};',
   );
   writeFileSync(
-    join(packageDist, "components", "button", "button.d.ts"),
-    "export interface ButtonProps { label: string }",
+    join(packageDist, 'components', 'button', 'button.d.ts'),
+    'export interface ButtonProps { label: string }',
   );
-  symlinkSync(packageRoot, join(scopedPackage, "ui"), "dir");
-  const consumer = join(root, "consumer.mts");
+  symlinkSync(packageRoot, join(scopedPackage, 'ui'), 'dir');
+  const consumer = join(root, 'consumer.mts');
   writeFileSync(
     consumer,
     [
@@ -203,8 +203,8 @@ test("rewrites declaration imports so package types resolve with NodeNext", () =
       'import type { ButtonProps as ButtonSubpathProps } from "@fixture/ui/button";',
       'const fromRoot: ButtonProps = { label: "root" };',
       'const fromSubpath: ButtonSubpathProps = { label: "subpath" };',
-      "void [fromRoot, fromSubpath];",
-    ].join("\n"),
+      'void [fromRoot, fromSubpath];',
+    ].join('\n'),
   );
 
   try {
@@ -223,21 +223,21 @@ test("rewrites declaration imports so package types resolve with NodeNext", () =
 
     assert.deepEqual(
       diagnostics.map((diagnostic) =>
-        ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
+        ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'),
       ),
       [],
     );
     assert.equal(
-      readFileSync(join(packageDist, "index.d.ts"), "utf8"),
+      readFileSync(join(packageDist, 'index.d.ts'), 'utf8'),
       [
         'export type { ButtonProps } from "./components/button/index.js";',
         'export type ButtonReference = import("./components/button/index.js").ButtonProps;',
-      ].join("\n"),
+      ].join('\n'),
     );
     assert.equal(
       readFileSync(
-        join(packageDist, "components", "button", "index.d.ts"),
-        "utf8",
+        join(packageDist, 'components', 'button', 'index.d.ts'),
+        'utf8',
       ),
       'export type { ButtonProps } from "./button.js";',
     );

@@ -1,70 +1,69 @@
-import { test } from "@playwright/test";
-import { testComponent } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent } from '../support/utils';
 
 /** Badge visual regression tests */
-test.describe("Badge", () => {
-  const STORY_URL = "/iframe.html?id=components-badge--default";
+test.describe('Badge', () => {
+  const STORY_URL = '/iframe.html?id=components-badge--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "badge",
+      componentName: 'badge',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "default" },
+        { name: 'default' },
         {
-          name: "success",
+          name: 'success',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "success");
+              (node as HTMLElement).setAttribute('data-variant', 'success');
             });
           },
         },
         {
-          name: "warning",
+          name: 'warning',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "warning");
+              (node as HTMLElement).setAttribute('data-variant', 'warning');
             });
           },
         },
         {
-          name: "error",
+          name: 'error',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "error");
+              (node as HTMLElement).setAttribute('data-variant', 'error');
             });
           },
         },
         {
-          name: "info",
+          name: 'info',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "info");
+              (node as HTMLElement).setAttribute('data-variant', 'info');
             });
           },
         },
         {
-          name: "brand",
+          name: 'brand',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "brand");
+              (node as HTMLElement).setAttribute('data-variant', 'brand');
             });
           },
         },
         {
-          name: "sm",
+          name: 'sm',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-size", "sm");
+              (node as HTMLElement).setAttribute('data-size', 'sm');
             });
           },
         },
         {
-          name: "with-dot",
+          name: 'with-dot',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-dot", "true");
+              (node as HTMLElement).setAttribute('data-dot', 'true');
             });
           },
         },

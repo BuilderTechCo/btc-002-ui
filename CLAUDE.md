@@ -13,20 +13,20 @@ Guía de trabajo para agentes y colaboradores del Design System `@buildertechco/
 - **Estructura**: single-package en la raíz del repositorio (`btc-002-ui/`). No hay `packages/ui/`.
 - **Estilo**: Tailwind CSS v4 CSS-first (`@theme inline`) + tokens `btc-*`.
 - **Calidad**: 12 reglas visuales (`check:design`) + guardarraíl anti-lógica-de-negocio, contrato de exports, typecheck estricto, lint, tests unit/integration, Storybook component tests y regresión visual Playwright.
-- **Documentación**: `docs/` es la fuente de verdad. Todo cambio de API o de tokens debe actualizar docs y `CHANGELOG.md`.
+- **Documentación**: `website/docs/` es el portal publicado (Docusaurus + MDX, 75 páginas); `docs/` se conserva como material de referencia de la migración v1.0.0-draft. Todo cambio de API o de tokens debe actualizar ambos y `CHANGELOG.md`.
 
 ### Versiones reales
 
 | Herramienta       | Versión                            |
 | :---------------- | :--------------------------------- |
 | Node              | `>=26` (`.nvmrc` incluido)         |
-| pnpm              | `9.12.0`                           |
-| React / React DOM | `18.3.1`                           |
+| pnpm              | `12.23.0`                          |
+| React / React DOM | `19.3.1`                           |
 | TypeScript        | `5.9.3` (rango `^5.7.2`)           |
 | Vite              | `5.4.21`                           |
-| Vitest            | `2.1.9`                            |
+| Vitest            | `4.1.12`                           |
 | Playwright        | `1.65.0` (Chromium 1254 instalado) |
-| Storybook         | `8.6.19`                           |
+| Storybook         | `10.6.9`                           |
 | Tailwind CSS      | `4.3.5`                            |
 
 ---
@@ -43,7 +43,7 @@ src/
 │   ├── classnames/           # clsx + tailwind-merge
 │   ├── icon/                 # Wrapper semántico de Lucide
 │   └── fonts/                # Helpers next/font
-├── components/               # 21 directorios / 23 componentes públicos
+├── components/               # 64 directorios / 66 componentes públicos
 │   ├── <componente>/
 │   │   ├── <componente>.tsx
 │   │   ├── <componente>.test.tsx
@@ -55,7 +55,7 @@ src/
     └── setup-unit.ts         # Unit (Node)
 
 e2e/
-├── visual/                   # 22 specs + snapshots (3285 PNGs)
+├── visual/                   # 54 specs + snapshots
 └── support/                  # global setup/teardown y utilidades
 
 .storybook/
@@ -68,12 +68,13 @@ scripts/                      # check-design, contract, files, suppressions, bui
 docs/                         # Arquitectura, ADRs, componentes, tokens, guías
 ```
 
-### Componentes públicos (23)
+### Componentes públicos (55)
 
 - **Base (16)**: Button, Card, Dialog, Select, Table, NavLink, Badge, TextField, EmptyState, LoadingState, ErrorState, ErrorPage, CopyButton, BackButton, ThemeToggle, Skeleton.
 - **Primitivas (7)**: Toast, ToastProvider, ToastViewport, Label, Separator, Slot, DropdownMenu.
+- **Ampliación 0.4.0 (32)**: Heading, Paragraph, Text, Box, Container, List, Image, Avatar, Kpi, TextArea, Checkbox, Switch, Radio, NumberField, PasswordField, PhoneField, Slider, FileUpload, LinkButton, ButtonGroup, Tabs, Breadcrumbs, Pagination, Sidebar, Steps, Progress, Alert, StatusNetwork, Tooltip, Accordion, Drawer, DownloadButton.
 
-`Card`, `Dialog` y `DropdownMenu` son compound: exponen sub-componentes estáticos (`Card.Header`, `Dialog.Footer`, `DropdownMenu.Item`) y también exports nombrados.
+`Card`, `Dialog`, `DropdownMenu`, `Tabs`, `Accordion` y `Radio` (`Radio.Group`) son compound: exponen sub-componentes estáticos y también exports nombrados.
 
 ---
 
@@ -81,15 +82,18 @@ docs/                         # Arquitectura, ADRs, componentes, tokens, guías
 
 ```bash
 pnpm build
-pnpm build-storybook
+pnpm build:storybook
+pnpm build:docs                # portal Docusaurus → website/build
 pnpm check:component-files
 pnpm check:contract
 pnpm check:design
 pnpm check:suppressions
+pnpm dev:docs                  # servidor de desarrollo de Docusaurus
 pnpm format                    # Prettier en todo el repositorio
 pnpm format:check              # verificar todo el repositorio sin modificar
 pnpm lint
 pnpm quality:verify            # typecheck + lint + check:design + test
+pnpm serve:docs                # servir website/build
 pnpm storybook                 # http://127.0.0.1:6006 (auto-open)
 pnpm test                      # unit + integration
 pnpm test:consumer             # Vite/Tailwind package-consumer smoke test
@@ -114,21 +118,21 @@ pnpm typecheck
 - El auto-open se verificó interceptando `BROWSER`; abre `http://127.0.0.1:6006/`.
 - Si el puerto está ocupado por una instancia vieja, Storybook falla o sirve la versión anterior. Detén la instancia antes de reiniciar.
 - Cambios en `.storybook/main.ts` requieren reinicio; `preview.tsx` y `preview-head.html` recargan en caliente.
-- **API legacy de Storybook 8.6.19**: `parameters.viewport.viewports` y `parameters.backgrounds.values`. No migrar a `options` sin actualizar Storybook.
+- **Storybook 10.6.9**: `parameters.viewport.options` + `initialGlobals.viewport` son la API vigente; el antiguo `viewports`/`defaultViewport` ya no se usa.
 - `preview-head.html` fuerza `#storybook-root { width: 100%; flex: 1 1 auto; }` para evitar el colapso de `layout: centered`.
-- El decorador global aplica `data-theme` en `<html>` y un contenedor de 1024/1280px centrado.
-- Addons: `@storybook/addon-essentials`, `@storybook/addon-links`, `@storybook/addon-a11y`, `@storybook/experimental-addon-test`.
+- El decorador global aplica `data-theme` en `<html>` y un contenedor de hasta 1280px: el contenido pequeño se centra y los componentes de ancho completo (tablas, formularios) ocupan el ancho disponible.
+- Addons: `@storybook/addon-links`, `@storybook/addon-a11y`, `@storybook/addon-docs` y `@storybook/addon-vitest`. Controls, Actions, Viewport, Backgrounds, Measure y Outline están en el core desde Storybook 9.
 - Tests de stories: Vitest browser mode con Chromium/Playwright. Requiere `~/.cache/ms-playwright/chromium-1254` (y `chromium_headless_shell-1254`).
 
 ### Vitest
 
-`vitest.workspace.ts` define 3 proyectos:
+`vitest.config.ts` (`test.projects`) define 3 proyectos:
 
-| Proyecto      | Entorno  | Include                                           | Setup                        |
-| :------------ | :------- | :------------------------------------------------ | :--------------------------- |
-| `unit`        | Node     | `src/lib/**/*.{test,spec}.{ts,tsx}`               | `src/test/setup-unit.ts`     |
-| `integration` | jsdom    | `src/components/**/*.{test,spec}.{ts,tsx}`        | `src/test/setup.ts`          |
-| `storybook`   | Chromium | generado por `@storybook/experimental-addon-test` | `.storybook/vitest.setup.ts` |
+| Proyecto      | Entorno  | Include                                    | Setup                        |
+| :------------ | :------- | :----------------------------------------- | :--------------------------- |
+| `unit`        | Node     | `src/lib/**/*.{test,spec}.{ts,tsx}`        | `src/test/setup-unit.ts`     |
+| `integration` | jsdom    | `src/components/**/*.{test,spec}.{ts,tsx}` | `src/test/setup.ts`          |
+| `storybook`   | Chromium | generado por `@storybook/addon-vitest`     | automático (Storybook ≥10.3) |
 
 El proyecto `storybook` **no** extiende `vitest.config.ts` para evitar el warning de `test.include`; el plugin genera el include desde el índice de stories.
 
@@ -138,7 +142,7 @@ El proyecto `storybook` **no** extiende `vitest.config.ts` para evitar el warnin
 - 8 proyectos: `light-mobile`, `dark-mobile`, `light-tablet`, `dark-tablet`, `light-laptop`, `dark-laptop`, `light-desktop`, `dark-desktop`.
 - Viewports reales: 360×800, 768×1024, 1024×1024, 1440×1024.
 - `webServer` arranca Storybook en local (`reuseExistingServer: true`) y se desactiva en CI.
-- Snapshots en `e2e/visual/snapshots/` (3285 PNGs, gitignored vía `.git/info/exclude`).
+- Snapshots en `e2e/visual/snapshots/` (~10k PNGs, ignorados por `.gitignore` por decisión del DS Owner; regenerables con `pnpm test:visual --update-snapshots`).
 
 ---
 
@@ -150,8 +154,9 @@ El proyecto `storybook` **no** extiende `vitest.config.ts` para evitar el warnin
 - **Props extendidas** de elementos HTML nativos; usa `Omit` cuando se sobrescribe `onChange`, `size`, etc.
 - **Type aliases** para props vacías.
 - **Iconos**: `Icon` con `name`, `category`, `size`, `color`, `aria-label`, `decorative`.
-- **Botones y TextField**: los iconos se pasan por nombre (`leftIcon="plus"`), no como ReactNode.
-- **Clases**: solo utilidades `btc-*`; escala de espaciado `0,1,2,3,4,6,8,12,16`; radios y sombras definidos; sin `!important`; sin `transition-all`.
+- **Botones y TextField**: los iconos se pasan por nombre (`iconStart='plus'`), no como ReactNode.
+- **Cadenas**: comilla **simple** en TypeScript/JavaScript y en atributos JSX (`singleQuote` + `jsxSingleQuote` en `.prettierrc.json`). La doble solo se permite cuando la cadena contiene una comilla simple y Prettier decide escaparla.
+- **Clases**: solo utilidades `btc-*`; escala de espaciado `0,1,2,3,4,5,6,7,8,10,12,16,20,24`; radios y sombras definidos; sin `!important`; sin `transition-all`.
 - **Tema**: se aplica en `<html data-theme="light|dark">`; los portales a `document.body` (Dialog, Toast, DropdownMenu) dependen de ello.
 - **Portales**: Dialog y Toast usan `document.body` por defecto; `portalId` es opcional.
 
@@ -172,8 +177,8 @@ pnpm test:consumer
 pnpm build
 ```
 
-- **Estado verificado (2026-11-10)**: 334 tests unit/integration pasaron en dos ejecuciones, 255 tests de Storybook en 21 archivos, 0 violaciones `check:design`; `test:static`, `format:check`, build, `build-storybook`, `test:consumer` y `npm pack --dry-run` también pasaron.
-- **Bloqueo Playwright**: `test:visual` no se ejecutó en la validación del 2026-11-10 y no está en `quality:verify`; los snapshots no están versionados y faltan en un checkout limpio. Como el test es obligatorio antes del commit, no se puede aprobar el gate desde un checkout sin baselines reproducibles. No actualices snapshots sin aprobación del DS Owner.
+- **Estado verificado (2026-11-30)**: 919 tests unit/integration (68 archivos), 732 tests de Storybook en 64 archivos, 712 snapshots visuales, 0 violaciones `check:design`; cobertura 90.43% líneas / 82.95% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer`, `test:storybook` y `test:visual`.
+- **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
 - No hay CI ni Husky configurados; la validación es local y obligatoria antes del commit/PR. Los comandos completos están en `AGENTS.md`.
 
@@ -181,24 +186,26 @@ pnpm build
 
 ## 6. Documentación
 
-| Documento                                | Cuándo actualizarlo                               |
-| :--------------------------------------- | :------------------------------------------------ |
-| `README.md`                              | Comandos, stack, estructura, conteos, instalación |
-| `CHANGELOG.md`                           | Todo cambio visible para consumidores             |
-| `CLASIFICACION.md`                       | Cambios en tests/deuda conocida                   |
-| `docs/tokens/especificacion-api.md`      | Cambios de props o exports                        |
-| `docs/componentes/guia.md`               | Ejemplos de uso e instalación                     |
-| `docs/tokens/paleta-visual.md`           | Tokens de color o ratios de contraste             |
-| `docs/tokens/dimensiones-disposicion.md` | Espaciado, elevación, z-index o reglas            |
-| `docs/gobernanza/cumplimiento.md`        | Reglas, excepciones o procesos                    |
-| `docs/arquitectura/indice.md`            | Estructura, principios, testing                   |
-| `docs/adrs/`                             | Decisiones arquitectónicas nuevas                 |
-| `docs/guias/`                            | Flujo de contribución, release y migración        |
-| `docs/gobernanza/versionado.md`          | Incrementos SemVer por issue y PR                 |
+| Documento                                | Cuándo actualizarlo                                  |
+| :--------------------------------------- | :--------------------------------------------------- |
+| `README.md`                              | Comandos, stack, estructura, conteos, instalación    |
+| `website/docs/`                          | Portal publicado: fundamentos, componentes, guías    |
+| `website/docusaurus.config.ts`           | Navegación, identidad visual e integración Storybook |
+| `CHANGELOG.md`                           | Todo cambio visible para consumidores                |
+| `CLASIFICACION.md`                       | Cambios en tests/deuda conocida                      |
+| `docs/tokens/especificacion-api.md`      | Cambios de props o exports                           |
+| `docs/componentes/guia.md`               | Ejemplos de uso e instalación                        |
+| `docs/tokens/paleta-visual.md`           | Tokens de color o ratios de contraste                |
+| `docs/tokens/dimensiones-disposicion.md` | Espaciado, elevación, z-index o reglas               |
+| `docs/gobernanza/cumplimiento.md`        | Reglas, excepciones o procesos                       |
+| `docs/arquitectura/indice.md`            | Estructura, principios, testing                      |
+| `docs/adrs/`                             | Decisiones arquitectónicas nuevas                    |
+| `docs/guias/`                            | Flujo de contribución, release y migración           |
+| `docs/gobernanza/versionado.md`          | Incrementos SemVer por issue y PR                    |
 
 ### Deuda conocida de accesibilidad
 
-**Resuelta según la última evidencia documentada**: el botón primario usa `--btc-action-primary: coral-700 (#C93A1E)` con texto blanco: **5.11:1** ✅ WCAG AA. Hover `coral-800` (6.97:1), pressed `coral-900` (10.28:1). Axe no se volvió a ejecutar el 2026-11-10. `coral-600` se conserva como primitiva de marca (`--btc-brand`) para acentos no textuales.
+**Resuelta según la última evidencia documentada**: el botón primario usa `--btc-action-primary: coral-600 (#c24229)` con texto blanco: **5.12:1** ✅ WCAG AA. Hover `coral-700` (6.61:1), pressed `coral-800` (8.95:1). Axe se ejecutó con la suite de stories el 2026-11-27 (658 tests). `coral-600` es además la primitiva de marca (`--btc-brand`) para acentos no textuales.
 
 ---
 

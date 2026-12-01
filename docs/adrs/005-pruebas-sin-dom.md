@@ -15,14 +15,18 @@ Con la evolución del DS aparecieron necesidades que el render estático no cubr
 **Tests unitarios sin DOM** para utilidades y contratos de markup:
 
 ```tsx
-import { renderToStaticMarkup } from "react-dom/server";
-import { Button } from "@buildertechco/ui";
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Button } from '@buildertechco/ui';
 
-test("Button primary render", () => {
-  const html = renderToStaticMarkup(<Button variant="primary">Click</Button>);
-  expect(html).toContain("bg-btc-action-primary");
-  expect(html).toContain("text-btc-text-on-brand");
-  expect(html).toContain("rounded-btc-md");
+test('Button primary render', () => {
+  const html = renderToStaticMarkup(
+    <Button tone='brand' emphasis='strong'>
+      Click
+    </Button>,
+  );
+  expect(html).toContain('bg-btc-action-primary');
+  expect(html).toContain('text-btc-text-on-brand');
+  expect(html).toContain('rounded-btc-md');
 });
 ```
 
@@ -61,7 +65,7 @@ Los tests viven junto al código:
 
 ## Implementación
 
-- `vitest.workspace.ts` define `unit`, `integration` y `storybook`.
+- `vitest.config.ts (test.projects)` define `unit`, `integration` y `storybook`.
 - `src/test/setup-unit.ts` y `src/test/setup.ts` contienen los setups.
 - `package.json`:
   - `test`: `vitest run --project=unit --project=integration`.

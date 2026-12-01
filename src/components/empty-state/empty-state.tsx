@@ -1,135 +1,110 @@
-// @buildertech/ui - EmptyState Component
-// Estado vacío ilustrado con acción opcional
+// @buildertechco/ui - EmptyState Component
+// Estado vacío ilustrado con acción principal y secundaria opcionales.
 
-import { type HTMLAttributes } from "react";
-import { clsx } from "../../lib/classnames";
-import { Icon } from "../../lib/icon";
-import { Button } from "../button";
+import { forwardRef } from 'react';
+import { clsx } from '@/lib/classnames';
+import { Icon } from '@/lib/icon';
+import { Button } from '../button';
+import type {
+  EmptyStateIllustration,
+  EmptyStateProps,
+} from './empty-state.types';
+import { emptyStateStyles } from './empty-state.styles';
 
-export type EmptyStateIllustration =
-  | "default"
-  | "folder"
-  | "inbox"
-  | "users"
-  | "package"
-  | "target"
-  | "building"
-  | "building2";
-
-export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
-  /** Título principal */
-  title: string;
-
-  /** Descripción */
-  description?: string;
-
-  /** Ilustración */
-  illustration?: EmptyStateIllustration;
-
-  /** Acción principal */
-  action?: {
-    label: string;
-    onClick: () => void;
-    variant?: "primary" | "outline" | "ghost";
-    icon?: string;
-  };
-
-  /** Acción secundaria */
-  secondaryAction?: {
-    label: string;
-    onClick: () => void;
-  };
-
-  /** Tamaño del contenedor */
-  size?: "sm" | "md" | "lg";
-
-  /** Centrar contenido */
-  centered?: boolean;
-}
-
-const sizeClasses = {
-  sm: "max-w-sm p-btc-6",
-  md: "max-w-md p-btc-8",
-  lg: "max-w-lg p-btc-8",
-};
-
+/** Mapa de ilustración → nombre de icono (categoría `empty`) */
 const illustrationIcons: Record<EmptyStateIllustration, string> = {
-  default: "package",
-  folder: "folder",
-  inbox: "inbox",
-  users: "users",
-  package: "package",
-  target: "target",
-  building: "building",
-  building2: "building2",
+  default: 'package',
+  folder: 'folder',
+  inbox: 'inbox',
+  users: 'users',
+  package: 'package',
+  target: 'target',
+  building: 'building',
+  building2: 'building2',
 };
 
-export function EmptyState({
-  title,
-  description,
-  illustration = "default",
-  action,
-  secondaryAction,
-  size = "md",
-  centered = true,
-  className = "",
-  ...props
-}: EmptyStateProps) {
-  return (
-    <div
-      className={clsx(
-        "rounded-btc-lg bg-btc-surface border border-btc-border-default",
-        "flex flex-col items-center text-center gap-btc-4",
-        sizeClasses[size],
-        centered && "mx-auto",
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex size-16 rounded-btc-full bg-btc-brand/10 items-center justify-center text-btc-brand">
-        <Icon
-          name={illustrationIcons[illustration]}
-          category="empty"
-          size="xl"
-          aria-hidden="true"
-        />
-      </div>
+/**
+ * Equivalencias del glosario para la variante de la acción:
+ * `primary` → tone=brand + emphasis=strong; `outline` → emphasis=outline; `ghost` → emphasis=quiet.
+ * La API pública de EmptyState (action.variant) no cambia; la traducción es interna.
+ */
+const actionVariantProps = {
+  primary: { tone: 'brand', emphasis: 'strong' },
+  outline: { tone: 'brand', emphasis: 'outline' },
+  ghost: { tone: 'brand', emphasis: 'quiet' },
+} as const;
 
-      <div className="flex flex-col gap-btc-2 w-full">
-        <h3 className="text-btc-h3 font-semibold text-btc-text-primary">
-          {title}
-        </h3>
-        {description && (
-          <p className="text-btc-body text-btc-text-primary">{description}</p>
+export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
+  (
+    {
+      title,
+      description,
+      illustration = 'default',
+      action,
+      secondaryAction,
+      size = 'md',
+      centered = true,
+      className = '',
+      ...props
+    },
+    ref,
+  ) => {
+    return (
+      <div
+        ref={ref}
+        className={clsx(
+          emptyStateStyles.container,
+          emptyStateStyles.size[size],
+          centered && emptyStateStyles.centered,
+          className,
         )}
-      </div>
+        {...props}
+      >
+        <div className={emptyStateStyles.illustration}>
+          <Icon
+            name={illustrationIcons[illustration]}
+            category='empty'
+            size='xl'
+            aria-hidden='true'
+          />
+        </div>
 
-      {(action || secondaryAction) && (
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-btc-2 w-full mt-btc-2">
-          {action && (
-            <Button
-              variant={action.variant ?? "primary"}
-              leftIcon={action.icon}
-              leftIconCategory="action"
-              onClick={action.onClick}
-              className="w-full sm:w-auto"
-            >
-              {action.label}
-            </Button>
-          )}
-          {secondaryAction && (
-            <Button
-              variant="ghost"
-              onClick={secondaryAction.onClick}
-              className="w-full sm:w-auto"
-            >
-              {secondaryAction.label}
-            </Button>
+        <div className={emptyStateStyles.content}>
+          <h3 className={emptyStateStyles.title}>{title}</h3>
+          {description && (
+            <p className={emptyStateStyles.description}>{description}</p>
           )}
         </div>
-      )}
-    </div>
-  );
-}
 
-/** Export types (ya exportados arriba) */
+        {(action || secondaryAction) && (
+          <div className={emptyStateStyles.actions}>
+            {action && (
+              <Button
+                {...actionVariantProps[action.variant ?? 'primary']}
+                iconStart={action.icon}
+                iconStartCategory='action'
+                onClick={action.onClick}
+                className={emptyStateStyles.actionButton}
+              >
+                {action.label}
+              </Button>
+            )}
+            {secondaryAction && (
+              <Button
+                emphasis='quiet'
+                onClick={secondaryAction.onClick}
+                className={emptyStateStyles.actionButton}
+              >
+                {secondaryAction.label}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  },
+);
+
+EmptyState.displayName = 'EmptyState';
+
+export default EmptyState;

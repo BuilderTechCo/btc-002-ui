@@ -1,20 +1,31 @@
-/* @buildertech/ui - Global Styles
+/* @buildertechco/ui - Global Styles <!-- VERSION -->v1.0.0-draft<!-- /VERSION -->
+ * @theme static → emite --btc-* como CSS custom properties reales (para var() en documentación)
  * @theme inline → mapea --btc-* a utilidades Tailwind btc-*
- * Versión: 0.1.0
+ * Consume tokens.css como única fuente de verdad
  */
 
-@import "./tokens.css";
-@import "tailwindcss";
+@import './tokens.css';
+/* Sin preflight de Tailwind: este archivo ya define su propio reset en
+   @layer base, y el preflight inyecta una regla forzada. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
-@theme inline {
+@theme static {
+  /* NOTA: los tokens canónicos --btc-radius-* y --btc-space-* NO se redeclaran
+   * aquí. tokens.css ya los emite en :root; redeclararlos como
+   * `--btc-radius-md: var(--btc-radius-md)` crea una autorreferencia que CSS
+   * invalida (computed value vacío → radios y espaciados colapsan a 0). */
+
   /* ============================================
-   * COLORES SEMÁNTICOS → utilidades bg-btc-*, text-btc-*, border-btc-*
+   * ROLES SEMÁNTICOS → emiten como CSS custom properties
+   * Para uso con var() en documentación y estilos inline
    * ============================================ */
 
   /* Fondos */
   --color-btc-app: var(--btc-bg-app);
   --color-btc-surface: var(--btc-bg-surface);
   --color-btc-raised: var(--btc-bg-raised);
+  --color-btc-nav-active: var(--btc-nav-active-bg);
   --color-btc-brand: var(--btc-bg-brand);
 
   /* Textos */
@@ -29,6 +40,7 @@
   --color-btc-border: var(--btc-border-default);
   --color-btc-border-subtle: var(--btc-border-subtle);
   --color-btc-border-default: var(--btc-border-default);
+  --color-btc-border-brand: var(--btc-border-brand);
   --color-btc-border-strong: var(--btc-border-strong);
   --color-btc-border-focus: var(--btc-border-focus);
 
@@ -80,10 +92,7 @@
   --color-btc-action-ghost-hover-bg: var(--btc-action-ghost-hover-bg);
   --color-btc-action-ghost-hover-text: var(--btc-action-ghost-hover-text);
 
-  /* ============================================
-   * RADIOS → rounded-btc-*
-   * ============================================ */
-
+  /* Radios → --radius-btc-* */
   --radius-btc-xs: var(--btc-radius-xs);
   --radius-btc-sm: var(--btc-radius-sm);
   --radius-btc-md: var(--btc-radius-md);
@@ -92,92 +101,167 @@
   --radius-btc-2xl: var(--btc-radius-2xl);
   --radius-btc-full: var(--btc-radius-full);
 
-  /* ============================================
-   * SOMBRAS (Elevation) → shadow-btc-*
-   * ============================================ */
+  /* Iconografía → --size-btc-icon-*, --stroke-width-btc-icon-* */
+  --size-btc-icon-xs: var(--btc-icon-size-xs);
+  --size-btc-icon-sm: var(--btc-icon-size-sm);
+  --size-btc-icon-md: var(--btc-icon-size-md);
+  --size-btc-icon-lg: var(--btc-icon-size-lg);
+  --size-btc-icon-xl: var(--btc-icon-size-xl);
+  --size-btc-icon-2xl: var(--btc-icon-size-2xl);
 
+  --stroke-width-btc-icon-thin: var(--btc-icon-stroke-thin);
+  --stroke-width-btc-icon-normal: var(--btc-icon-stroke-normal);
+  --stroke-width-btc-icon-bold: var(--btc-icon-stroke-bold);
+
+  /* Sombras (Elevation) → --shadow-btc-* */
+  --shadow-btc-0: var(--btc-elevation-0);
   --shadow-btc-1: var(--btc-elevation-1);
   --shadow-btc-2: var(--btc-elevation-2);
   --shadow-btc-3: var(--btc-elevation-3);
   --shadow-btc-4: var(--btc-elevation-4);
   --shadow-btc-5: var(--btc-elevation-5);
 
-  /* ============================================
-   * ESPACIADO → p-btc-*, m-btc-*, gap-btc-*, space-btc-*
-   * ============================================ */
-
+  /* Espaciado → --spacing-btc-* */
   --spacing-btc-0: var(--btc-space-0);
   --spacing-btc-1: var(--btc-space-1);
   --spacing-btc-2: var(--btc-space-2);
   --spacing-btc-3: var(--btc-space-3);
   --spacing-btc-4: var(--btc-space-4);
+  --spacing-btc-5: var(--btc-space-5);
   --spacing-btc-6: var(--btc-space-6);
+  --spacing-btc-7: var(--btc-space-7);
   --spacing-btc-8: var(--btc-space-8);
+  --spacing-btc-10: var(--btc-space-10);
   --spacing-btc-12: var(--btc-space-12);
   --spacing-btc-16: var(--btc-space-16);
+  --spacing-btc-20: var(--btc-space-20);
+  --spacing-btc-24: var(--btc-space-24);
 
-  /* ============================================
-   * TIPOGRAFÍA → text-btc-*, font-btc-*
-   * ============================================ */
-
+  /* Tipografía → --font-btc-*, --text-btc-*, --leading-btc-*, --tracking-btc-*, --font-weight-btc-* */
   --font-btc-sans: var(--btc-font-sans);
   --font-btc-mono: var(--btc-font-mono);
+  --font-btc-display: var(--btc-font-display);
 
-  --text-btc-display: 2.25rem; /* 36px */
-  --text-btc-display--line-height: 2.5rem;
+  --font-feature-btc-sans: var(--btc-font-feature-sans);
+  --font-feature-btc-mono: var(--btc-font-feature-mono);
 
-  --text-btc-h1: 1.875rem; /* 30px */
-  --text-btc-h1--line-height: 2.25rem;
+  --font-weight-btc-normal: var(--btc-font-weight-normal);
+  --font-weight-btc-medium: var(--btc-font-weight-medium);
+  --font-weight-btc-semibold: var(--btc-font-weight-semibold);
+  --font-weight-btc-bold: var(--btc-font-weight-bold);
+  --font-weight-btc-extrabold: var(--btc-font-weight-extrabold);
 
-  --text-btc-h2: 1.5rem; /* 24px */
-  --text-btc-h2--line-height: 2rem;
+  --leading-btc-none: var(--btc-leading-none);
+  --leading-btc-tight: var(--btc-leading-tight);
+  --leading-btc-snug: var(--btc-leading-snug);
+  --leading-btc-normal: var(--btc-leading-normal);
+  --leading-btc-relaxed: var(--btc-leading-relaxed);
+  --leading-btc-loose: var(--btc-leading-loose);
 
-  --text-btc-h3: 1.25rem; /* 20px */
-  --text-btc-h3--line-height: 1.75rem;
+  --tracking-btc-tighter: var(--btc-tracking-tighter);
+  --tracking-btc-tight: var(--btc-tracking-tight);
+  --tracking-btc-normal: var(--btc-tracking-normal);
+  --tracking-btc-wide: var(--btc-tracking-wide);
+  --tracking-btc-wider: var(--btc-tracking-wider);
+  --tracking-btc-widest: var(--btc-tracking-widest);
 
-  --text-btc-h4: 1.125rem; /* 18px */
-  --text-btc-h4--line-height: 1.5rem;
+  /* Escalas semánticas completas (size + leading + weight + tracking) */
+  --text-btc-display: var(--btc-text-display-size);
+  --text-btc-display--leading: var(--btc-text-display-leading);
+  --text-btc-display--weight: var(--btc-text-display-weight);
+  --text-btc-display--tracking: var(--btc-text-display-tracking);
 
-  --text-btc-body: 1rem; /* 16px */
-  --text-btc-body--line-height: 1.5rem;
+  --text-btc-h1: var(--btc-text-h1-size);
+  --text-btc-h1--leading: var(--btc-text-h1-leading);
+  --text-btc-h1--weight: var(--btc-text-h1-weight);
+  --text-btc-h1--tracking: var(--btc-text-h1-tracking);
 
-  --text-btc-body-s: 0.875rem; /* 14px */
-  --text-btc-body-s--line-height: 1.25rem;
+  --text-btc-h2: var(--btc-text-h2-size);
+  --text-btc-h2--leading: var(--btc-text-h2-leading);
+  --text-btc-h2--weight: var(--btc-text-h2-weight);
+  --text-btc-h2--tracking: var(--btc-text-h2-tracking);
 
-  --text-btc-control: 0.875rem; /* 14px */
-  --text-btc-control--line-height: 1.25rem;
+  --text-btc-h3: var(--btc-text-h3-size);
+  --text-btc-h3--leading: var(--btc-text-h3-leading);
+  --text-btc-h3--weight: var(--btc-text-h3-weight);
+  --text-btc-h3--tracking: var(--btc-text-h3-tracking);
 
-  --text-btc-caption: 0.75rem; /* 12px */
-  --text-btc-caption--line-height: 1rem;
+  --text-btc-h4: var(--btc-text-h4-size);
+  --text-btc-h4--leading: var(--btc-text-h4-leading);
+  --text-btc-h4--weight: var(--btc-text-h4-weight);
+  --text-btc-h4--tracking: var(--btc-text-h4-tracking);
 
-  --text-btc-mono: 0.75rem; /* 12px */
-  --text-btc-mono--line-height: 1rem;
+  --text-btc-body-l: var(--btc-text-body-l-size);
+  --text-btc-body-l--leading: var(--btc-text-body-l-leading);
+  --text-btc-body-l--weight: var(--btc-text-body-l-weight);
+  --text-btc-body-l--tracking: var(--btc-text-body-l-tracking);
 
-  /* ============================================
-   * BUTTON SIZES → h-btc-btn-*, px-btc-btn-*
-   * ============================================ */
+  --text-btc-body: var(--btc-text-body-size);
+  --text-btc-body--leading: var(--btc-text-body-leading);
+  --text-btc-body--weight: var(--btc-text-body-weight);
+  --text-btc-body--tracking: var(--btc-text-body-tracking);
 
-  --height-btc-btn-sm: var(--btc-btn-height-sm);
-  --height-btc-btn-md: var(--btc-btn-height-md);
-  --height-btc-btn-lg: var(--btc-btn-height-lg);
+  --text-btc-control: var(--btc-text-control-size);
+  --text-btc-control--leading: var(--btc-text-control-leading);
+  --text-btc-control--weight: var(--btc-text-control-weight);
+  --text-btc-control--tracking: var(--btc-text-control-tracking);
 
-  --spacing-btc-btn-px-sm: var(--btc-btn-px-sm);
-  --spacing-btc-btn-px-md: var(--btc-btn-px-md);
-  --spacing-btc-btn-px-lg: var(--btc-btn-px-lg);
+  --text-btc-caption: var(--btc-text-caption-size);
+  --text-btc-caption--leading: var(--btc-text-caption-leading);
+  --text-btc-caption--weight: var(--btc-text-caption-weight);
+  --text-btc-caption--tracking: var(--btc-text-caption-tracking);
 
-  /* ============================================
-   * DURACIONES Y EASING → duration-btc-*, ease-btc-*
-   * ============================================ */
+  --text-btc-overline: var(--btc-text-overline-size);
+  --text-btc-overline--leading: var(--btc-text-overline-leading);
+  --text-btc-overline--weight: var(--btc-text-overline-weight);
+  --text-btc-overline--tracking: var(--btc-text-overline-tracking);
+  --text-btc-overline--transform: var(--btc-text-overline-transform);
 
+  --text-btc-mono: var(--btc-text-mono-size);
+  --text-btc-mono--leading: var(--btc-text-mono-leading);
+  --text-btc-mono--weight: var(--btc-text-mono-weight);
+  --text-btc-mono--tracking: var(--btc-text-mono-tracking);
+
+  --font-variant-numeric-btc-tabular: var(--btc-font-variant-numeric);
+
+  /* Button Sizes */
+  --height-btc-btn-xs: var(--btc-btn-size-xs);
+  --height-btc-btn-sm: var(--btc-btn-size-sm);
+  --height-btc-btn-md: var(--btc-btn-size-md);
+  --height-btc-btn-lg: var(--btc-btn-size-lg);
+  --height-btc-btn-xl: var(--btc-btn-size-xl);
+
+  --spacing-btc-btn-px-xs: var(--btc-btn-padding-xs);
+  --spacing-btc-btn-px-sm: var(--btc-btn-padding-sm);
+  --spacing-btc-btn-px-md: var(--btc-btn-padding-md);
+  --spacing-btc-btn-px-lg: var(--btc-btn-padding-lg);
+  --spacing-btc-btn-px-xl: var(--btc-btn-padding-xl);
+
+  --spacing-btc-btn-icon-xs: var(--btc-btn-icon-xs);
+  --spacing-btc-btn-icon-sm: var(--btc-btn-icon-sm);
+  --spacing-btc-btn-icon-md: var(--btc-btn-icon-md);
+  --spacing-btc-btn-icon-lg: var(--btc-btn-icon-lg);
+
+  /* Icon Button Sizes (touch target 44px minimum) */
+  --size-btc-icon-btn-sm: var(--btc-icon-btn-size-sm);
+  --size-btc-icon-btn-md: var(--btc-icon-btn-size-md);
+  --size-btc-icon-btn-lg: var(--btc-icon-btn-size-lg);
+
+  /* Focus Ring Radius */
+  --radius-btc-focus-ring: var(--btc-focus-ring-radius);
+
+  /* Duraciones y Easing */
   --duration-btc-fast: var(--btc-duration-fast);
   --duration-btc-base: var(--btc-duration-base);
   --duration-btc-slow: var(--btc-duration-slow);
   --ease-btc-standard: var(--btc-ease-standard);
+  --ease-btc-emphasized: var(--btc-ease-emphasized);
 
-  /* ============================================
-   * Z-INDEX → z-btc-*
-   * ============================================ */
+  /* Motion: prefers-reduced-motion */
+  --duration-btc-motion-multiplier: var(--btc-motion-duration-multiplier);
+  --ease-btc-motion: var(--btc-motion-easing);
 
+  /* Z-Index */
   --z-btc-base: var(--btc-z-base);
   --z-btc-dropdown: var(--btc-z-dropdown);
   --z-btc-sticky: var(--btc-z-sticky);
@@ -186,10 +270,7 @@
   --z-btc-tooltip: var(--btc-z-tooltip);
   --z-btc-toast: var(--btc-z-toast);
 
-  /* ============================================
-   * TRANSICIONES → transition-btc-*
-   * ============================================ */
-
+  /* Transiciones */
   --transition-property-btc-colors: var(--btc-transition-colors);
   --transition-property-btc-opacity: var(--btc-transition-opacity);
   --transition-property-btc-transform: var(--btc-transition-transform);
@@ -197,6 +278,356 @@
 
   --transition-duration-btc-base: var(--btc-duration-base);
   --transition-timing-function-btc-standard: var(--btc-ease-standard);
+
+  /* Focus Ring */
+  --ring-width-btc-focus: var(--btc-focus-ring-width);
+  --ring-offset-btc-focus: var(--btc-focus-ring-offset);
+  --ring-color-btc-focus: var(--btc-focus-ring-color);
+
+  /* Layout */
+  --width-btc-sidebar: var(--btc-layout-sidebar-width);
+  --width-btc-sidebar-collapsed: var(--btc-layout-sidebar-collapsed-width);
+  --height-btc-topbar: var(--btc-layout-topbar-height);
+  --max-width-btc-content: var(--btc-layout-content-max-width);
+  --padding-btc-content: var(--btc-layout-content-padding);
+
+  /* Density */
+  --density-btc-compact: var(--btc-density-compact);
+  --density-btc-comfortable: var(--btc-density-comfortable);
+  --density-btc-spacious: var(--btc-density-spacious);
+
+  /* Data Viz */
+  --color-btc-viz-cat-1: var(--btc-viz-cat-1);
+  --color-btc-viz-cat-2: var(--btc-viz-cat-2);
+  --color-btc-viz-cat-3: var(--btc-viz-cat-3);
+  --color-btc-viz-cat-4: var(--btc-viz-cat-4);
+  --color-btc-viz-cat-5: var(--btc-viz-cat-5);
+  --color-btc-viz-cat-6: var(--btc-viz-cat-6);
+  --color-btc-viz-cat-7: var(--btc-viz-cat-7);
+  --color-btc-viz-cat-8: var(--btc-viz-cat-8);
+
+  --color-btc-viz-seq-1: var(--btc-viz-seq-1);
+  --color-btc-viz-seq-2: var(--btc-viz-seq-2);
+  --color-btc-viz-seq-3: var(--btc-viz-seq-3);
+  --color-btc-viz-seq-4: var(--btc-viz-seq-4);
+  --color-btc-viz-seq-5: var(--btc-viz-seq-5);
+  --color-btc-viz-seq-6: var(--btc-viz-seq-6);
+  --color-btc-viz-seq-7: var(--btc-viz-seq-7);
+  --color-btc-viz-seq-8: var(--btc-viz-seq-8);
+  --color-btc-viz-seq-9: var(--btc-viz-seq-9);
+
+  --color-btc-viz-div-neg-3: var(--btc-viz-div-neg-3);
+  --color-btc-viz-div-neg-2: var(--btc-viz-div-neg-2);
+  --color-btc-viz-div-neg-1: var(--btc-viz-div-neg-1);
+  --color-btc-viz-div-zero: var(--btc-viz-div-zero);
+  --color-btc-viz-div-pos-1: var(--btc-viz-div-pos-1);
+  --color-btc-viz-div-pos-2: var(--btc-viz-div-pos-2);
+  --color-btc-viz-div-pos-3: var(--btc-viz-div-pos-3);
+}
+
+@theme inline {
+  /* ============================================
+   * MAPEO A UTILIDADES TAILWIND btc-*
+   * Estos se convierten en clases: bg-btc-app, text-btc-primary, rounded-btc-md, etc.
+   * ============================================ */
+
+  /* Colores semánticos */
+  --color-btc-app: var(--btc-bg-app);
+  --color-btc-surface: var(--btc-bg-surface);
+  --color-btc-raised: var(--btc-bg-raised);
+  --color-btc-nav-active: var(--btc-nav-active-bg);
+  --color-btc-brand: var(--btc-bg-brand);
+
+  --color-btc-text: var(--btc-text-primary);
+  --color-btc-text-primary: var(--btc-text-primary);
+  --color-btc-text-secondary: var(--btc-text-secondary);
+  --color-btc-text-muted: var(--btc-text-muted);
+  --color-btc-text-brand: var(--btc-text-brand);
+  --color-btc-text-on-brand: var(--btc-text-on-brand);
+
+  --color-btc-border: var(--btc-border-default);
+  --color-btc-border-subtle: var(--btc-border-subtle);
+  --color-btc-border-default: var(--btc-border-default);
+  --color-btc-border-brand: var(--btc-border-brand);
+  --color-btc-border-strong: var(--btc-border-strong);
+  --color-btc-border-focus: var(--btc-border-focus);
+
+  --color-btc-action-primary: var(--btc-action-primary);
+  --color-btc-action-hover: var(--btc-action-hover);
+  --color-btc-action-pressed: var(--btc-action-pressed);
+
+  --color-btc-success: var(--btc-success);
+  --color-btc-success-bg: var(--btc-success-bg);
+  --color-btc-warning: var(--btc-warning);
+  --color-btc-warning-bg: var(--btc-warning-bg);
+  --color-btc-error: var(--btc-error);
+  --color-btc-error-bg: var(--btc-error-bg);
+  --color-btc-info: var(--btc-info);
+  --color-btc-info-bg: var(--btc-info-bg);
+
+  /* Outline/Ghost Variants */
+  --color-btc-action-primary-outline-bg: var(--btc-action-primary-outline-bg);
+  --color-btc-action-primary-outline-border: var(
+    --btc-action-primary-outline-border
+  );
+  --color-btc-action-primary-outline-text: var(
+    --btc-action-primary-outline-text
+  );
+  --color-btc-action-primary-outline-hover-bg: var(
+    --btc-action-primary-outline-hover-bg
+  );
+
+  --color-btc-action-info-outline-bg: var(--btc-action-info-outline-bg);
+  --color-btc-action-info-outline-border: var(--btc-action-info-outline-border);
+  --color-btc-action-info-outline-text: var(--btc-action-info-outline-text);
+  --color-btc-action-info-outline-hover-bg: var(
+    --btc-action-info-outline-hover-bg
+  );
+
+  --color-btc-action-danger-outline-bg: var(--btc-action-danger-outline-bg);
+  --color-btc-action-danger-outline-border: var(
+    --btc-action-danger-outline-border
+  );
+  --color-btc-action-danger-outline-text: var(--btc-action-danger-outline-text);
+  --color-btc-action-danger-outline-hover-bg: var(
+    --btc-action-danger-outline-hover-bg
+  );
+
+  --color-btc-action-ghost-bg: var(--btc-action-ghost-bg);
+  --color-btc-action-ghost-text: var(--btc-action-ghost-text);
+  --color-btc-action-ghost-hover-bg: var(--btc-action-ghost-hover-bg);
+  --color-btc-action-ghost-hover-text: var(--btc-action-ghost-hover-text);
+
+  /* Radios → rounded-btc-* */
+  --radius-btc-xs: var(--btc-radius-xs);
+  --radius-btc-sm: var(--btc-radius-sm);
+  --radius-btc-md: var(--btc-radius-md);
+  --radius-btc-lg: var(--btc-radius-lg);
+  --radius-btc-xl: var(--btc-radius-xl);
+  --radius-btc-2xl: var(--btc-radius-2xl);
+  --radius-btc-full: var(--btc-radius-full);
+
+  /* Iconografía → size-btc-icon-*, stroke-btc-icon-* */
+  --size-btc-icon-xs: var(--btc-icon-size-xs);
+  --size-btc-icon-sm: var(--btc-icon-size-sm);
+  --size-btc-icon-md: var(--btc-icon-size-md);
+  --size-btc-icon-lg: var(--btc-icon-size-lg);
+  --size-btc-icon-xl: var(--btc-icon-size-xl);
+  --size-btc-icon-2xl: var(--btc-icon-size-2xl);
+
+  --stroke-width-btc-icon-thin: var(--btc-icon-stroke-thin);
+  --stroke-width-btc-icon-normal: var(--btc-icon-stroke-normal);
+  --stroke-width-btc-icon-bold: var(--btc-icon-stroke-bold);
+
+  /* Sombras (Elevation) → shadow-btc-* */
+  --shadow-btc-0: var(--btc-elevation-0);
+  --shadow-btc-1: var(--btc-elevation-1);
+  --shadow-btc-2: var(--btc-elevation-2);
+  --shadow-btc-3: var(--btc-elevation-3);
+  --shadow-btc-4: var(--btc-elevation-4);
+  --shadow-btc-5: var(--btc-elevation-5);
+
+  /* Espaciado → p-btc-*, m-btc-*, gap-btc-*, space-btc-* */
+  --spacing-btc-0: var(--btc-space-0);
+  --spacing-btc-1: var(--btc-space-1);
+  --spacing-btc-2: var(--btc-space-2);
+  --spacing-btc-3: var(--btc-space-3);
+  --spacing-btc-4: var(--btc-space-4);
+  --spacing-btc-5: var(--btc-space-5);
+  --spacing-btc-6: var(--btc-space-6);
+  --spacing-btc-7: var(--btc-space-7);
+  --spacing-btc-8: var(--btc-space-8);
+  --spacing-btc-10: var(--btc-space-10);
+  --spacing-btc-12: var(--btc-space-12);
+  --spacing-btc-16: var(--btc-space-16);
+  --spacing-btc-20: var(--btc-space-20);
+  --spacing-btc-24: var(--btc-space-24);
+
+  /* Tipografía → text-btc-*, font-btc-*, leading-*, tracking-*, font-* */
+  --font-btc-sans: var(--btc-font-sans);
+  --font-btc-mono: var(--btc-font-mono);
+  --font-btc-display: var(--btc-font-display);
+
+  --font-feature-btc-sans: var(--btc-font-feature-sans);
+  --font-feature-btc-mono: var(--btc-font-feature-mono);
+
+  --font-weight-btc-normal: var(--btc-font-weight-normal);
+  --font-weight-btc-medium: var(--btc-font-weight-medium);
+  --font-weight-btc-semibold: var(--btc-font-weight-semibold);
+  --font-weight-btc-bold: var(--btc-font-weight-bold);
+  --font-weight-btc-extrabold: var(--btc-font-weight-extrabold);
+
+  --leading-btc-none: var(--btc-leading-none);
+  --leading-btc-tight: var(--btc-leading-tight);
+  --leading-btc-snug: var(--btc-leading-snug);
+  --leading-btc-normal: var(--btc-leading-normal);
+  --leading-btc-relaxed: var(--btc-leading-relaxed);
+  --leading-btc-loose: var(--btc-leading-loose);
+
+  --tracking-btc-tighter: var(--btc-tracking-tighter);
+  --tracking-btc-tight: var(--btc-tracking-tight);
+  --tracking-btc-normal: var(--btc-tracking-normal);
+  --tracking-btc-wide: var(--btc-tracking-wide);
+  --tracking-btc-wider: var(--btc-tracking-wider);
+  --tracking-btc-widest: var(--btc-tracking-widest);
+
+  --text-btc-display: var(--btc-text-display-size);
+  --text-btc-display--leading: var(--btc-text-display-leading);
+  --text-btc-display--weight: var(--btc-text-display-weight);
+  --text-btc-display--tracking: var(--btc-text-display-tracking);
+
+  --text-btc-h1: var(--btc-text-h1-size);
+  --text-btc-h1--leading: var(--btc-text-h1-leading);
+  --text-btc-h1--weight: var(--btc-text-h1-weight);
+  --text-btc-h1--tracking: var(--btc-text-h1-tracking);
+
+  --text-btc-h2: var(--btc-text-h2-size);
+  --text-btc-h2--leading: var(--btc-text-h2-leading);
+  --text-btc-h2--weight: var(--btc-text-h2-weight);
+  --text-btc-h2--tracking: var(--btc-text-h2-tracking);
+
+  --text-btc-h3: var(--btc-text-h3-size);
+  --text-btc-h3--leading: var(--btc-text-h3-leading);
+  --text-btc-h3--weight: var(--btc-text-h3-weight);
+  --text-btc-h3--tracking: var(--btc-text-h3-tracking);
+
+  --text-btc-h4: var(--btc-text-h4-size);
+  --text-btc-h4--leading: var(--btc-text-h4-leading);
+  --text-btc-h4--weight: var(--btc-text-h4-weight);
+  --text-btc-h4--tracking: var(--btc-text-h4-tracking);
+
+  --text-btc-body-l: var(--btc-text-body-l-size);
+  --text-btc-body-l--leading: var(--btc-text-body-l-leading);
+  --text-btc-body-l--weight: var(--btc-text-body-l-weight);
+  --text-btc-body-l--tracking: var(--btc-text-body-l-tracking);
+
+  --text-btc-body: var(--btc-text-body-size);
+  --text-btc-body--leading: var(--btc-text-body-leading);
+  --text-btc-body--weight: var(--btc-text-body-weight);
+  --text-btc-body--tracking: var(--btc-text-body-tracking);
+
+  --text-btc-control: var(--btc-text-control-size);
+  --text-btc-control--leading: var(--btc-text-control-leading);
+  --text-btc-control--weight: var(--btc-text-control-weight);
+  --text-btc-control--tracking: var(--btc-text-control-tracking);
+
+  --text-btc-caption: var(--btc-text-caption-size);
+  --text-btc-caption--leading: var(--btc-text-caption-leading);
+  --text-btc-caption--weight: var(--btc-text-caption-weight);
+  --text-btc-caption--tracking: var(--btc-text-caption-tracking);
+
+  --text-btc-overline: var(--btc-text-overline-size);
+  --text-btc-overline--leading: var(--btc-text-overline-leading);
+  --text-btc-overline--weight: var(--btc-text-overline-weight);
+  --text-btc-overline--tracking: var(--btc-text-overline-tracking);
+  --text-btc-overline--transform: var(--btc-text-overline-transform);
+
+  --text-btc-mono: var(--btc-text-mono-size);
+  --text-btc-mono--leading: var(--btc-text-mono-leading);
+  --text-btc-mono--weight: var(--btc-text-mono-weight);
+  --text-btc-mono--tracking: var(--btc-text-mono-tracking);
+
+  --font-variant-numeric-btc-tabular: var(--btc-font-variant-numeric);
+
+  /* Button Sizes */
+  --height-btc-btn-xs: var(--btc-btn-size-xs);
+  --height-btc-btn-sm: var(--btc-btn-size-sm);
+  --height-btc-btn-md: var(--btc-btn-size-md);
+  --height-btc-btn-lg: var(--btc-btn-size-lg);
+  --height-btc-btn-xl: var(--btc-btn-size-xl);
+
+  --spacing-btc-btn-px-xs: var(--btc-btn-padding-xs);
+  --spacing-btc-btn-px-sm: var(--btc-btn-padding-sm);
+  --spacing-btc-btn-px-md: var(--btc-btn-padding-md);
+  --spacing-btc-btn-px-lg: var(--btc-btn-padding-lg);
+  --spacing-btc-btn-px-xl: var(--btc-btn-padding-xl);
+
+  --spacing-btc-btn-icon-xs: var(--btc-btn-icon-xs);
+  --spacing-btc-btn-icon-sm: var(--btc-btn-icon-sm);
+  --spacing-btc-btn-icon-md: var(--btc-btn-icon-md);
+  --spacing-btc-btn-icon-lg: var(--btc-btn-icon-lg);
+
+  /* Icon Button Sizes (touch target 44px minimum) */
+  --size-btc-icon-btn-sm: var(--btc-icon-btn-size-sm);
+  --size-btc-icon-btn-md: var(--btc-icon-btn-size-md);
+  --size-btc-icon-btn-lg: var(--btc-icon-btn-size-lg);
+
+  /* Focus Ring Radius */
+  --radius-btc-focus-ring: var(--btc-focus-ring-radius);
+
+  /* Duraciones y Easing */
+  --duration-btc-fast: var(--btc-duration-fast);
+  --duration-btc-base: var(--btc-duration-base);
+  --duration-btc-slow: var(--btc-duration-slow);
+  --ease-btc-standard: var(--btc-ease-standard);
+  --ease-btc-emphasized: var(--btc-ease-emphasized);
+
+  /* Motion: prefers-reduced-motion */
+  --duration-btc-motion-multiplier: var(--btc-motion-duration-multiplier);
+  --ease-btc-motion: var(--btc-motion-easing);
+
+  /* Z-Index */
+  --z-btc-base: var(--btc-z-base);
+  --z-btc-dropdown: var(--btc-z-dropdown);
+  --z-btc-sticky: var(--btc-z-sticky);
+  --z-btc-modal: var(--btc-z-modal);
+  --z-btc-popover: var(--btc-z-popover);
+  --z-btc-tooltip: var(--btc-z-tooltip);
+  --z-btc-toast: var(--btc-z-toast);
+
+  /* Transiciones */
+  --transition-property-btc-colors: var(--btc-transition-colors);
+  --transition-property-btc-opacity: var(--btc-transition-opacity);
+  --transition-property-btc-transform: var(--btc-transition-transform);
+  --transition-property-btc-shadow: var(--btc-transition-shadow);
+
+  --transition-duration-btc-base: var(--btc-duration-base);
+  --transition-timing-function-btc-standard: var(--btc-ease-standard);
+
+  /* Focus Ring */
+  --ring-width-btc-focus: var(--btc-focus-ring-width);
+  --ring-offset-btc-focus: var(--btc-focus-ring-offset);
+  --ring-color-btc-focus: var(--btc-focus-ring-color);
+
+  /* Layout */
+  --width-btc-sidebar: var(--btc-layout-sidebar-width);
+  --width-btc-sidebar-collapsed: var(--btc-layout-sidebar-collapsed-width);
+  --height-btc-topbar: var(--btc-layout-topbar-height);
+  --max-width-btc-content: var(--btc-layout-content-max-width);
+  --padding-btc-content: var(--btc-layout-content-padding);
+
+  /* Density */
+  --density-btc-compact: var(--btc-density-compact);
+  --density-btc-comfortable: var(--btc-density-comfortable);
+  --density-btc-spacious: var(--btc-density-spacious);
+
+  /* Data Viz */
+  --color-btc-viz-cat-1: var(--btc-viz-cat-1);
+  --color-btc-viz-cat-2: var(--btc-viz-cat-2);
+  --color-btc-viz-cat-3: var(--btc-viz-cat-3);
+  --color-btc-viz-cat-4: var(--btc-viz-cat-4);
+  --color-btc-viz-cat-5: var(--btc-viz-cat-5);
+  --color-btc-viz-cat-6: var(--btc-viz-cat-6);
+  --color-btc-viz-cat-7: var(--btc-viz-cat-7);
+  --color-btc-viz-cat-8: var(--btc-viz-cat-8);
+
+  --color-btc-viz-seq-1: var(--btc-viz-seq-1);
+  --color-btc-viz-seq-2: var(--btc-viz-seq-2);
+  --color-btc-viz-seq-3: var(--btc-viz-seq-3);
+  --color-btc-viz-seq-4: var(--btc-viz-seq-4);
+  --color-btc-viz-seq-5: var(--btc-viz-seq-5);
+  --color-btc-viz-seq-6: var(--btc-viz-seq-6);
+  --color-btc-viz-seq-7: var(--btc-viz-seq-7);
+  --color-btc-viz-seq-8: var(--btc-viz-seq-8);
+  --color-btc-viz-seq-9: var(--btc-viz-seq-9);
+
+  --color-btc-viz-div-neg-3: var(--btc-viz-div-neg-3);
+  --color-btc-viz-div-neg-2: var(--btc-viz-div-neg-2);
+  --color-btc-viz-div-neg-1: var(--btc-viz-div-neg-1);
+  --color-btc-viz-div-zero: var(--btc-viz-div-zero);
+  --color-btc-viz-div-pos-1: var(--btc-viz-div-pos-1);
+  --color-btc-viz-div-pos-2: var(--btc-viz-div-pos-2);
+  --color-btc-viz-div-pos-3: var(--btc-viz-div-pos-3);
 }
 
 @layer base {
@@ -217,18 +648,19 @@
     margin: 0;
     font-family: var(--font-btc-sans);
     font-size: var(--text-btc-body);
-    line-height: var(--text-btc-body--line-height);
+    line-height: var(--text-btc-body--leading);
     background-color: var(--color-btc-app);
     color: var(--color-btc-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Focus visible global */
+  /* Focus visible global — usa tokens de focus-ring */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--color-btc-border-focus);
-    border-radius: var(--radius-btc-sm);
+    box-shadow: 0 0 0 var(--ring-width-btc-focus) var(--ring-color-btc-focus);
+    /* No forzar border-radius aquí: el anillo sigue la forma propia del
+       elemento. Forzarlo redondeaba cualquier control enfocado. */
   }
 
   /* Selection */
@@ -303,15 +735,23 @@
 @layer utilities {
   /* Utilidades de propósito único permitidas */
   .text-balance {
-    text-wrap: balance !important;
+    text-wrap: balance;
   }
 
   .scrollbar-hide {
-    scrollbar-width: none !important;
+    scrollbar-width: none;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
-    display: none !important;
+    display: none;
+  }
+
+  /* Focus ring utility */
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 var(--ring-width-btc-focus) var(--ring-color-btc-focus);
   }
 
   /* Animaciones base */
@@ -349,7 +789,7 @@
   }
 
   .animate-skeleton {
-    animation: skeleton 1.5s var(--btc-ease-standard) infinite;
+    animation: skeleton 1.5s var(--ease-btc-standard) infinite;
     background: linear-gradient(
       90deg,
       var(--color-btc-border-subtle) 25%,
@@ -391,20 +831,212 @@
   }
 
   .animate-fade-in {
-    animation: btc-fade-in var(--btc-duration-base) var(--btc-ease-standard)
+    animation: btc-fade-in var(--duration-btc-base) var(--ease-btc-standard)
       both;
   }
 
   .animate-zoom-in {
-    animation: btc-zoom-in var(--btc-duration-base) var(--btc-ease-standard)
+    animation: btc-zoom-in var(--duration-btc-base) var(--ease-btc-standard)
       both;
   }
 
   .animate-slide-in-right {
-    animation: btc-slide-in-right var(--btc-duration-base)
-      var(--btc-ease-standard) both;
+    animation: btc-slide-in-right var(--duration-btc-base)
+      var(--ease-btc-standard) both;
   }
 
+  /* ============================================
+   * TIPOGRAFÍA — Utilidades completas
+   * ============================================ */
+
+  /* Font families */
+  .font-btc-sans {
+    font-family: var(--font-btc-sans);
+    font-feature-settings: var(--font-feature-btc-sans);
+  }
+  .font-btc-mono {
+    font-family: var(--font-btc-mono);
+  }
+  .font-btc-display {
+    font-family: var(--font-btc-display);
+  }
+
+  /* Font feature settings */
+  .font-btc-mono {
+    font-feature-settings: var(--font-feature-btc-mono);
+  }
+
+  /* Font weights → font-btc-{normal,medium,semibold,bold,extrabold} */
+  .font-btc-normal {
+    font-weight: var(--font-weight-btc-normal);
+  }
+  .font-btc-medium {
+    font-weight: var(--font-weight-btc-medium);
+  }
+  .font-btc-semibold {
+    font-weight: var(--font-weight-btc-semibold);
+  }
+  .font-btc-bold {
+    font-weight: var(--font-weight-btc-bold);
+  }
+  .font-btc-extrabold {
+    font-weight: var(--font-weight-btc-extrabold);
+  }
+
+  /* Line heights → leading-btc-{none,tight,snug,normal,relaxed,loose} */
+  .leading-btc-none {
+    line-height: var(--leading-btc-none);
+  }
+  .leading-btc-tight {
+    line-height: var(--leading-btc-tight);
+  }
+  .leading-btc-snug {
+    line-height: var(--leading-btc-snug);
+  }
+  .leading-btc-normal {
+    line-height: var(--leading-btc-normal);
+  }
+  .leading-btc-relaxed {
+    line-height: var(--leading-btc-relaxed);
+  }
+  .leading-btc-loose {
+    line-height: var(--leading-btc-loose);
+  }
+
+  /* Letter spacing → tracking-btc-{tighter,tight,normal,wide,wider,widest} */
+  .tracking-btc-tighter {
+    letter-spacing: var(--tracking-btc-tighter);
+  }
+  .tracking-btc-tight {
+    letter-spacing: var(--tracking-btc-tight);
+  }
+  .tracking-btc-normal {
+    letter-spacing: var(--tracking-btc-normal);
+  }
+  .tracking-btc-wide {
+    letter-spacing: var(--tracking-btc-wide);
+  }
+  .tracking-btc-wider {
+    letter-spacing: var(--tracking-btc-wider);
+  }
+  .tracking-btc-widest {
+    letter-spacing: var(--tracking-btc-widest);
+  }
+
+  /* Font variant numeric → tabular-nums para tablas */
+  .font-btc-tabular {
+    font-variant-numeric: var(--font-variant-numeric-btc-tabular);
+  }
+
+  /* Text semantic scales → text-btc-{display,h1,h2,h3,h4,body-l,body,control,caption,overline,mono} */
+  .text-btc-display {
+    font-size: var(--text-btc-display);
+    line-height: var(--text-btc-display--leading);
+    font-weight: var(--text-btc-display--weight);
+    letter-spacing: var(--text-btc-display--tracking);
+    font-family: var(--font-btc-display);
+  }
+  .text-btc-h1 {
+    font-size: var(--text-btc-h1);
+    line-height: var(--text-btc-h1--leading);
+    font-weight: var(--text-btc-h1--weight);
+    letter-spacing: var(--text-btc-h1--tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-h2 {
+    font-size: var(--text-btc-h2);
+    line-height: var(--text-btc-h2--leading);
+    font-weight: var(--text-btc-h2--weight);
+    letter-spacing: var(--btc-text-h2-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-h3 {
+    font-size: var(--btc-text-h3-size);
+    line-height: var(--btc-text-h3-leading);
+    font-weight: var(--btc-text-h3-weight);
+    letter-spacing: var(--btc-text-h3-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-h4 {
+    font-size: var(--btc-text-h4-size);
+    line-height: var(--btc-text-h4-leading);
+    font-weight: var(--btc-text-h4-weight);
+    letter-spacing: var(--btc-text-h4-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-body-l {
+    font-size: var(--btc-text-body-l-size);
+    line-height: var(--btc-text-body-l-leading);
+    font-weight: var(--btc-text-body-l-weight);
+    letter-spacing: var(--btc-text-body-l-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-body {
+    font-size: var(--btc-text-body-size);
+    line-height: var(--btc-text-body-leading);
+    font-weight: var(--btc-text-body-weight);
+    letter-spacing: var(--btc-text-body-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-control {
+    font-size: var(--btc-text-control-size);
+    line-height: var(--btc-text-control-leading);
+    font-weight: var(--btc-text-control-weight);
+    letter-spacing: var(--btc-text-control-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-caption {
+    font-size: var(--btc-text-caption-size);
+    line-height: var(--btc-text-caption-leading);
+    font-weight: var(--btc-text-caption-weight);
+    letter-spacing: var(--btc-text-caption-tracking);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-overline {
+    font-size: var(--btc-text-overline-size);
+    line-height: var(--btc-text-overline-leading);
+    font-weight: var(--btc-text-overline-weight);
+    letter-spacing: var(--btc-text-overline-tracking);
+    text-transform: var(--btc-text-overline-transform);
+    font-family: var(--font-btc-sans);
+  }
+  .text-btc-mono {
+    font-size: var(--btc-text-mono-size);
+    line-height: var(--btc-text-mono-leading);
+    font-weight: var(--btc-text-mono-weight);
+    letter-spacing: var(--btc-text-mono-tracking);
+    font-family: var(--font-btc-mono);
+  }
+
+  /* Density utilities for tables */
+  .density-compact {
+    --btc-density: var(--density-btc-compact);
+  }
+  .density-comfortable {
+    --btc-density: var(--density-btc-comfortable);
+  }
+  .density-spacious {
+    --btc-density: var(--density-btc-spacious);
+  }
+
+  /* Table density modifiers */
+  .table--compact td,
+  .table--compact th {
+    padding: calc(8px * var(--density-btc-compact))
+      calc(12px * var(--density-btc-compact));
+  }
+  .table--comfortable td,
+  .table--comfortable th {
+    padding: calc(8px * var(--density-btc-comfortable))
+      calc(12px * var(--density-btc-comfortable));
+  }
+  .table--spacious td,
+  .table--spacious th {
+    padding: calc(8px * var(--density-btc-spacious))
+      calc(12px * var(--density-btc-spacious));
+  }
+
+  /* Respetar prefers-reduced-motion */
   @media (prefers-reduced-motion: reduce) {
     .animate-spin,
     .animate-pulse,
@@ -412,7 +1044,33 @@
     .animate-fade-in,
     .animate-zoom-in,
     .animate-slide-in-right {
-      animation: none !important;
+      animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01s;
+      animation-iteration-count: 1;
+      transition-duration: 0.01s;
+      scroll-behavior: auto;
     }
   }
+}
+
+/* Transiciones del DS (regla transition-allowed de check:design):
+   utilidades btc-* con propiedad fija; la duración y la curva las aportan
+   duration-btc-* y ease-btc-standard. */
+@utility transition-btc-colors {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke;
+}
+@utility transition-btc-opacity {
+  transition-property: opacity;
+}
+@utility transition-btc-transform {
+  transition-property: transform, translate, scale, rotate;
+}
+@utility transition-btc-shadow {
+  transition-property: box-shadow;
 }

@@ -1,44 +1,44 @@
-// @buildertech/ui - Font Helpers
+// @buildertechco/ui - Font Helpers
 // Wrappers de next/font con variable CSS para --btc-font-sans/mono/display
 
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 
 type SansSubset =
-  | "latin"
-  | "cyrillic"
-  | "cyrillic-ext"
-  | "greek"
-  | "greek-ext"
-  | "latin-ext"
-  | "vietnamese";
-type MonoSubset = "latin" | "latin-ext";
-type DisplaySubset = "latin" | "latin-ext" | "vietnamese";
+  | 'latin'
+  | 'cyrillic'
+  | 'cyrillic-ext'
+  | 'greek'
+  | 'greek-ext'
+  | 'latin-ext'
+  | 'vietnamese';
+type MonoSubset = 'latin' | 'latin-ext';
+type DisplaySubset = 'latin' | 'latin-ext' | 'vietnamese';
 
 /** Inter - Fuente sans principal */
 export const fontSans = Inter({
-  variable: "--btc-font-sans",
-  subsets: ["latin"] as SansSubset[],
-  display: "swap" as const,
+  variable: '--btc-font-sans',
+  subsets: ['latin'] as SansSubset[],
+  display: 'swap' as const,
   preload: true,
-  weight: ["400", "500", "600", "700"],
+  weight: ['400', '500', '600', '700'],
 });
 
 /** JetBrains Mono - Fuente monoespaciada */
 export const fontMono = JetBrains_Mono({
-  variable: "--btc-font-mono",
-  subsets: ["latin"] as MonoSubset[],
-  display: "swap" as const,
+  variable: '--btc-font-mono',
+  subsets: ['latin'] as MonoSubset[],
+  display: 'swap' as const,
   preload: true,
-  weight: ["400", "500", "600", "700"],
+  weight: ['400', '500', '600', '700'],
 });
 
 /** Space Grotesk - Fuente para display/títulos */
 export const fontDisplay = Space_Grotesk({
-  variable: "--btc-font-display",
-  subsets: ["latin"] as DisplaySubset[],
-  display: "swap" as const,
+  variable: '--btc-font-display',
+  subsets: ['latin'] as DisplaySubset[],
+  display: 'swap' as const,
   preload: true,
-  weight: ["400", "500", "600", "700"],
+  weight: ['400', '500', '600', '700'],
 });
 
 /** Helpers para obtener las clases de variable CSS */

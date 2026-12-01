@@ -1,14 +1,14 @@
-// @buildertech/ui - Table Component
+// @buildertechco/ui - Table Component
 // Tabla accesible con: sort, selección, acciones, sticky header, responsive, empty/loading states
 // Variantes: default, striped, bordered | Tamaños: sm, md, lg
 
-import { type ReactNode } from "react";
-import { clsx } from "../../lib/classnames";
-import { Icon } from "../../lib/icon";
-import { Skeleton } from "../skeleton";
+import { type ReactNode } from 'react';
+import { clsx } from '../../lib/classnames';
+import { Icon } from '../../lib/icon';
+import { Skeleton } from '../skeleton';
 
-export type TableVariant = "default" | "striped" | "bordered";
-export type TableSize = "sm" | "md" | "lg";
+export type TableVariant = 'default' | 'striped' | 'bordered';
+export type TableDensity = 'sm' | 'md' | 'lg';
 
 export interface TableColumn<T = Record<string, unknown>> {
   key: string;
@@ -16,7 +16,7 @@ export interface TableColumn<T = Record<string, unknown>> {
   accessor?: keyof T | ((row: T) => ReactNode);
   width?: string;
   minWidth?: string;
-  align?: "left" | "center" | "right";
+  align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   render?: (value: unknown, row: T, index: number) => ReactNode;
 }
@@ -29,13 +29,13 @@ export interface TableProps<T = Record<string, unknown>> {
   data: T[];
 
   /** Clave única por fila (requerida para selección) */
-  rowKey?: keyof T | ((row: T) => string) | "id";
+  rowKey?: keyof T | ((row: T) => string) | 'id';
 
   /** Variante visual */
   variant?: TableVariant;
 
   /** Tamaño */
-  size?: TableSize;
+  density?: TableDensity;
 
   /** Permitir ordenación */
   sortable?: boolean;
@@ -44,10 +44,10 @@ export interface TableProps<T = Record<string, unknown>> {
   sortColumn?: string;
 
   /** Dirección de ordenación */
-  sortDirection?: "asc" | "desc";
+  sortDirection?: 'asc' | 'desc';
 
   /** Callback al ordenar */
-  onSort?: (column: string, direction: "asc" | "desc") => void;
+  onSort?: (column: string, direction: 'asc' | 'desc') => void;
 
   /** Permitir selección de filas */
   selectable?: boolean;
@@ -84,32 +84,32 @@ export interface TableProps<T = Record<string, unknown>> {
 }
 
 const variantClasses: Record<TableVariant, string> = {
-  default: "",
-  striped: "even:bg-btc-raised/50",
-  bordered: "border-btc-border-default",
+  default: '',
+  striped: 'even:bg-btc-raised/50',
+  bordered: 'border-btc-border-default',
 };
 
-const sizeClasses: Record<TableSize, string> = {
-  sm: "text-btc-caption",
-  md: "text-btc-body-s",
-  lg: "text-btc-body",
+const densityClasses: Record<TableDensity, string> = {
+  sm: 'text-btc-caption',
+  md: 'text-btc-control',
+  lg: 'text-btc-body',
 };
 
-const cellPadding: Record<TableSize, string> = {
-  sm: "px-btc-3 py-btc-2",
-  md: "px-btc-4 py-btc-3",
-  lg: "px-btc-4 py-btc-4",
+const cellPadding: Record<TableDensity, string> = {
+  sm: 'px-btc-3 py-btc-2',
+  md: 'px-btc-4 py-btc-3',
+  lg: 'px-btc-4 py-btc-4',
 };
 
 export function Table<T = Record<string, unknown>>({
   columns,
   data,
-  rowKey = "id",
-  variant = "default",
-  size = "md",
+  rowKey = 'id',
+  variant = 'default',
+  density = 'md',
   sortable = false,
   sortColumn,
-  sortDirection = "asc",
+  sortDirection = 'asc',
   onSort,
   selectable = false,
   selectedRows = [],
@@ -121,10 +121,10 @@ export function Table<T = Record<string, unknown>>({
   stickyHeader = false,
   responsive = true,
   caption,
-  className = "",
+  className = '',
 }: TableProps<T>) {
   const getRowKey = (row: T): string => {
-    if (typeof rowKey === "function") return rowKey(row);
+    if (typeof rowKey === 'function') return rowKey(row);
     return String(row[rowKey as keyof T]);
   };
 
@@ -151,33 +151,37 @@ export function Table<T = Record<string, unknown>>({
   const handleSort = (columnKey: string) => {
     if (!onSort) return;
     const newDirection =
-      sortColumn === columnKey && sortDirection === "asc" ? "desc" : "asc";
+      sortColumn === columnKey && sortDirection === 'asc' ? 'desc' : 'asc';
     onSort(columnKey, newDirection);
   };
 
   if (loading) {
     return (
       <div
-        className={clsx("overflow-x-auto", responsive && "w-full", className)}
+        className={clsx('overflow-x-auto', responsive && 'w-full', className)}
       >
-        <table className={clsx("w-full border-collapse", sizeClasses[size])}>
-          <thead className={clsx(stickyHeader && "sticky top-0 z-btc-sticky")}>
-            <tr className="border-b border-btc-border-default bg-btc-surface">
+        <table
+          className={clsx('w-full border-collapse', densityClasses[density])}
+        >
+          <thead className={clsx(stickyHeader && 'sticky top-0 z-btc-sticky')}>
+            <tr className='border-b border-btc-border-default bg-btc-surface'>
               {selectable && (
-                <th className={clsx(cellPadding[size], "w-10 text-center")} />
+                <th
+                  className={clsx(cellPadding[density], 'w-10 text-center')}
+                />
               )}
               {columns.map((col) => (
                 <th
                   key={col.key}
                   className={clsx(
-                    cellPadding[size],
-                    "font-medium text-btc-text-primary",
-                    "text-left",
+                    cellPadding[density],
+                    'font-medium text-btc-text-primary',
+                    'text-left',
                     sortable &&
                       col.sortable &&
-                      "cursor-pointer select-none hover:bg-btc-raised",
-                    col.align === "center" && "text-center",
-                    col.align === "right" && "text-right",
+                      'cursor-pointer select-none hover:bg-btc-raised',
+                    col.align === 'center' && 'text-center',
+                    col.align === 'right' && 'text-right',
                   )}
                   style={{ width: col.width, minWidth: col.minWidth }}
                 >
@@ -185,7 +189,7 @@ export function Table<T = Record<string, unknown>>({
                 </th>
               ))}
               {renderActions && (
-                <th className={clsx(cellPadding[size], "w-32 text-right")}>
+                <th className={clsx(cellPadding[density], 'w-32 text-right')}>
                   Acciones
                 </th>
               )}
@@ -197,29 +201,29 @@ export function Table<T = Record<string, unknown>>({
                 key={`skeleton-${i}`}
                 className={clsx(
                   variantClasses[variant],
-                  "border-b border-btc-border-subtle",
+                  'border-b border-btc-border-subtle',
                 )}
               >
                 {selectable && (
-                  <td className={clsx(cellPadding[size])}>
-                    <Skeleton variant="rect" className="w-4 h-4 mx-auto" />
+                  <td className={clsx(cellPadding[density])}>
+                    <Skeleton variant='rect' className='w-4 h-4 mx-auto' />
                   </td>
                 )}
                 {columns.map((col) => (
                   <td
                     key={col.key}
                     className={clsx(
-                      cellPadding[size],
-                      col.align === "center" && "text-center",
-                      col.align === "right" && "text-right",
+                      cellPadding[density],
+                      col.align === 'center' && 'text-center',
+                      col.align === 'right' && 'text-right',
                     )}
                   >
-                    <Skeleton variant="text" lines={1} className="w-24" />
+                    <Skeleton variant='text' lines={1} className='w-24' />
                   </td>
                 ))}
                 {renderActions && (
-                  <td className={clsx(cellPadding[size])}>
-                    <Skeleton variant="text" lines={1} className="w-20" />
+                  <td className={clsx(cellPadding[density])}>
+                    <Skeleton variant='text' lines={1} className='w-20' />
                   </td>
                 )}
               </tr>
@@ -233,25 +237,29 @@ export function Table<T = Record<string, unknown>>({
   if (data.length === 0) {
     return (
       <div
-        className={clsx("overflow-x-auto", responsive && "w-full", className)}
+        className={clsx('overflow-x-auto', responsive && 'w-full', className)}
       >
-        <table className={clsx("w-full border-collapse", sizeClasses[size])}>
-          <thead className={clsx(stickyHeader && "sticky top-0 z-btc-sticky")}>
-            <tr className="border-b border-btc-border-default bg-btc-surface">
-              {selectable && <th className={clsx(cellPadding[size], "w-10")} />}
+        <table
+          className={clsx('w-full border-collapse', densityClasses[density])}
+        >
+          <thead className={clsx(stickyHeader && 'sticky top-0 z-btc-sticky')}>
+            <tr className='border-b border-btc-border-default bg-btc-surface'>
+              {selectable && (
+                <th className={clsx(cellPadding[density], 'w-10')} />
+              )}
               {columns.map((col) => (
                 <th
                   key={col.key}
                   className={clsx(
-                    cellPadding[size],
-                    "font-medium text-btc-text-primary",
+                    cellPadding[density],
+                    'font-medium text-btc-text-primary',
                   )}
                 >
                   {col.header}
                 </th>
               ))}
               {renderActions && (
-                <th className={clsx(cellPadding[size])}>Acciones</th>
+                <th className={clsx(cellPadding[density])}>Acciones</th>
               )}
             </tr>
           </thead>
@@ -263,9 +271,9 @@ export function Table<T = Record<string, unknown>>({
                   (selectable ? 1 : 0) +
                   (renderActions ? 1 : 0)
                 }
-                className="p-btc-8 text-center text-btc-text-muted"
+                className='p-btc-8 text-center text-btc-text-muted'
               >
-                {emptyState ?? "Sin datos para mostrar"}
+                {emptyState ?? 'Sin datos para mostrar'}
               </td>
             </tr>
           </tbody>
@@ -275,77 +283,79 @@ export function Table<T = Record<string, unknown>>({
   }
 
   return (
-    <div className={clsx("overflow-x-auto", responsive && "w-full", className)}>
-      <table className={clsx("w-full border-collapse", sizeClasses[size])}>
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className={clsx(stickyHeader && "sticky top-0 z-btc-sticky")}>
-          <tr className="border-b border-btc-border-default bg-btc-surface">
+    <div className={clsx('overflow-x-auto', responsive && 'w-full', className)}>
+      <table
+        className={clsx('w-full border-collapse', densityClasses[density])}
+      >
+        {caption && <caption className='sr-only'>{caption}</caption>}
+        <thead className={clsx(stickyHeader && 'sticky top-0 z-btc-sticky')}>
+          <tr className='border-b border-btc-border-default bg-btc-surface'>
             {selectable && (
-              <th className={clsx(cellPadding[size], "w-10 text-center")}>
+              <th className={clsx(cellPadding[density], 'w-10 text-center')}>
                 <input
-                  type="checkbox"
+                  type='checkbox'
                   ref={(el) => {
                     if (el) el.indeterminate = isIndeterminate;
                   }}
                   checked={isAllSelected}
                   onChange={handleSelectAll}
-                  aria-label="Seleccionar todas las filas"
-                  className="size-4 cursor-pointer rounded-btc-sm border-btc-border-default accent-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus"
+                  aria-label='Seleccionar todas las filas'
+                  className='density-4 cursor-pointer rounded-btc-sm border-btc-border-default accent-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus'
                 />
               </th>
             )}
             {columns.map((col) => (
               <th
                 key={col.key}
-                scope="col"
+                scope='col'
                 className={clsx(
-                  cellPadding[size],
-                  "font-medium text-btc-text-primary",
-                  "text-left",
-                  col.align === "center" && "text-center",
-                  col.align === "right" && "text-right",
+                  cellPadding[density],
+                  'font-medium text-btc-text-primary',
+                  'text-left',
+                  col.align === 'center' && 'text-center',
+                  col.align === 'right' && 'text-right',
                 )}
                 style={{ width: col.width, minWidth: col.minWidth }}
                 aria-sort={
                   sortable && col.sortable
                     ? sortColumn === col.key
-                      ? sortDirection === "asc"
-                        ? "ascending"
-                        : "descending"
-                      : "none"
+                      ? sortDirection === 'asc'
+                        ? 'ascending'
+                        : 'descending'
+                      : 'none'
                     : undefined
                 }
               >
                 {sortable && col.sortable ? (
                   <button
-                    type="button"
+                    type='button'
                     onClick={() => handleSort(col.key)}
                     className={clsx(
-                      "flex w-full cursor-pointer select-none items-center gap-btc-1 rounded-btc-sm text-left",
-                      "hover:text-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus",
+                      'flex w-full cursor-pointer select-none items-center gap-btc-1 rounded-btc-sm text-left',
+                      'hover:text-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
                     )}
                   >
                     {col.header}
                     {sortColumn === col.key && (
                       <Icon
                         name={
-                          sortDirection === "asc" ? "chevronUp" : "chevronDown"
+                          sortDirection === 'asc' ? 'chevronUp' : 'chevronDown'
                         }
-                        category="nav"
-                        size="xs"
-                        aria-hidden="true"
+                        category='nav'
+                        density='xs'
+                        aria-hidden='true'
                       />
                     )}
                   </button>
                 ) : (
-                  <div className="flex items-center gap-btc-1">
+                  <div className='flex items-center gap-btc-1'>
                     {col.header}
                   </div>
                 )}
               </th>
             ))}
             {renderActions && (
-              <th className={clsx(cellPadding[size], "w-32 text-right")}>
+              <th className={clsx(cellPadding[density], 'w-32 text-right')}>
                 Acciones
               </th>
             )}
@@ -361,27 +371,27 @@ export function Table<T = Record<string, unknown>>({
                 key={key}
                 className={clsx(
                   variantClasses[variant],
-                  "border-b border-btc-border-subtle",
-                  "hover:bg-btc-raised/50 transition-btc-colors",
-                  rowSelected && "bg-btc-brand/5",
+                  'border-b border-btc-border-subtle',
+                  'hover:bg-btc-raised/50 transition-btc-colors',
+                  rowSelected && 'bg-btc-brand/5',
                 )}
               >
                 {selectable && (
-                  <td className={clsx(cellPadding[size], "text-center")}>
+                  <td className={clsx(cellPadding[density], 'text-center')}>
                     <input
-                      type="checkbox"
+                      type='checkbox'
                       checked={rowSelected}
                       onChange={() => handleRowSelect(row)}
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Seleccionar fila ${rowIndex + 1}`}
-                      className="size-4 cursor-pointer rounded-btc-sm border-btc-border-default accent-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus"
+                      className='density-4 cursor-pointer rounded-btc-sm border-btc-border-default accent-btc-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus'
                     />
                   </td>
                 )}
                 {columns.map((col) => {
                   let value: unknown;
                   if (col.accessor) {
-                    if (typeof col.accessor === "function") {
+                    if (typeof col.accessor === 'function') {
                       value = col.accessor(row);
                     } else {
                       value = row[col.accessor];
@@ -391,9 +401,9 @@ export function Table<T = Record<string, unknown>>({
                     <td
                       key={col.key}
                       className={clsx(
-                        cellPadding[size],
-                        col.align === "center" && "text-center",
-                        col.align === "right" && "text-right",
+                        cellPadding[density],
+                        col.align === 'center' && 'text-center',
+                        col.align === 'right' && 'text-right',
                       )}
                     >
                       {col.render
@@ -403,8 +413,8 @@ export function Table<T = Record<string, unknown>>({
                   );
                 })}
                 {renderActions && (
-                  <td className={clsx(cellPadding[size], "text-right")}>
-                    <div className="flex items-center justify-end gap-btc-1">
+                  <td className={clsx(cellPadding[density], 'text-right')}>
+                    <div className='flex items-center justify-end gap-btc-1'>
                       {renderActions(row, rowIndex)}
                     </div>
                   </td>
@@ -418,6 +428,6 @@ export function Table<T = Record<string, unknown>>({
   );
 }
 
-Table.displayName = "Table";
+Table.displayName = 'Table';
 
 /** Export types (ya exportados arriba) */

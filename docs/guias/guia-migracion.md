@@ -100,8 +100,8 @@ Elimina `tailwind.config.ts` si solo existía para el DS. La configuración pasa
 
 ```css
 /* app/globals.css */
-@import "tailwindcss";
-@import "@buildertechco/ui/styles/globals.css";
+@import 'tailwindcss';
+@import '@buildertechco/ui/styles/globals.css';
 
 /* El paquete publicado vive en node_modules; Tailwind debe escanearlo. */
 @source "../node_modules/@buildertechco/ui/dist";
@@ -121,7 +121,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" data-theme="light">
+    <html lang='es' data-theme='light'>
       <body>{children}</body>
     </html>
   );
@@ -136,13 +136,13 @@ Si usas `ThemeToggle`, este actualiza `data-theme` y persiste la preferencia en 
 
 ```tsx
 // Antes
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/cn";
-import { Icon } from "@/lib/icons";
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/cn';
+import { Icon } from '@/lib/icons';
 
 // Después
-import { Button, Card, Icon, clsx } from "@buildertechco/ui";
+import { Button, Card, Icon, clsx } from '@buildertechco/ui';
 ```
 
 #### Tabla de cambios de API
@@ -164,7 +164,7 @@ import { Button, Card, Icon, clsx } from "@buildertechco/ui";
 #### Card
 
 ```tsx
-<Card variant="elevated" padding="lg">
+<Card variant='elevated' padding='lg'>
   <Card.Header>
     <Card.Title>Usuarios</Card.Title>
     <Card.Description>Lista de usuarios activos</Card.Description>
@@ -172,8 +172,12 @@ import { Button, Card, Icon, clsx } from "@buildertechco/ui";
   <Card.Content>{children}</Card.Content>
   <Card.Footer>
     <Card.Actions>
-      <Button variant="ghost">Cancelar</Button>
-      <Button variant="primary">Guardar</Button>
+      <Button tone='brand' emphasis='quiet'>
+        Cancelar
+      </Button>
+      <Button tone='brand' emphasis='strong'>
+        Guardar
+      </Button>
     </Card.Actions>
   </Card.Footer>
 </Card>
@@ -203,10 +207,10 @@ const [open, setOpen] = useState(false);
   <Dialog
     open={open}
     onClose={() => setOpen(false)}
-    title="Título"
-    description="Descripción"
+    title='Título'
+    description='Descripción'
   >
-    <Dialog.Footer className="flex justify-end gap-btc-2 mt-btc-4">
+    <Dialog.Footer className='flex justify-end gap-btc-2 mt-btc-4'>
       <Button onClick={() => setOpen(false)}>OK</Button>
     </Dialog.Footer>
   </Dialog>
@@ -217,11 +221,11 @@ const [open, setOpen] = useState(false);
 
 ```tsx
 <Select
-  label="Rol"
-  placeholder="Selecciona un rol"
+  label='Rol'
+  placeholder='Selecciona un rol'
   options={[
-    { value: "admin", label: "Administrador" },
-    { value: "editor", label: "Editor" },
+    { value: 'admin', label: 'Administrador' },
+    { value: 'editor', label: 'Editor' },
   ]}
   value={role}
   onChange={setRole}
@@ -236,7 +240,7 @@ const [open, setOpen] = useState(false);
 const [permissions, setPermissions] = useState<string[]>([]);
 
 <Select
-  label="Permisos"
+  label='Permisos'
   multiple
   options={permissionOptions}
   value={permissions}
@@ -255,12 +259,12 @@ const [permissions, setPermissions] = useState<string[]>([]);
 ```tsx
 <Table
   columns={[
-    { key: "name", header: "Nombre", accessor: "name", sortable: true },
-    { key: "email", header: "Email", accessor: "email" },
-    { key: "role", header: "Rol", accessor: "role", align: "center" },
+    { key: 'name', header: 'Nombre', accessor: 'name', sortable: true },
+    { key: 'email', header: 'Email', accessor: 'email' },
+    { key: 'role', header: 'Rol', accessor: 'role', align: 'center' },
   ]}
   data={users}
-  rowKey="id"
+  rowKey='id'
   sortable
   sortColumn={sortColumn}
   sortDirection={sortDirection}
@@ -271,7 +275,7 @@ const [permissions, setPermissions] = useState<string[]>([]);
   selectable
   selectedRows={selected}
   onSelectionChange={setSelected}
-  renderActions={(row) => <Button size="sm">Ver</Button>}
+  renderActions={(row) => <Button size='sm'>Ver</Button>}
 />
 ```
 
@@ -298,8 +302,8 @@ const [permissions, setPermissions] = useState<string[]>([]);
 ```tsx
 <DropdownMenu>
   <DropdownMenu.Trigger>Acciones</DropdownMenu.Trigger>
-  <DropdownMenu.Content align="end">
-    <DropdownMenu.Item icon="user" onSelect={() => goProfile()}>
+  <DropdownMenu.Content align='end'>
+    <DropdownMenu.Item icon='user' onSelect={() => goProfile()}>
       Perfil
     </DropdownMenu.Item>
     <DropdownMenu.Separator />
@@ -312,12 +316,12 @@ const [permissions, setPermissions] = useState<string[]>([]);
 
 ```tsx
 // app/providers.tsx
-"use client";
+'use client';
 
-import { ToastProvider } from "@buildertechco/ui";
+import { ToastProvider } from '@buildertechco/ui';
 
 export function UIProviders({ children }: { children: React.ReactNode }) {
-  return <ToastProvider position="top-right">{children}</ToastProvider>;
+  return <ToastProvider position='top-right'>{children}</ToastProvider>;
 }
 ```
 
@@ -326,9 +330,9 @@ export function UIProviders({ children }: { children: React.ReactNode }) {
 const { addToast } = useToast();
 
 addToast({
-  title: "Guardado",
-  message: "Los cambios se guardaron.",
-  variant: "success",
+  title: 'Guardado',
+  message: 'Los cambios se guardaron.',
+  variant: 'success',
 });
 ```
 

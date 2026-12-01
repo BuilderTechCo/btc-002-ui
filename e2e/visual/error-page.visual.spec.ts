@@ -1,47 +1,34 @@
-import { test, expect } from "@playwright/test";
-import { snapshotName } from "../support/utils";
+import { test, expect } from '@playwright/test';
+import { gotoStory, snapshotName } from '../support/utils';
 
 /** ErrorPage visual regression tests */
-test.describe("ErrorPage", () => {
-  const STATUS_CODES = [404, 500, 403, 401, 503] as const;
+test.describe('ErrorPage', () => {
+  const STATUSES = [
+    { code: 404, story: 'not-found' },
+    { code: 500, story: 'server-error' },
+    { code: 403, story: 'forbidden' },
+    { code: 401, story: 'unauthorized' },
+    { code: 503, story: 'maintenance' },
+  ] as const;
 
-  for (const statusCode of STATUS_CODES) {
-    test(`status-${statusCode}`, async ({ page }) => {
-      const storyUrl = `/iframe.html?id=components-error-page--${statusCode}`;
+  for (const { code, story } of STATUSES) {
+    for (const theme of ['light', 'dark'] as const) {
+      test(`status-${code}${theme === 'dark' ? '-dark' : ''}`, async ({
+        page,
+      }) => {
+        const storyUrl = `/iframe.html?id=components-errorpage--${story}`;
 
-      await page.goto(storyUrl, { waitUntil: "networkidle" });
-      await page.evaluate(() => {
-        document.documentElement.setAttribute("data-theme", "light");
+        await gotoStory(page, storyUrl, theme);
+
+        const root = page.locator('#storybook-root');
+        await expect(root).toBeVisible();
+        await page.waitForLoadState('networkidle');
+
+        await expect(root).toHaveScreenshot(
+          snapshotName('error-page', `${code}`, theme, 'desktop'),
+          { animations: 'disabled', caret: 'hide' },
+        );
       });
-
-      const root = page.locator('[data-testid="error-page-story"]');
-      await expect(root).toBeVisible();
-      // waitForTimeout reemplazado por waitForLoadState para estabilidad
-      await page.waitForLoadState("networkidle");
-
-      await expect(root).toHaveScreenshot(
-        snapshotName("error-page", `${statusCode}`, "light", "desktop"),
-        { animations: "disabled", caret: "hide" },
-      );
-    });
-
-    test(`status-${statusCode}-dark`, async ({ page }) => {
-      const storyUrl = `/iframe.html?id=components-error-page--${statusCode}`;
-
-      await page.goto(storyUrl, { waitUntil: "networkidle" });
-      await page.evaluate(() => {
-        document.documentElement.setAttribute("data-theme", "dark");
-      });
-
-      const root = page.locator('[data-testid="error-page-story"]');
-      await expect(root).toBeVisible();
-      // waitForTimeout reemplazado por waitForLoadState para estabilidad
-      await page.waitForLoadState("networkidle");
-
-      await expect(root).toHaveScreenshot(
-        snapshotName("error-page", `${statusCode}`, "dark", "desktop"),
-        { animations: "disabled", caret: "hide" },
-      );
-    });
+    }
   }
 });

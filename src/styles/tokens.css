@@ -1,111 +1,307 @@
-/* @buildertech/ui - Design Tokens
+/* @buildertechco/ui - Design Tokens <!-- VERSION -->v1.0.0-draft<!-- /VERSION -->
  * Variables CSS primitivas + roles semánticos (light/dark)
- * Versión: 0.1.0
+ * Arquitectura: 5 familias primitivas (Forest, Coral, Warm, Canvas, Surface) + tokens semánticos
+ * Aliases de compatibilidad incluidos para nombres legacy
  */
 
 @layer base {
   /* ============================================
-   * PRIMITIVAS (independientes del tema)
+   * PRIMITIVAS - 5 Familias (50-950 cada una)
    * ============================================ */
 
   :root {
-    /* ---- Forest (Verdes Oscuros — Marca) ---- */
-    --forest-50: #f5faf7;
-    --forest-100: #eaf5f0;
-    --forest-200: #d4eadf;
-    --forest-300: #a8d5c1;
-    --forest-400: #6bb094;
-    --forest-500: #4a7c6e;
-    --forest-600: #365a4e;
-    --forest-700: #2a4a3e;
-    --forest-800: #1d3931;
-    --forest-900: #11241f;
-    --forest-950: #0d1b17;
+    /* ---- Forest (Verdes Profundos — Marca Principal / Dark Theme) ---- */
+    /* CVD ΔE≥8: forest-300 shifted to saturated light green for CVD separation from blueprint-300 */
+    --btc-color-forest-50: #f4f7f5;
+    --btc-color-forest-100: #e1e8e5;
+    --btc-color-forest-200: #bdcac4;
+    --btc-color-forest-300: #4ade80;
+    --btc-color-forest-400: #789087;
+    --btc-color-forest-500: #57756a;
+    --btc-color-forest-600: #365a4e;
+    --btc-color-forest-700: #29493f;
+    --btc-color-forest-800: #1d3931;
+    --btc-color-forest-900: #152b25;
+    --btc-color-forest-950: #11241f;
 
-    /* ---- Coral (Naranjas/Rojos — Acción) ---- */
-    --coral-50: #fff1ed;
-    --coral-100: #ffe5dc;
-    --coral-200: #ffc9bb;
-    --coral-300: #ff9d85;
-    --coral-400: #ff7a5a;
-    --coral-500: #ff5c35;
-    --coral-600: #e84b29;
-    --coral-700: #c93a1e;
-    --coral-800: #a62d1a;
-    --coral-900: #7a2012;
-    --coral-950: #4a1008;
+    /* ---- Coral (Terracota/Rojo — Acción Principal / CTA) ---- */
+    /* Adjusted: coral-600 darkened to pass WCAG AA (4.5:1) with white text */
+    /* CVD ΔE≥8: coral-300 shifted to light coral-orange for deuteranopia separation from coral-600/caution/blueprint */
+    --btc-color-coral-50: #fff7f4;
+    --btc-color-coral-100: #ffe5dc;
+    --btc-color-coral-200: #ffc6b5;
+    --btc-color-coral-300: #ff9f7a;
+    --btc-color-coral-400: #ff8364;
+    --btc-color-coral-500: #e84b29;
+    --btc-color-coral-600: #c24229;
+    --btc-color-coral-700: #a83422;
+    --btc-color-coral-800: #86291c;
+    --btc-color-coral-900: #651f16;
+    --btc-color-coral-950: #3a0f0b;
 
-    /* ---- Blue (Azul — Informativo) ---- */
-    --blue-50: #eff6ff;
-    --blue-100: #dbeafe;
-    --blue-200: #bfdbfe;
-    --blue-300: #93c5fd;
-    --blue-400: #60a5fa;
-    --blue-500: #3b82f6;
-    --blue-600: #2e68a8;
-    --blue-700: #25508a;
-    --blue-800: #1a3e6e;
-    --blue-900: #112d4e;
-    --blue-950: #0b1d3a;
+    /* ---- Warm (Neutro Cálido — Base Light / Terreno) ---- */
+    --btc-color-warm-50: #fbfcfa;
+    --btc-color-warm-100: #f2f3ed;
+    --btc-color-warm-200: #e3e6de;
+    --btc-color-warm-300: #b7beb6;
+    --btc-color-warm-400: #8e9890;
+    --btc-color-warm-500: #66736c;
+    --btc-color-warm-600: #515b55;
+    --btc-color-warm-700: #3c4540;
+    --btc-color-warm-800: #292f2c;
+    --btc-color-warm-900: #171b18;
+    --btc-color-warm-950: #0e1210;
 
-    /* ---- Red (Rojo — Error/Destructivo) ---- */
-    --red-50: #fef2f2;
-    --red-100: #fee2e2;
-    --red-200: #fecaca;
-    --red-300: #fca5a5;
-    --red-400: #f87171;
-    --red-500: #ef4444;
-    --red-600: #dc2626;
-    --red-700: #b91c1c;
-    --red-800: #991b1b;
-    --red-900: #7f1d1d;
-    --red-950: #450a0a;
+    /* ---- Canvas (Lienzo — Fondos puros / White) ---- */
+    --btc-color-canvas-50: #ffffff;
+    --btc-color-canvas-100: #fbfcfa;
+    --btc-color-canvas-200: #f4f6f2;
+    --btc-color-canvas-300: #e9ece6;
+    --btc-color-canvas-400: #d8ddd5;
+    --btc-color-canvas-500: #bfc7be;
+    --btc-color-canvas-600: #9da89f;
+    --btc-color-canvas-700: #78847b;
+    --btc-color-canvas-800: #515d55;
+    --btc-color-canvas-900: #303a33;
+    --btc-color-canvas-950: #171f1a;
 
-    /* ---- Neutral Warm (Escala Técnica — Puentes Light/Dark) ---- */
-    --neutral-50: #fbfcfa;
-    --neutral-100: #f2f3ed;
-    --neutral-200: #e3e6de;
-    --neutral-300: #d1d6ce;
-    --neutral-400: #a8aeaa;
-    --neutral-500: #828a86;
-    --neutral-600: #66736c;
-    --neutral-700: #4d5c55;
-    --neutral-800: #35443e;
-    --neutral-900: #1f2a25;
-    --neutral-950: #0d1511;
+    /* ---- Surface (Superficie — Capas UI / Elevación) ---- */
+    --btc-color-surface-50: #ffffff;
+    --btc-color-surface-100: #f8f9f5;
+    --btc-color-surface-200: #f2f3ed;
+    --btc-color-surface-300: #e3e6de;
+    --btc-color-surface-400: #cdd2c9;
+    --btc-color-surface-500: #adb5aa;
+    --btc-color-surface-600: #89938a;
+    --btc-color-surface-700: #68736a;
+    --btc-color-surface-800: #485249;
+    --btc-color-surface-900: #2c352e;
+    --btc-color-surface-950: #171e19;
 
-    /* ---- Espaciado (base 4px) ---- */
-    --btc-space-0: 0px;
-    --btc-space-1: 4px;
-    --btc-space-2: 8px;
-    --btc-space-3: 12px;
-    --btc-space-4: 16px;
-    --btc-space-6: 24px;
-    --btc-space-8: 32px;
-    --btc-space-12: 48px;
-    --btc-space-16: 64px;
+    /* ---- Blueprint (Azul — Informativo / Técnico) ---- */
+    /* CVD ΔE≥8: blueprint-300 shifted to saturated light blue for CVD separation from forest-300/caution */
+    --btc-color-blueprint-50: #eff6ff;
+    --btc-color-blueprint-100: #dbeafe;
+    --btc-color-blueprint-200: #bfdbfe;
+    --btc-color-blueprint-300: #38bdf8;
+    --btc-color-blueprint-400: #60a5fa;
+    --btc-color-blueprint-500: #3b82f6;
+    --btc-color-blueprint-600: #2563eb;
+    --btc-color-blueprint-700: #1d4ed8;
+    --btc-color-blueprint-800: #1e40af;
+    --btc-color-blueprint-900: #1e3a8a;
+    --btc-color-blueprint-950: #172554;
+
+    /* ---- Caution/Warning (Ámbar — Advertencia/Precaución) ---- */
+    /* CVD ΔE≥8: caution-500 uses amber for deuteranopia separation from coral/forest/blueprint */
+    --btc-color-caution-50: #fffbeb;
+    --btc-color-caution-100: #fef3c7;
+    --btc-color-caution-200: #fde68a;
+    --btc-color-caution-300: #fcd34d;
+    --btc-color-caution-400: #fbbf24;
+    --btc-color-caution-500: #f59e0b;
+    --btc-color-caution-600: #d97706;
+    --btc-color-caution-700: #b45309;
+    --btc-color-caution-800: #92400e;
+    --btc-color-caution-900: #78350f;
+    --btc-color-caution-950: #451a03;
+
+    /* ---- Hazard (Rojo — Error/Destructivo) ---- */
+    /* CVD ΔE≥8: hazard-500 uses red for protanopia/deuteranopia separation from blueprint-600/coral */
+    --btc-color-hazard-50: #fef2f2;
+    --btc-color-hazard-100: #fee2e2;
+    --btc-color-hazard-200: #fecaca;
+    --btc-color-hazard-300: #fda4af;
+    --btc-color-hazard-400: #fb7185;
+    --btc-color-hazard-500: #ef4444;
+    --btc-color-hazard-600: #dc2626;
+    --btc-color-hazard-700: #b91c1c;
+    --btc-color-hazard-800: #991b1b;
+    --btc-color-hazard-900: #7f1d1d;
+    --btc-color-hazard-950: #450a0a;
+
+    /* ---- RGB values for rgba() usage (elevation shadows) ---- */
+    --btc-color-forest-950-rgb: 17, 36, 31; /* Dark theme elevation base */
+    --btc-color-warm-950-rgb: 14, 18, 16; /* Light theme elevation base */
+    --btc-color-caution-950-rgb: 69, 26, 3;
+    --btc-shadow-dark-rgb:
+      0, 0, 0; /* sombras en tema oscuro: negro puro para que se distingan */ /* Warning elevation base */
+
+    /* ---- Espaciado (base 0.25rem = 4px @16px) ---- */
+    --btc-space-0: 0rem;
+    --btc-space-1: 0.25rem; /* 4px */
+    --btc-space-2: 0.5rem; /* 8px */
+    --btc-space-3: 0.75rem; /* 12px */
+    --btc-space-4: 1rem; /* 16px */
+    --btc-space-5: 1.25rem; /* 20px */
+    --btc-space-6: 1.5rem; /* 24px */
+    --btc-space-7: 1.75rem; /* 28px */
+    --btc-space-8: 2rem; /* 32px */
+    --btc-space-10: 2.5rem; /* 40px */
+    --btc-space-12: 3rem; /* 48px */
+    --btc-space-16: 4rem; /* 64px */
+    --btc-space-20: 5rem; /* 80px */
+    --btc-space-24: 6rem; /* 96px */
 
     /* ---- Radios ---- */
-    --btc-radius-xs: 2px;
-    --btc-radius-sm: 4px;
-    --btc-radius-md: 8px;
-    --btc-radius-lg: 12px;
-    --btc-radius-xl: 16px;
-    --btc-radius-2xl: 24px;
-    --btc-radius-full: 999px;
+    --btc-radius-none: 0; /* esquina viva: la define el contenedor */
+    --btc-radius-xs: 0.125rem; /* 2px */
+    --btc-radius-sm: 0.25rem; /* 4px */
+    --btc-radius-md: 0.5rem; /* 8px */
+    --btc-radius-lg: 0.75rem; /* 12px */
+    --btc-radius-xl: 1rem; /* 16px */
+    --btc-radius-2xl: 1.5rem; /* 24px */
+    --btc-radius-full: 9999px; /* full */
 
-    /* ---- Fuentes ---- */
+    /* ---- Iconografía ---- */
+    --btc-icon-size-xs: 0.875rem; /* 14px - Inline text, badges */
+    --btc-icon-size-sm: 1rem; /* 16px - Botones, inputs, toolbar */
+    --btc-icon-size-md: 1.125rem; /* 18px - Default UI */
+    --btc-icon-size-lg: 1.25rem; /* 20px - Empty states, cards */
+    --btc-icon-size-xl: 1.5rem; /* 24px - Hero, marketing */
+    --btc-icon-size-2xl: 2rem; /* 32px - Large empty states, illustrations */
+
+    --btc-icon-stroke-thin: 1.5;
+    --btc-icon-stroke-normal: 1.75;
+    --btc-icon-stroke-bold: 2.25;
+
+    /* ===========================================
+   TIPOGRAFÍA — Sistema en REM (base 16px)
+   Mínimo: text-sm = 0.875rem (14px)
+   =========================================== */
+
+    /* ---- Familias ---- */
     --btc-font-sans:
-      "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      sans-serif;
+      'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
     --btc-font-mono:
-      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+      'Liberation Mono', monospace;
+    --btc-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+    /* ---- Feature settings (Inter optimizado) ---- */
+    --btc-font-feature-sans:
+      'cv11' 1, 'ss01' 1, 'liga' 1, 'calt' 1; /* a de un piso, rasgos limpios, ligaduras */
+    --btc-font-feature-mono: 'liga' 1, 'calt' 1, 'zero' 1; /* cero tachado */
+
+    /* ---- Pesos (escala numérica para utilidades) ---- */
+    --btc-font-weight-normal: 400;
+    --btc-font-weight-medium: 500;
+    --btc-font-weight-semibold: 600;
+    --btc-font-weight-bold: 700;
+    --btc-font-weight-extrabold: 800;
+
+    /* ---- Line heights (sin unidad = relativos al font-size) ---- */
+    --btc-leading-none: 1;
+    --btc-leading-tight: 1.1;
+    --btc-leading-snug: 1.25;
+    --btc-leading-normal: 1.5;
+    --btc-leading-relaxed: 1.625;
+    --btc-leading-loose: 2;
+
+    /* ---- Letter spacing ---- */
+    --btc-tracking-tighter: -0.05em;
+    --btc-tracking-tight: -0.025em;
+    --btc-tracking-normal: 0;
+    --btc-tracking-wide: 0.025em;
+    --btc-tracking-wider: 0.05em;
+    --btc-tracking-widest: 0.1em;
+
+    /* ---- Escalas tipográficas (mobile-first, fluid clamp) ---- */
+    /* Display — solo marketing, 32-36px */
+    --btc-text-display-size: clamp(2rem, 2.1rem + 0.2vw, 2.25rem);
+    --btc-text-display-leading: var(--btc-leading-none);
+    --btc-text-display-weight: var(--btc-font-weight-extrabold);
+    --btc-text-display-tracking: var(--btc-tracking-tighter);
+
+    /* H1 — 22-24px */
+    --btc-text-h1-size: clamp(1.375rem, 1.35rem + 0.15vw, 1.5rem);
+    --btc-text-h1-leading: var(--btc-leading-tight);
+    --btc-text-h1-weight: var(--btc-font-weight-bold);
+    --btc-text-h1-tracking: var(--btc-tracking-tight);
+
+    /* H2 — 16-18px */
+    --btc-text-h2-size: clamp(1rem, 1.05rem + 0.1vw, 1.125rem);
+    --btc-text-h2-leading: var(--btc-leading-tight);
+    --btc-text-h2-weight: var(--btc-font-weight-semibold);
+    --btc-text-h2-tracking: var(--btc-tracking-tight);
+
+    /* H3 — 14-15px */
+    --btc-text-h3-size: clamp(0.875rem, 0.88rem + 0.08vw, 0.9375rem);
+    --btc-text-h3-leading: var(--btc-leading-snug);
+    --btc-text-h3-weight: var(--btc-font-weight-semibold);
+    --btc-text-h3-tracking: var(--btc-tracking-normal);
+
+    /* H4 — 12-13px */
+    --btc-text-h4-size: clamp(0.75rem, 0.78rem + 0.06vw, 0.8125rem);
+    --btc-text-h4-leading: var(--btc-leading-snug);
+    --btc-text-h4-weight: var(--btc-font-weight-semibold);
+    --btc-text-h4-tracking: var(--btc-tracking-normal);
+
+    /* H5 — 11-12px */
+    --btc-text-h5-size: clamp(0.6875rem, 0.71rem + 0.05vw, 0.75rem);
+    --btc-text-h5-leading: var(--btc-leading-snug);
+    --btc-text-h5-weight: var(--btc-font-weight-semibold);
+    --btc-text-h5-tracking: var(--btc-tracking-normal);
+
+    /* H6 — 11px */
+    --btc-text-h6-size: 0.6875rem;
+    --btc-text-h6-leading: var(--btc-leading-snug);
+    --btc-text-h6-weight: var(--btc-font-weight-semibold);
+    --btc-text-h6-tracking: var(--btc-tracking-normal);
+
+    /* Body L (lead) — 14-15px */
+    --btc-text-body-l-size: clamp(0.875rem, 0.9rem + 0.08vw, 0.9375rem);
+    --btc-text-body-l-leading: var(--btc-leading-relaxed);
+    --btc-text-body-l-weight: var(--btc-font-weight-normal);
+    --btc-text-body-l-tracking: var(--btc-tracking-normal);
+
+    /* Body (base) — 13-14px */
+    --btc-text-body-size: clamp(0.8125rem, 0.84rem + 0.06vw, 0.875rem);
+    --btc-text-body-leading: var(--btc-leading-normal);
+    --btc-text-body-weight: var(--btc-font-weight-normal);
+    --btc-text-body-tracking: var(--btc-tracking-normal);
+
+    /* Control (botones, inputs) — 12-13px */
+    --btc-text-control-size: clamp(0.75rem, 0.78rem + 0.05vw, 0.8125rem);
+    --btc-text-control-leading: var(--btc-leading-snug);
+    --btc-text-control-weight: var(--btc-font-weight-semibold);
+    --btc-text-control-tracking: var(--btc-tracking-normal);
+
+    /* Caption — 11px (solo metadata, no cuerpo) */
+    --btc-text-caption-size: clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem);
+    --btc-text-caption-leading: var(--btc-leading-normal);
+    --btc-text-caption-weight: var(--btc-font-weight-medium);
+    --btc-text-caption-tracking: var(--btc-tracking-wide);
+
+    /* Overline — 11-12px (labels, tags) */
+    --btc-text-overline-size: clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem);
+    --btc-text-overline-leading: var(--btc-leading-normal);
+    --btc-text-overline-weight: var(--btc-font-weight-semibold);
+    --btc-text-overline-tracking: var(--btc-tracking-widest);
+    --btc-text-overline-transform: uppercase;
+
+    /* Mono (código, IDs, tokens) — 12px */
+    --btc-text-mono-size: clamp(0.75rem, 0.75rem, 0.8125rem);
+    --btc-text-mono-leading: var(--btc-leading-normal);
+    --btc-text-mono-weight: var(--btc-font-weight-medium);
+    --btc-text-mono-tracking: var(--btc-tracking-normal);
+
+    /* ---- Tabla: cifras tabulares ---- */
+    --btc-font-variant-numeric: tabular-nums lining-nums;
 
     /* ---- Movimiento ---- */
-    --btc-duration-fast: 120ms;
+    --btc-duration-fast: 80ms;
     --btc-duration-base: 160ms;
     --btc-duration-slow: 240ms;
+    --btc-duration-slower: 400ms;
     --btc-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --btc-ease-emphasized: cubic-bezier(0.2, 0, 0.38, 0.9);
+    --btc-ease-entrance: cubic-bezier(0, 0, 0.38, 0.9);
+    --btc-ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+
+    --btc-motion-duration-multiplier: 1;
+    --btc-motion-easing: var(--btc-ease-standard);
 
     /* ---- Z-Index Controlado ---- */
     --btc-z-base: 0;
@@ -116,119 +312,300 @@
     --btc-z-tooltip: 500;
     --btc-z-toast: 600;
 
-    /* ---- Transiciones Permitidas ---- */
+    /* ---- Transiciones Permitidas (propiedades) ---- */
     --btc-transition-colors:
       color, background-color, border-color, text-decoration-color, fill, stroke;
     --btc-transition-opacity: opacity;
     --btc-transition-transform: transform;
     --btc-transition-shadow: box-shadow;
 
-    /* ---- RGB values for rgba() usage ---- */
-    --forest-950-rgb: 13, 27, 23;
+    /* ---- Focus Ring Tokens ---- */
+    --btc-focus-ring-width: 0.125rem; /* 2px */
+    --btc-focus-ring-offset: 0.125rem; /* 2px */
+    --btc-focus-ring-radius: var(
+      --btc-radius-sm
+    ); /* 4px — sigue la forma del control */
+    --btc-focus-ring-color: var(--btc-border-focus);
+
+    /* ---- Layout Tokens (App Shell / Docs) ---- */
+    --btc-layout-sidebar-width: 16.5rem; /* 264px @16px */
+    --btc-layout-sidebar-collapsed-width: 4.75rem; /* 76px @16px */
+    --btc-layout-topbar-height: 4rem; /* 64px @16px */
+    --btc-layout-content-max-width: 70rem; /* 1120px @16px */
+    --btc-layout-content-padding: var(--btc-space-8);
+
+    /* ---- Button Size Tokens ---- */
+    /* Touch target minimum 2.75rem (44px @16px, WCAG 2.5.5 AAA) — xs/sm deprecated, use md/lg */
+    --btc-btn-size-xs: 2rem; /* 32px — denso (Badge/Table), área ≥24px */
+    --btc-btn-size-sm: 2.25rem; /* 36px — compacto (decisión 2026-11-27: diferenciación visible entre tamaños) */
+    --btc-btn-size-md: 2.75rem; /* Default — AAA compliant (44px @16px) */
+    --btc-btn-size-lg: 3rem; /* Comfortable — AAA compliant (48px @16px) */
+    --btc-btn-size-xl: 3.5rem; /* 56px — tamaño xl del catálogo v1.0.0; no existía */
+
+    --btc-btn-padding-xs: 0.625rem; /* 10px */
+    --btc-btn-padding-sm: 0.75rem; /* 12px */
+    --btc-btn-padding-md: 1rem; /* 16px */
+    --btc-btn-padding-lg: 1.25rem; /* 20px */
+    --btc-btn-padding-xl: 1.5rem; /* 24px — tamaño xl del catálogo v1.0.0 */
+
+    --btc-btn-icon-xs: 0.875rem; /* 14px */
+    --btc-btn-icon-sm: 0.875rem; /* 14px */
+    --btc-btn-icon-md: 1rem; /* 16px */
+    --btc-btn-icon-lg: 1.375rem; /* 22px */
+
+    /* ---- Icon Button Size Tokens (touch target 2.75rem minimum) ---- */
+    --btc-icon-btn-size-sm: 2.25rem; /* 36px - compact only, not AAA compliant */
+    --btc-icon-btn-size-md: 2.75rem; /* 44px - default — AAA compliant */
+    --btc-icon-btn-size-lg: 3rem; /* 48px - comfortable — AAA compliant */
+
+    /* ---- Dialog Tokens ---- */
+    --btc-dialog-header-padding-y: 16px;
+    --btc-dialog-header-padding-x: 20px;
+    --btc-dialog-border: var(--btc-border-default);
+    --btc-dialog-radius: var(--btc-radius-md);
+    --btc-dialog-max-height: 85vh;
+    --btc-dialog-padding: 24px;
+
+    /* ---- Density Tokens (tablas densas B2B) ---- */
+    --btc-density-compact: 0.75;
+    --btc-density-comfortable: 1;
+    --btc-density-spacious: 1.25;
+
+    /* ---- Data Viz Tokens ---- */
+    --btc-viz-cat-1: var(--btc-color-forest-500);
+    --btc-viz-cat-2: var(--btc-color-coral-500);
+    --btc-viz-cat-3: var(--btc-color-blueprint-500);
+    --btc-viz-cat-4: #eab308;
+    /* CVD: cat-5 pasa a fucsia para separarse de blueprint-500 (protan/deutan) */
+    --btc-viz-cat-5: #d946ef;
+    --btc-viz-cat-6: #06b6d4;
+    /* CVD: cat-7 pasa a verde para separarse de coral-500 (deutan/tritan) */
+    --btc-viz-cat-7: #22c55e;
+    --btc-viz-cat-8: #ec4899;
+
+    --btc-viz-seq-1: var(--btc-color-forest-100);
+    --btc-viz-seq-2: var(--btc-color-forest-200);
+    --btc-viz-seq-3: var(--btc-color-forest-300);
+    --btc-viz-seq-4: var(--btc-color-forest-400);
+    --btc-viz-seq-5: var(--btc-color-forest-500);
+    --btc-viz-seq-6: var(--btc-color-forest-600);
+    --btc-viz-seq-7: var(--btc-color-forest-700);
+    --btc-viz-seq-8: var(--btc-color-forest-800);
+    --btc-viz-seq-9: var(--btc-color-forest-900);
+
+    --btc-viz-div-neg-3: var(--btc-color-forest-700);
+    --btc-viz-div-neg-2: var(--btc-color-forest-500);
+    --btc-viz-div-neg-1: var(--btc-color-forest-300);
+    --btc-viz-div-zero: var(--btc-color-warm-200);
+    --btc-viz-div-pos-1: var(--btc-color-coral-300);
+    --btc-viz-div-pos-2: var(--btc-color-coral-500);
+    --btc-viz-div-pos-3: var(--btc-color-coral-700);
   }
+
+  /* ============================================
+   * LEGACY ALIASES MOVED TO tokens-legacy.css
+   * Import after this file for backward compatibility
+   * ============================================ */
 
   /* ============================================
    * ROLES SEMÁNTICOS — TEMA CLARO (Light)
    * ============================================ */
 
   :root {
-    /* Controles nativos (checkbox, select, date) en modo claro */
     color-scheme: light;
 
-    /* Fondos */
-    --btc-bg-app: var(--neutral-50); /* #FBFCFA */
-    --btc-bg-surface: var(--neutral-100); /* #F2F3ED */
-    --btc-bg-raised: var(--neutral-200); /* #E3E6DE */
-    --btc-bg-brand: var(--coral-600); /* #E84B29 */
+    /* Fondos - usando Canvas + Surface + Warm */
+    --btc-bg-app: var(--btc-color-canvas-100); /* #FBFCFA */
+    --btc-bg-surface: var(--btc-color-surface-200); /* #F2F3ED */
+    --btc-bg-raised: var(--btc-color-surface-300); /* #E3E6DE */
+    --btc-nav-active-bg: color-mix(
+      in srgb,
+      var(--btc-text-primary) 22%,
+      var(--btc-bg-surface)
+    ); /* activo lo suficientemente denso */
+    --btc-bg-brand: var(--btc-color-coral-600); /* #C24229 */
 
-    /* Textos */
-    --btc-text-primary: var(--forest-950); /* #0D1B17 */
-    --btc-text-secondary: var(--neutral-600); /* #66736C */
-    --btc-text-muted: var(--neutral-500); /* #828A86 */
-    --btc-text-brand: var(--coral-600); /* #E84B29 */
-    --btc-text-on-brand: #ffffff; /* white */
+    /* Textos - usando Warm para contraste */
+    --btc-text-primary: var(--btc-color-warm-950); /* #0E1210 */
+    --btc-text-secondary: var(--btc-color-warm-600); /* #515B55 */
+    --btc-text-muted: var(
+      --btc-color-warm-700
+    ); /* #3C4540 — WCAG AA ≥4.5:1 on surface-200 */
+    --btc-text-brand: var(--btc-color-coral-600); /* #C24229 */
+    --btc-text-on-brand: #ffffff;
 
-    /* Bordes */
-    --btc-border-subtle: var(--neutral-200); /* #E3E6DE */
-    --btc-border-default: var(--neutral-200); /* #E3E6DE */
-    --btc-border-strong: var(--neutral-400); /* #D1D6CE */
-    --btc-border-focus: var(--coral-600); /* #E84B29 */
+    /* Bordes - 3 niveles + brand + focus (Light) */
+    --btc-border-subtle: var(
+      --btc-color-warm-300
+    ); /* #B7BEB6 - contenedores pasivos, divisores */
+    --btc-border-default: var(
+      --btc-color-warm-400
+    ); /* #8E9890 - inputs, cards, interactivos reposo */
+    --btc-border-brand: var(
+      --btc-color-coral-200
+    ); /* #FFC6B5 - componentes de marca, CTAs sutiles */
+    --btc-border-strong: var(
+      --btc-color-warm-600
+    ); /* #515B55 - estados activos, errores */
+    --btc-border-focus: var(--btc-color-coral-600); /* #C24229 - focus ring */
 
-    /* Acciones */
-    --btc-action-primary: var(--coral-700); /* #C93A1E — 5.11:1 con white */
-    --btc-action-hover: var(--coral-800); /* #A62D1A — 6.97:1 con white */
-    --btc-action-pressed: var(--coral-900); /* #7A2012 — 10.28:1 con white */
+    /* Acciones (Coral = marca principal) */
+    --btc-action-primary: var(--btc-color-coral-600); /* #C24229 */
+    --btc-action-hover: var(--btc-color-coral-700); /* #A83422 */
+    --btc-action-pressed: var(--btc-color-coral-800); /* #86291C */
 
     /* Estados */
-    --btc-success: #166b3f;
-    --btc-success-bg: var(--forest-100); /* #EAF5F0 */
-    --btc-warning: #a15c00;
-    --btc-warning-bg: var(--coral-50); /* #FFF1ED */
-    --btc-error: #c62828;
-    --btc-error-bg: var(--coral-100); /* #FFE5DC */
-    --btc-info: var(--blue-700); /* #25508A — 7.9:1 sobre bg-app */
-    --btc-info-bg: var(--blue-100); /* #DBEAFE */
+    --btc-success: #166534;
+    --btc-success-bg: var(--btc-color-forest-100); /* #E1E8E5 */
+    --btc-warning: var(--btc-color-caution-700); /* #B45309 */
+    --btc-warning-bg: var(--btc-color-caution-50); /* #FFFBEB */
+    --btc-error: var(
+      --btc-color-hazard-700
+    ); /* #B91C1C — 5.9:1 on hazard-100 ✅ */
+    --btc-error-bg: var(--btc-color-hazard-100); /* #FEE2E2 */
+    --btc-info: var(--btc-color-blueprint-700); /* #1D4ED8 */
+    --btc-info-bg: var(--btc-color-blueprint-100); /* #DBEAFE */
+
+    /* Gráficos — 4 tonos categóricos (neutros + forest), sin coral */
+    --btc-chart-1: var(--btc-color-forest-600); /* #365A4E */
+    --btc-chart-2: var(--btc-color-forest-800); /* #1D3931 */
+    --btc-chart-3: var(--btc-color-warm-500); /* #66736C */
+    --btc-chart-4: var(--btc-color-warm-950); /* #0E1210 */
 
     /* Sombras (Elevation Scale) */
-    --btc-elevation-1: 0 1px 2px rgba(var(--forest-950-rgb), 0.06);
-    --btc-elevation-2: 0 4px 12px rgba(var(--forest-950-rgb), 0.08);
-    --btc-elevation-3: 0 12px 32px rgba(var(--forest-950-rgb), 0.12);
-    --btc-elevation-4: 0 20px 48px rgba(var(--forest-950-rgb), 0.16);
-    --btc-elevation-5: 0 28px 64px rgba(var(--forest-950-rgb), 0.2);
+    --btc-elevation-0: none;
+    --btc-elevation-1: 0 1px 2px rgba(var(--btc-color-warm-950-rgb), 0.1);
+    --btc-elevation-2: 0 4px 12px rgba(var(--btc-color-warm-950-rgb), 0.14);
+    --btc-elevation-3: 0 12px 32px rgba(var(--btc-color-warm-950-rgb), 0.18);
+    --btc-elevation-4: 0 20px 48px rgba(var(--btc-color-warm-950-rgb), 0.22);
+    --btc-elevation-5: 0 28px 64px rgba(var(--btc-color-warm-950-rgb), 0.26);
   }
 
-  [data-theme="light"] {
+  /* Tema claro explícito — necesario para paneles anidados con data-theme="light" */
+  [data-theme='light'] {
     color-scheme: light;
-  }
 
-  /* ============================================
-   * ROLES SEMÁNTICOS — TEMA OSCURO (Dark)
-   * ============================================ */
+    /* Fondos - usando Canvas + Surface + Warm */
+    --btc-bg-app: var(--btc-color-canvas-100); /* #FBFCFA */
+    --btc-bg-surface: var(--btc-color-surface-200); /* #F2F3ED */
+    --btc-bg-raised: var(--btc-color-surface-300); /* #E3E6DE */
+    --btc-bg-brand: var(--btc-color-coral-600); /* #C24229 */
 
-  [data-theme="dark"] {
-    /* Controles nativos (checkbox, select, date) en modo oscuro */
-    color-scheme: dark;
+    /* Textos - usando Warm para contraste */
+    --btc-text-primary: var(--btc-color-warm-950); /* #0E1210 */
+    --btc-text-secondary: var(--btc-color-warm-600); /* #515B55 */
+    --btc-text-muted: var(
+      --btc-color-warm-700
+    ); /* #3C4540 — WCAG AA ≥4.5:1 on surface-200 */
+    --btc-text-brand: var(--btc-color-coral-600); /* #C24229 */
+    --btc-text-on-brand: #ffffff;
 
-    /* Fondos */
-    --btc-bg-app: var(--forest-950); /* #0D1B17 */
-    --btc-bg-surface: var(--forest-800); /* #1D3931 */
-    --btc-bg-raised: var(--forest-700); /* #2A4A3E */
-    --btc-bg-brand: var(--coral-600); /* #E84B29 */
+    /* Bordes - 3 niveles + brand + focus (Light) */
+    --btc-border-subtle: var(
+      --btc-color-warm-300
+    ); /* #B7BEB6 - contenedores pasivos, divisores */
+    --btc-border-default: var(
+      --btc-color-warm-400
+    ); /* #8E9890 - inputs, cards, interactivos reposo */
+    --btc-border-brand: var(
+      --btc-color-coral-200
+    ); /* #FFC6B5 - componentes de marca, CTAs sutiles */
+    --btc-border-strong: var(
+      --btc-color-warm-600
+    ); /* #515B55 - estados activos, errores */
+    --btc-border-focus: var(--btc-color-coral-600); /* #C24229 - focus ring */
 
-    /* Textos */
-    --btc-text-primary: var(--neutral-50); /* #FBFCFA */
-    --btc-text-secondary: var(--neutral-400); /* #A8AEAA */
-    --btc-text-muted: var(--neutral-500); /* #828A86 */
-    --btc-text-brand: var(--coral-400); /* #FF7A5A */
-    --btc-text-on-brand: #ffffff; /* white */
-
-    /* Bordes */
-    --btc-border-subtle: var(--forest-700); /* #2A4A3E */
-    --btc-border-default: var(--forest-600); /* #365A4E */
-    --btc-border-strong: var(--neutral-700); /* #4D5C55 */
-    --btc-border-focus: var(--coral-400); /* #FF7A5A */
-
-    /* Acciones */
-    --btc-action-primary: var(--coral-700); /* #C93A1E — 5.11:1 con white */
-    --btc-action-hover: var(--coral-800); /* #A62D1A — 6.97:1 con white */
-    --btc-action-pressed: var(--coral-900); /* #7A2012 — 10.28:1 con white */
+    /* Acciones (Coral = marca principal) */
+    --btc-action-primary: var(--btc-color-coral-600); /* #C24229 */
+    --btc-action-hover: var(--btc-color-coral-700); /* #A83422 */
+    --btc-action-pressed: var(--btc-color-coral-800); /* #86291C */
 
     /* Estados */
-    --btc-success: #3dd68c;
-    --btc-success-bg: var(--forest-900); /* #11241F */
-    --btc-warning: #f5b544;
-    --btc-warning-bg: #33270f;
-    --btc-error: #ff6b6b;
-    --btc-error-bg: #3a1717;
-    --btc-info: var(--blue-400); /* #60A5FA — 7.0:1 sobre bg-app */
-    --btc-info-bg: var(--blue-900); /* #112D4E */
+    --btc-success: #166534;
+    --btc-success-bg: var(--btc-color-forest-100); /* #E1E8E5 */
+    --btc-warning: var(--btc-color-caution-700); /* #B45309 */
+    --btc-warning-bg: var(--btc-color-caution-50); /* #FFFBEB */
+    --btc-error: var(
+      --btc-color-hazard-700
+    ); /* #B91C1C — 5.9:1 on hazard-100 ✅ */
+    --btc-error-bg: var(--btc-color-hazard-100); /* #FEE2E2 */
+    --btc-info: var(--btc-color-blueprint-700); /* #1D4ED8 */
+    --btc-info-bg: var(--btc-color-blueprint-100); /* #DBEAFE */
+
+    /* Sombras (Elevation Scale) */
+    --btc-elevation-0: none;
+    --btc-elevation-1: 0 1px 2px rgba(var(--btc-color-warm-950-rgb), 0.1);
+    --btc-elevation-2: 0 4px 12px rgba(var(--btc-color-warm-950-rgb), 0.14);
+    --btc-elevation-3: 0 12px 32px rgba(var(--btc-color-warm-950-rgb), 0.18);
+    --btc-elevation-4: 0 20px 48px rgba(var(--btc-color-warm-950-rgb), 0.22);
+    --btc-elevation-5: 0 28px 64px rgba(var(--btc-color-warm-950-rgb), 0.26);
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Fondos - usando Forest + Canvas + Surface */
+    --btc-bg-app: var(--btc-color-forest-950); /* #11241F */
+    --btc-bg-surface: var(--btc-color-forest-800); /* #1D3931 */
+    --btc-bg-raised: var(--btc-color-forest-700); /* #29493F */
+    --btc-bg-brand: var(--btc-color-coral-600); /* #C24229 */
+
+    /* Textos */
+    --btc-text-primary: var(--btc-color-canvas-100); /* #FBFCFA */
+    --btc-text-secondary: var(
+      --btc-color-warm-300
+    ); /* #B7BEB6 - WCAG AA on forest-800/700 */
+    --btc-text-muted: var(
+      --btc-color-warm-300
+    ); /* #B7BEB6 — WCAG AA ≥4.5:1 on forest-950/800 (same as secondary in dark) */
+    --btc-text-brand: var(--btc-color-coral-400); /* #FF8364 */
+    --btc-text-on-brand: #ffffff;
+
+    /* Bordes - 3 niveles + brand + focus (Dark - Forest) */
+    --btc-border-subtle: var(
+      --btc-color-forest-700
+    ); /* #29493F - contenedores pasivos, divisores (≥3:1 on forest-950) */
+    --btc-border-default: var(
+      --btc-color-warm-400
+    ); /* #8E9890 - inputs, cards, interactivos reposo (≥3:1) */
+    --btc-border-brand: var(
+      --btc-color-coral-800
+    ); /* #86291C - componentes de marca, CTAs sutiles */
+    --btc-border-strong: var(
+      --btc-color-warm-300
+    ); /* #B7BEB6 - estados activos, errores (≥3:1) */
+    --btc-border-focus: var(--btc-color-coral-400); /* #FF8364 - focus ring */
+
+    /* Acciones */
+    --btc-action-primary: var(--btc-color-coral-600); /* #C24229 */
+    --btc-action-hover: var(--btc-color-coral-700); /* #A83422 */
+    --btc-action-pressed: var(--btc-color-coral-800); /* #86291C */
+
+    /* Estados */
+    --btc-success: #4ade80;
+    --btc-success-bg: var(--btc-color-forest-900); /* #152B25 */
+    --btc-warning: var(--btc-color-caution-400); /* #FBBF24 */
+    --btc-warning-bg: var(--btc-color-caution-900); /* #78350F */
+    --btc-error: var(--btc-color-hazard-400); /* #F87171 */
+    --btc-error-bg: var(--btc-color-hazard-950); /* #450A0A */
+    --btc-info: var(--btc-color-blueprint-400); /* #60A5FA */
+    --btc-info-bg: var(--btc-color-blueprint-950); /* #172554 */
+
+    /* Gráficos — 4 tonos categóricos (neutros + forest), sin coral */
+    --btc-chart-1: var(--btc-color-forest-50); /* #F4F7F5 */
+    --btc-chart-2: var(--btc-color-forest-200); /* #BDCAC4 */
+    --btc-chart-3: var(--btc-color-forest-300); /* #9AACA5 */
+    --btc-chart-4: var(--btc-color-forest-400); /* #789087 */
 
     /* Sombras (Elevation Scale - Dark) */
-    --btc-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.15);
-    --btc-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.25);
-    --btc-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.35);
-    --btc-elevation-4: 0 20px 48px rgba(0, 0, 0, 0.4);
-    --btc-elevation-5: 0 28px 64px rgba(0, 0, 0, 0.45);
+    --btc-elevation-0: none;
+    --btc-elevation-1: 0 1px 2px 1px rgba(var(--btc-shadow-dark-rgb), 0.4);
+    --btc-elevation-2: 0 4px 12px 2px rgba(var(--btc-shadow-dark-rgb), 0.5);
+    --btc-elevation-3: 0 12px 32px 3px rgba(var(--btc-shadow-dark-rgb), 0.6);
+    --btc-elevation-4: 0 20px 48px 4px rgba(var(--btc-shadow-dark-rgb), 0.7);
+    --btc-elevation-5: 0 28px 64px 6px rgba(var(--btc-shadow-dark-rgb), 0.8);
+
+    --btc-focus-ring-color: var(--btc-border-focus);
   }
 
   /* ============================================
@@ -236,7 +613,6 @@
    * ============================================ */
 
   :root {
-    /* Primary Outline */
     --btc-action-primary-outline-bg: transparent;
     --btc-action-primary-outline-border: var(--btc-action-primary);
     --btc-action-primary-outline-text: var(--btc-action-primary);
@@ -246,7 +622,6 @@
       transparent
     );
 
-    /* Info Outline */
     --btc-action-info-outline-bg: transparent;
     --btc-action-info-outline-border: var(--btc-info);
     --btc-action-info-outline-text: var(--btc-info);
@@ -256,7 +631,6 @@
       transparent
     );
 
-    /* Danger Outline */
     --btc-action-danger-outline-bg: transparent;
     --btc-action-danger-outline-border: var(--btc-error);
     --btc-action-danger-outline-text: var(--btc-error);
@@ -266,24 +640,21 @@
       transparent
     );
 
-    /* Ghost */
     --btc-action-ghost-bg: transparent;
     --btc-action-ghost-text: var(--btc-text-primary);
     --btc-action-ghost-hover-bg: var(--btc-bg-raised);
     --btc-action-ghost-hover-text: var(--btc-text-primary);
   }
 
-  [data-theme="dark"] {
-    /* Primary Outline */
+  [data-theme='dark'] {
     --btc-action-primary-outline-border: var(--btc-action-primary);
-    --btc-action-primary-outline-text: var(--coral-400);
+    --btc-action-primary-outline-text: var(--btc-color-coral-400);
     --btc-action-primary-outline-hover-bg: color-mix(
       in srgb,
       var(--btc-action-primary) 15%,
       transparent
     );
 
-    /* Info Outline */
     --btc-action-info-outline-border: var(--btc-info);
     --btc-action-info-outline-text: var(--btc-info);
     --btc-action-info-outline-hover-bg: color-mix(
@@ -292,7 +663,6 @@
       transparent
     );
 
-    /* Danger Outline */
     --btc-action-danger-outline-border: var(--btc-error);
     --btc-action-danger-outline-text: var(--btc-error);
     --btc-action-danger-outline-hover-bg: color-mix(
@@ -301,47 +671,167 @@
       transparent
     );
 
-    /* Ghost */
     --btc-action-ghost-text: var(--btc-text-secondary);
     --btc-action-ghost-hover-bg: var(--btc-bg-raised);
     --btc-action-ghost-hover-text: var(--btc-text-primary);
   }
 
   /* ============================================
-   * BUTTON SIZES (Tokens para @theme)
+   * BUTTON TEXT SIZE TOKENS
    * ============================================ */
 
   :root {
-    --btc-btn-height-sm: 32px; /* h-8 */
-    --btc-btn-height-md: 40px; /* h-10 */
-    --btc-btn-height-lg: 48px; /* h-12 */
-
-    --btc-btn-px-sm: 12px; /* px-3 */
-    --btc-btn-px-md: 16px; /* px-4 */
-    --btc-btn-px-lg: 24px; /* px-6 */
-
-    --btc-btn-icon-sm: 14px; /* size="sm" */
-    --btc-btn-icon-md: 18px; /* size="md" */
-    --btc-btn-icon-lg: 22px; /* size="lg" */
-
-    --btc-btn-text-sm: var(--btc-text-caption); /* 0.75rem */
-    --btc-btn-text-md: var(--btc-text-control); /* 0.875rem */
-    --btc-btn-text-lg: var(--btc-text-body); /* 1rem */
+    --btc-btn-text-xs: var(--btc-text-caption-size);
+    --btc-btn-text-sm: var(--btc-text-caption-size);
+    --btc-btn-text-md: var(--btc-text-control-size);
+    --btc-btn-text-lg: var(--btc-text-body-size);
   }
+}
+/* ============================================
+ * LEGACY COMPAT — Aliases para compatibilidad retroactiva
+ * NO consumir directamente — usar tokens canónicos (--btc-*)
+ * ============================================ */
 
-  /* ============================================
-   * DIALOG TOKENS
-   * ============================================ */
+html {
+  /* Color aliases legacy → canónicos */
+  --coral-50: var(--btc-color-coral-50);
+  --coral-100: var(--btc-color-coral-100);
+  --coral-200: var(--btc-color-coral-200);
+  --coral-300: var(--btc-color-coral-300);
+  --coral-400: var(--btc-color-coral-400);
+  --coral-500: var(--btc-color-coral-500);
+  --coral-600: var(--btc-color-coral-600);
+  --coral-700: var(--btc-color-coral-700);
+  --coral-800: var(--btc-color-coral-800);
+  --coral-900: var(--btc-color-coral-900);
+  --coral-950: var(--btc-color-coral-950);
 
-  :root {
-    --btc-dialog-header-py: 16px;
-    --btc-dialog-header-px: 20px;
-    --btc-dialog-border: var(--btc-border-default);
-    --btc-dialog-radius: var(--btc-radius-lg);
-    --btc-dialog-max-h: 85vh;
-  }
+  --blue-50: var(--btc-color-blueprint-50);
+  --blue-100: var(--btc-color-blueprint-100);
+  --blue-200: var(--btc-color-blueprint-200);
+  --blue-300: var(--btc-color-blueprint-300);
+  --blue-400: var(--btc-color-blueprint-400);
+  --blue-500: var(--btc-color-blueprint-500);
+  --blue-600: var(--btc-color-blueprint-600);
+  --blue-700: var(--btc-color-blueprint-700);
+  --blue-800: var(--btc-color-blueprint-800);
+  --blue-900: var(--btc-color-blueprint-900);
+  --blue-950: var(--btc-color-blueprint-950);
 
-  [data-theme="dark"] {
-    --btc-dialog-border: var(--btc-border-default);
-  }
+  --red-50: var(--btc-color-hazard-50);
+  --red-100: var(--btc-color-hazard-100);
+  --red-200: var(--btc-color-hazard-200);
+  --red-300: var(--btc-color-hazard-300);
+  --red-400: var(--btc-color-hazard-400);
+  --red-500: var(--btc-color-hazard-500);
+  --red-600: var(--btc-color-hazard-600);
+  --red-700: var(--btc-color-hazard-700);
+  --red-800: var(--btc-color-hazard-800);
+  --red-900: var(--btc-color-hazard-900);
+  --red-950: var(--btc-color-hazard-950);
+
+  --caution-50: var(--btc-color-caution-50);
+  --caution-100: var(--btc-color-caution-100);
+  --caution-200: var(--btc-color-caution-200);
+  --caution-300: var(--btc-color-caution-300);
+  --caution-400: var(--btc-color-caution-400);
+  --caution-500: var(--btc-color-caution-500);
+  --caution-600: var(--btc-color-caution-600);
+  --caution-700: var(--btc-color-caution-700);
+  --caution-800: var(--btc-color-caution-800);
+  --caution-900: var(--btc-color-caution-900);
+  --caution-950: var(--btc-color-caution-950);
+
+  --slate-50: var(--btc-color-warm-50);
+  --slate-100: var(--btc-color-warm-100);
+  --slate-200: var(--btc-color-warm-200);
+  --slate-300: var(--btc-color-warm-300);
+  --slate-400: var(--btc-color-warm-400);
+  --slate-500: var(--btc-color-warm-500);
+  --slate-600: var(--btc-color-warm-600);
+  --slate-700: var(--btc-color-warm-700);
+  --slate-800: var(--btc-color-warm-800);
+  --slate-900: var(--btc-color-warm-900);
+  --slate-950: var(--btc-color-warm-950);
+
+  --neutral-50: var(--btc-color-warm-50);
+  --neutral-100: var(--btc-color-warm-100);
+  --neutral-200: var(--btc-color-warm-200);
+  --neutral-300: var(--btc-color-warm-300);
+  --neutral-400: var(--btc-color-warm-400);
+  --neutral-500: var(--btc-color-warm-500);
+  --neutral-600: var(--btc-color-warm-600);
+  --neutral-700: var(--btc-color-warm-700);
+  --neutral-800: var(--btc-color-warm-800);
+  --neutral-900: var(--btc-color-warm-900);
+  --neutral-950: var(--btc-color-warm-950);
+
+  --forest-950-rgb: var(--btc-color-forest-950-rgb);
+  --caution-950-rgb: var(--btc-color-caution-950-rgb);
+
+  /* Spacing aliases */
+
+  /* Radius aliases */
+
+  /* Font aliases */
+
+  /* Motion aliases */
+
+  /* Z-index aliases */
+
+  /* Transition aliases */
+
+  /* Button aliases (legacy → canonical) */
+  --btc-btn-height-xs: var(--btc-btn-size-xs);
+  --btc-btn-height-sm: var(--btc-btn-size-sm);
+  --btc-btn-height-md: var(--btc-btn-size-md);
+  --btc-btn-height-lg: var(--btc-btn-size-lg);
+  --btc-btn-height-xl: var(--btc-btn-size-xl);
+  --btc-btn-icon-size-sm: var(--btc-btn-icon-sm);
+  --btc-btn-icon-size: var(--btc-btn-icon-md);
+  --btc-btn-icon-size-lg: var(--btc-btn-icon-lg);
+
+  /* Dialog aliases */
+  --btc-dialog-header-py: var(--btc-dialog-header-padding-y);
+  --btc-dialog-header-px: var(--btc-dialog-header-padding-x);
+  --btc-dialog-max-h: var(--btc-dialog-max-height);
+
+  /* Typography aliases (legacy px values → fluid clamp tokens) */
+  --btc-fs-display: var(--btc-text-display-size);
+  --btc-lh-display: var(--btc-text-display-leading);
+  --btc-fs-h1: var(--btc-text-h1-size);
+  --btc-lh-h1: var(--btc-text-h1-leading);
+  --btc-fs-h2: var(--btc-text-h2-size);
+  --btc-lh-h2: var(--btc-text-h2-leading);
+  --btc-fs-h3: var(--btc-text-h3-size);
+  --btc-lh-h3: var(--btc-text-h3-leading);
+  --btc-fs-h4: var(--btc-text-h4-size);
+  --btc-lh-h4: var(--btc-text-h4-leading);
+  --btc-fs-h5: var(--btc-text-h5-size);
+  --btc-lh-h5: var(--btc-text-h5-leading);
+  --btc-fs-h6: var(--btc-text-h6-size);
+  --btc-lh-h6: var(--btc-text-h6-leading);
+  --btc-fs-body-l: var(--btc-text-body-l-size);
+  --btc-lh-body-l: var(--btc-text-body-l-leading);
+  --btc-fs-body: var(--btc-text-body-size);
+  --btc-lh-body: var(--btc-text-body-leading);
+  --btc-fs-control: var(--btc-text-control-size);
+  --btc-lh-control: var(--btc-text-control-leading);
+  --btc-fs-caption: var(--btc-text-caption-size);
+  --btc-lh-caption: var(--btc-text-caption-leading);
+  --btc-fs-overline: var(--btc-text-overline-size);
+  --btc-lh-overline: var(--btc-text-overline-leading);
+  --btc-fs-mono: var(--btc-text-mono-size);
+  --btc-lh-mono: var(--btc-text-mono-leading);
+
+  /* Layout aliases (legacy) */
+  --sidebar-w: var(--btc-layout-sidebar-width);
+  --topbar-h: var(--btc-layout-topbar-height);
+  --content-max: var(--btc-layout-content-max-width);
+
+  /* Brand accent aliases (legacy) */
+  --btc-accent-orange: var(--btc-color-coral-500);
+  --btc-accent-terracota: var(--btc-color-coral-700);
+  --btc-accent-mint: var(--btc-color-forest-300);
+  --btc-accent-cream: var(--btc-color-warm-50);
 }

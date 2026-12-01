@@ -1,4 +1,5 @@
-// @buildertech/ui - DropdownMenu Barrel Export
+// @buildertechco/ui - DropdownMenu Barrel Export
+// ÚNICA responsabilidad: re-exportar la API pública
 
 export {
   DropdownMenu,
@@ -9,7 +10,7 @@ export {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuLabel,
-} from "./dropdown-menu";
+} from './dropdown-menu';
 export type {
   DropdownMenuProps,
   DropdownMenuTriggerProps,
@@ -19,4 +20,7 @@ export type {
   DropdownMenuRadioItemProps,
   DropdownMenuSeparatorProps,
   DropdownMenuLabelProps,
-} from "./dropdown-menu";
+  DropdownMenuSide,
+  DropdownMenuPlacement,
+  DropdownMenuIconCategory,
+} from './dropdown-menu.types';

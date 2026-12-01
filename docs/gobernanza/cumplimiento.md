@@ -108,7 +108,7 @@ Spacing, radios y sombras deben usar utilidades `btc-*`.
 
 ### R3 — `spacing-scale`
 
-El espaciado `btc-*` solo admite la escala `0, 1, 2, 3, 4, 6, 8, 12, 16`.
+El espaciado `btc-*` solo admite la escala `0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24`.
 
 ```css
 /* ❌ */
@@ -381,7 +381,7 @@ export function UserProfile({ name, avatar, onEditClick }: UserProfileProps) {
   return (
     <Card>
       <Card.Content>
-        {avatar && <img src={avatar} alt="" />}
+        {avatar && <img src={avatar} alt='' />}
         <span>{name}</span>
         {onEditClick && <Button onClick={onEditClick}>Editar</Button>}
       </Card.Content>
@@ -431,7 +431,7 @@ Estas prácticas **no las valida automáticamente** `check:design`; requieren ju
 
 ```css
 /* app/globals.css */
-@import "@buildertechco/ui/styles/globals.css";
+@import '@buildertechco/ui/styles/globals.css';
 
 :root {
   --btc-bg-app: #fafafa; /* Solo si la app necesita un fondo distinto */
@@ -444,10 +444,10 @@ Debe documentarse el motivo, el alcance y el plan de migración.
 
 ```tsx
 // app/src/components/ui/CustomCard.tsx
-import { Card } from "@buildertechco/ui";
+import { Card } from '@buildertechco/ui';
 
 export function CustomCard(props: React.ComponentProps<typeof Card>) {
-  return <Card variant="elevated" padding="lg" {...props} />;
+  return <Card variant='elevated' padding='lg' {...props} />;
 }
 ```
 

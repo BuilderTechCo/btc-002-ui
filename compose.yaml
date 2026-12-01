@@ -6,4 +6,4 @@ services:
       pull: true
     restart: unless-stopped
     expose:
-      - "80"
+      - '80'

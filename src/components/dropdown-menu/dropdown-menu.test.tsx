@@ -1,610 +1,648 @@
-import { describe, expect, vi, beforeEach, afterEach, test } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuLabel,
-} from "./dropdown-menu";
+import { describe, expect, vi, beforeEach, afterEach, test } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import DropdownMenu from './dropdown-menu';
 
-describe("dropdownMenu", () => {
+describe('dropdownMenu', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    document.body.innerHTML = "";
+    document.body.innerHTML = '';
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  test("renders trigger and content when open", () => {
+  test('renderiza trigger y contenido al abrir', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-          <DropdownMenuItem>Item 2</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+          <DropdownMenu.Item>Item 2</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
     expect(
-      screen.getByRole("button", { name: /open menu/i }),
+      screen.getByRole('button', { name: /open menu/i }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitem", { name: /item 1/i }),
+      screen.getByRole('menuitem', { name: /item 1/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitem", { name: /item 2/i }),
+      screen.getByRole('menuitem', { name: /item 2/i }),
     ).toBeInTheDocument();
   });
 
-  test("toggles open/close on trigger click", () => {
+  test('alterna abierto/cerrado con click en el trigger', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    const trigger = screen.getByRole("button", { name: /open menu/i });
+    const trigger = screen.getByRole('button', { name: /open menu/i });
 
     fireEvent.click(trigger);
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
     fireEvent.click(trigger);
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test("calls onOpenChange callback", () => {
+  test('invoca onOpenChange al abrir y cerrar', () => {
     const onOpenChange = vi.fn();
     render(
       <DropdownMenu onOpenChange={onOpenChange}>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
     expect(onOpenChange).toHaveBeenCalledWith(true);
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  test("closes menu when item clicked", () => {
+  test('cierra el menú al hacer click en un item', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("menuitem", { name: /item 1/i }));
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('menuitem', { name: /item 1/i }));
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
-  test("renders DropdownMenuItem with icon", () => {
+  test('renderiza DropdownMenuItem con icono', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem icon="edit" iconCategory="action">
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item icon='edit' iconCategory='action'>
             Edit
-          </DropdownMenuItem>
-        </DropdownMenuContent>
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    // Icon renders as SVG inside the menuitem - verify via nested SVG
-    const item = screen.getByRole("menuitem", { name: /edit/i });
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    // El icono se renderiza como SVG dentro del menuitem
+    const item = screen.getByRole('menuitem', { name: /edit/i });
     // eslint-disable-next-line testing-library/no-node-access -- querySelector required to verify nested SVG icon; no Testing Library query exists for nested SVG elements
-    expect(item.querySelector("svg")).toBeInTheDocument();
+    expect(item.querySelector('svg')).toBeInTheDocument();
   });
 
-  test("renders DropdownMenuItem with shortcut", () => {
+  test('renderiza DropdownMenuItem con shortcut', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem shortcut="Ctrl+E">Edit</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item shortcut='Ctrl+E'>Edit</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByText("Ctrl+E")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByText('Ctrl+E')).toBeInTheDocument();
   });
 
-  test("disables DropdownMenuItem when disabled", () => {
+  test('deshabilita DropdownMenuItem cuando disabled', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem disabled>Disabled</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item disabled>Disabled</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    const item = screen.getByRole("menuitem", { name: /disabled/i });
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const item = screen.getByRole('menuitem', { name: /disabled/i });
     expect(item).toBeDisabled();
-    expect(item).toHaveAttribute("disabled", "");
+    expect(item).toHaveAttribute('disabled', '');
   });
 
-  test("applies inset class to DropdownMenuItem", () => {
+  test('aplica la clase inset a DropdownMenuItem', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem inset>Inset Item</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item inset>Inset Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    const item = screen.getByRole("menuitem", { name: /inset item/i });
-    expect(item).toHaveClass("pl-btc-8");
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const item = screen.getByRole('menuitem', { name: /inset item/i });
+    expect(item).toHaveClass('pl-btc-8');
   });
 
-  test("renders DropdownMenuCheckboxItem", () => {
+  test('renderiza DropdownMenuCheckboxItem sin marcar', () => {
     const onCheckedChange = vi.fn();
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuCheckboxItem
-            value="opt1"
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem
+            value='opt1'
             checked={false}
             onCheckedChange={onCheckedChange}
           >
             Option 1
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    const checkboxItem = screen.getByRole("menuitemcheckbox", {
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const checkboxItem = screen.getByRole('menuitemcheckbox', {
       name: /option 1/i,
     });
     expect(checkboxItem).toBeInTheDocument();
-    expect(checkboxItem).toHaveAttribute("aria-checked", "false");
+    expect(checkboxItem).toHaveAttribute('aria-checked', 'false');
   });
 
-  test("toggles DropdownMenuCheckboxItem", () => {
+  test('alterna DropdownMenuCheckboxItem', () => {
     const onCheckedChange = vi.fn();
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuCheckboxItem
-            value="opt1"
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem
+            value='opt1'
             checked={false}
             onCheckedChange={onCheckedChange}
           >
             Option 1
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    const checkboxItem = screen.getByRole("menuitemcheckbox", {
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const checkboxItem = screen.getByRole('menuitemcheckbox', {
       name: /option 1/i,
     });
     fireEvent.click(checkboxItem);
     expect(onCheckedChange).toHaveBeenCalledWith(true);
   });
 
-  test("shows check icon when DropdownMenuCheckboxItem checked", () => {
+  test('muestra el check cuando DropdownMenuCheckboxItem está marcado', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuCheckboxItem value="opt1" checked={true}>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem value='opt1' checked={true}>
             Option 1
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    // Check icon renders as SVG inside the menuitemcheckbox - verify via nested SVG
-    const item = screen.getByRole("menuitemcheckbox", { name: /option 1/i });
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const item = screen.getByRole('menuitemcheckbox', { name: /option 1/i });
     // eslint-disable-next-line testing-library/no-node-access -- querySelector required to verify nested SVG icon; no Testing Library query exists for nested SVG elements
-    expect(item.querySelector("svg")).toBeInTheDocument();
+    expect(item.querySelector('svg')).toBeInTheDocument();
   });
 
-  test("renders DropdownMenuRadioItem", () => {
+  test('renderiza DropdownMenuRadioItem con aria-checked', () => {
     const onCheckedChange = vi.fn();
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioItem
-            value="radio1"
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.RadioItem
+            value='radio1'
             checked={false}
             onCheckedChange={onCheckedChange}
           >
             Radio 1
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem
-            value="radio2"
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem
+            value='radio2'
             checked={true}
             onCheckedChange={onCheckedChange}
           >
             Radio 2
-          </DropdownMenuRadioItem>
-        </DropdownMenuContent>
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
     expect(
-      screen.getByRole("menuitemradio", { name: /radio 1/i }),
+      screen.getByRole('menuitemradio', { name: /radio 1/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitemradio", { name: /radio 2/i }),
-    ).toHaveAttribute("aria-checked", "true");
+      screen.getByRole('menuitemradio', { name: /radio 2/i }),
+    ).toHaveAttribute('aria-checked', 'true');
   });
 
-  test("selects DropdownMenuRadioItem", () => {
+  test('selecciona DropdownMenuRadioItem y entrega su valor', () => {
     const onCheckedChange = vi.fn();
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioItem
-            value="radio1"
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.RadioItem
+            value='radio1'
             checked={false}
             onCheckedChange={onCheckedChange}
           >
             Radio 1
-          </DropdownMenuRadioItem>
-        </DropdownMenuContent>
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    const radioItem = screen.getByRole("menuitemradio", { name: /radio 1/i });
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const radioItem = screen.getByRole('menuitemradio', { name: /radio 1/i });
     fireEvent.click(radioItem);
-    expect(onCheckedChange).toHaveBeenCalledWith("radio1");
+    expect(onCheckedChange).toHaveBeenCalledWith('radio1');
   });
 
-  test("shows dot when DropdownMenuRadioItem checked", () => {
+  test('muestra el indicador cuando DropdownMenuRadioItem está marcado', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioItem value="radio1" checked={true}>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.RadioItem value='radio1' checked={true}>
             Radio 1
-          </DropdownMenuRadioItem>
-        </DropdownMenuContent>
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    // Dot renders with rounded-btc-full class inside the menuitemradio - verify via class
-    const item = screen.getByRole("menuitemradio", { name: /radio 1/i });
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const item = screen.getByRole('menuitemradio', { name: /radio 1/i });
     // eslint-disable-next-line testing-library/no-node-access -- querySelector required to verify nested element with specific class; no Testing Library query exposes class on nested elements
-    expect(item.querySelector(".rounded-btc-full")).toBeInTheDocument();
+    expect(item.querySelector('.rounded-btc-full')).toBeInTheDocument();
   });
 
-  test("renders DropdownMenuSeparator", () => {
+  test('renderiza DropdownMenuSeparator', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>Item 2</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item>Item 2</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("separator")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('separator')).toBeInTheDocument();
   });
 
-  test("renders DropdownMenuLabel", () => {
+  test('renderiza DropdownMenuLabel como grupo con tipografía de etiqueta', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuLabel>Section Label</DropdownMenuLabel>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Label>Section Label</DropdownMenu.Label>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
     expect(
-      screen.getByRole("group", { name: /section label/i }),
+      screen.getByRole('group', { name: /section label/i }),
     ).toBeInTheDocument();
-    // Label uses inline styling classes (no text-btc-caption class directly)
-    expect(screen.getByText("Section Label")).toHaveClass("font-medium");
-    expect(screen.getByText("Section Label")).toHaveClass("uppercase");
-    expect(screen.getByText("Section Label")).toHaveClass(
-      "text-btc-text-muted",
+    expect(screen.getByText('Section Label')).toHaveClass('font-medium');
+    expect(screen.getByText('Section Label')).toHaveClass('uppercase');
+    expect(screen.getByText('Section Label')).toHaveClass(
+      'text-btc-text-muted',
     );
   });
 
-  test("applies align prop to DropdownMenuContent", () => {
-    const aligns: ("start" | "end" | "center")[] = ["start", "end", "center"];
+  describe.each(['start', 'center', 'end'] as const)(
+    'placement=%s',
+    (placement) => {
+      test('ancla el panel a lo largo del lado', () => {
+        const { unmount } = render(
+          <DropdownMenu>
+            <DropdownMenu.Trigger aria-label='Open Menu'>
+              Open Menu
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content placement={placement}>
+              <DropdownMenu.Item>Item</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>,
+        );
 
-    aligns.forEach((align) => {
-      const { unmount } = render(
-        <DropdownMenu key={align}>
-          <DropdownMenuTrigger aria-label="Open Menu">
-            Open Menu
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align={align}>
-            <DropdownMenuItem>Item</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>,
-      );
+        fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+        expect(screen.getByRole('menu')).toBeInTheDocument();
+        void placement;
+        unmount();
+      });
+    },
+  );
 
-      fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-      expect(screen.getByRole("menu")).toBeInTheDocument();
-      unmount();
-    });
-  });
+  describe.each(['top', 'bottom', 'start', 'end'] as const)(
+    'side=%s',
+    (side) => {
+      test('ancla el panel en el lado canónico (left→start, right→end)', () => {
+        const { unmount } = render(
+          <DropdownMenu>
+            <DropdownMenu.Trigger aria-label='Open Menu'>
+              Open Menu
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side={side}>
+              <DropdownMenu.Item>Item</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>,
+        );
 
-  test("applies side prop to DropdownMenuContent", () => {
-    const sides: ("top" | "bottom" | "left" | "right")[] = [
-      "top",
-      "bottom",
-      "left",
-      "right",
-    ];
+        fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+        expect(screen.getByRole('menu')).toBeInTheDocument();
+        unmount();
+      });
+    },
+  );
 
-    sides.forEach((side) => {
-      const { unmount } = render(
-        <DropdownMenu key={side}>
-          <DropdownMenuTrigger aria-label="Open Menu">
-            Open Menu
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side={side}>
-            <DropdownMenuItem>Item</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>,
-      );
-
-      fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-      expect(screen.getByRole("menu")).toBeInTheDocument();
-      unmount();
-    });
-  });
-
-  test("applies sideOffset prop", () => {
+  test('aplica sideOffset al contenido', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent sideOffset={10}>
-          <DropdownMenuItem>Item</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content sideOffset={10}>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
   });
 
-  test("applies custom className to DropdownMenuContent", () => {
+  test('aplica className personalizado al contenido', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="custom-menu-class">
-          <DropdownMenuItem>Item</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content className='custom-menu-class'>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toHaveClass("custom-menu-class");
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toHaveClass('custom-menu-class');
   });
 
-  test("applies custom className to DropdownMenuItem", () => {
+  test('aplica className personalizado al item', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem className="custom-item-class">
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item className='custom-item-class'>
             Item
-          </DropdownMenuItem>
-        </DropdownMenuContent>
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menuitem", { name: /item/i })).toHaveClass(
-      "custom-item-class",
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menuitem', { name: /item/i })).toHaveClass(
+      'custom-item-class',
     );
   });
 
-  test("closes menu on Escape key when content focused", () => {
+  test('cierra con Escape y devuelve el foco al trigger', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
 
-    // Focus the menu content first
-    const menu = screen.getByRole("menu");
+    const menu = screen.getByRole('menu');
     menu.focus();
-    fireEvent.keyDown(menu, { key: "Escape" });
+    fireEvent.keyDown(menu, { key: 'Escape' });
 
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /open menu/i })).toHaveFocus();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open menu/i })).toHaveFocus();
   });
 
-  test("renders multiple items in menu", () => {
+  test('renderiza múltiples items', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-          <DropdownMenuItem>Item 2</DropdownMenuItem>
-          <DropdownMenuItem>Item 3</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+          <DropdownMenu.Item>Item 2</DropdownMenu.Item>
+          <DropdownMenu.Item>Item 3</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
 
     expect(
-      screen.getByRole("menuitem", { name: /item 1/i }),
+      screen.getByRole('menuitem', { name: /item 1/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitem", { name: /item 2/i }),
+      screen.getByRole('menuitem', { name: /item 2/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("menuitem", { name: /item 3/i }),
+      screen.getByRole('menuitem', { name: /item 3/i }),
     ).toBeInTheDocument();
   });
 
-  test("closes on Tab key", () => {
+  test('permite abrir con ArrowDown/ArrowUp desde el trigger', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-
-    fireEvent.keyDown(document, { key: "Tab" });
-    // In jsdom, Tab doesn't automatically close, so we just verify menu exists
-    // The actual behavior is tested in E2E tests
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    const trigger = screen.getByRole('button', { name: /open menu/i });
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    expect(screen.getByRole('menu')).toBeInTheDocument();
   });
 
-  test("renders trigger with aria-label when provided", () => {
+  test('el trigger expone el aria-label obligatorio', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="User menu">
+        <DropdownMenu.Trigger aria-label='User menu'>
           Profile
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
     expect(
-      screen.getByRole("button", { name: /user menu/i }),
+      screen.getByRole('button', { name: /user menu/i }),
     ).toBeInTheDocument();
   });
 
-  test("renders trigger with custom className", () => {
+  test('aplica className personalizado al trigger', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger
-          aria-label="Open Menu"
-          className="custom-trigger-class"
+        <DropdownMenu.Trigger
+          aria-label='Open Menu'
+          className='custom-trigger-class'
         >
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Item 1</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item 1</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    const trigger = screen.getByRole("button", { name: /open menu/i });
-    expect(trigger).toHaveClass("custom-trigger-class");
+    const trigger = screen.getByRole('button', { name: /open menu/i });
+    expect(trigger).toHaveClass('custom-trigger-class');
     expect(trigger).not.toBeDisabled();
     fireEvent.click(trigger);
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole('menu')).toBeInTheDocument();
   });
 
-  test("applies avoidCollisions prop", () => {
+  test('respeta avoidCollisions=false', () => {
     render(
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Open Menu">
+        <DropdownMenu.Trigger aria-label='Open Menu'>
           Open Menu
-        </DropdownMenuTrigger>
-        <DropdownMenuContent avoidCollisions={false}>
-          <DropdownMenuItem>Item</DropdownMenuItem>
-        </DropdownMenuContent>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content avoidCollisions={false}>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
       </DropdownMenu>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+  });
+
+  test('forwardRef: Trigger expone la ref al botón', () => {
+    const ref = vi.fn();
+    render(
+      <DropdownMenu>
+        <DropdownMenu.Trigger aria-label='Open Menu' ref={ref}>
+          Open Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLButtonElement));
+  });
+
+  test('forwardRef: Content expone la ref al panel', () => {
+    const ref = vi.fn();
+    render(
+      <DropdownMenu>
+        <DropdownMenu.Trigger aria-label='Open Menu'>
+          Open Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content ref={ref}>
+          <DropdownMenu.Item>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
+  });
+
+  test('forwardRef: Item expone la ref al botón', () => {
+    const ref = vi.fn();
+    render(
+      <DropdownMenu>
+        <DropdownMenu.Trigger aria-label='Open Menu'>
+          Open Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item ref={ref}>Item</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLButtonElement));
+  });
+
+  test('expone los sub-componentes como estáticos del compuesto', () => {
+    expect(DropdownMenu.Trigger).toBeDefined();
+    expect(DropdownMenu.Content).toBeDefined();
+    expect(DropdownMenu.Item).toBeDefined();
+    expect(DropdownMenu.CheckboxItem).toBeDefined();
+    expect(DropdownMenu.RadioItem).toBeDefined();
+    expect(DropdownMenu.Separator).toBeDefined();
+    expect(DropdownMenu.Label).toBeDefined();
   });
 });

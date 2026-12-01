@@ -2,5 +2,17 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true
-  }
+  },
+  "include": [
+    "src/**/*",
+    "e2e/**/*",
+    "scripts/**/*",
+    ".storybook/**/*",
+    "website/**/*",
+    "vitest.config.ts",
+    "vitest.workspace.ts",
+    "playwright.config.ts",
+    "eslint.config.js"
+  ],
+  "exclude": ["node_modules", "dist", "website/build", "website/.docusaurus"]
 }

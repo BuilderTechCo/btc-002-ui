@@ -16,7 +16,7 @@
 | **Testing en capas**                 | Unit (Node), integration (jsdom), stories (Chromium) y regresión visual Playwright. ADR-005 / ADR-009                                                                |
 | **Regresión visual**                 | Playwright: 4 viewports × 2 temas = 8 proyectos. ADR-006                                                                                                             |
 | **Validación visual**                | `check:design`: 12 reglas + guardarraíl anti-lógica-de-negocio. ADR-007                                                                                              |
-| **Catálogo vivo**                    | Storybook 8.6.19 con controles, a11y y component tests. ADR-009                                                                                                      |
+| **Catálogo vivo**                    | Storybook 10.6.9 con controles, a11y y component tests. ADR-009                                                                                                      |
 
 ---
 
@@ -24,7 +24,7 @@
 
 ```text
 src/
-├── index.ts                 # Barrel público (23 componentes)
+├── index.ts                 # Barrel público (66 componentes)
 ├── styles/
 │   ├── tokens.css           # Variables CSS primitivas + roles semánticos light/dark
 │   └── globals.css          # @theme inline → utilidades Tailwind btc-*
@@ -32,7 +32,7 @@ src/
 │   ├── classnames/          # clsx + tailwind-merge → export `clsx`
 │   ├── icon/                # Wrapper semántico de Lucide
 │   └── fonts/               # Helpers next/font (Inter, JetBrains Mono, Space Grotesk)
-└── components/              # 21 directorios / 23 componentes públicos
+└── components/              # 64 directorios / 66 componentes públicos
     ├── button/              # Button (7 variantes, iconos por nombre, fullWidth)
     ├── card/                # Card + Header/Title/Description/Content/Footer/Actions
     ├── dialog/              # Dialog + Header/Content/Footer/Close
@@ -60,11 +60,11 @@ src/
 
 ```text
 src/test/                    # Setup de unit (Node) e integration (jsdom)
-e2e/visual/                  # 22 specs; 3285 snapshots locales no versionados
+e2e/visual/                  # 54 specs; 10008 snapshots locales no versionados
 e2e/support/                 # global setup/teardown y utilidades
 .storybook/                  # main.ts, preview.tsx, preview-head.html, vitest.setup.ts
 scripts/                     # check-design, contract, component-files, suppressions
-vitest.workspace.ts          # unit + integration + storybook
+vitest.config.ts (test.projects)          # unit + integration + storybook
 playwright.config.ts         # 8 proyectos visuales
 ```
 
@@ -100,7 +100,7 @@ playwright.config.ts         # 8 proyectos visuales
 ### 3.4 Tipografía
 
 - 3 fuentes: `--btc-font-sans` (Inter), `--btc-font-mono` (JetBrains Mono), `--btc-font-display` (Space Grotesk).
-- Utilidades: `text-btc-display`, `text-btc-h1`…`h4`, `text-btc-body`, `text-btc-body-s`, `text-btc-control`, `text-btc-caption`, `text-btc-mono`.
+- Utilidades: `text-btc-display`, `text-btc-h1`…`h4`, `text-btc-body-l`, `text-btc-body`, `text-btc-control`, `text-btc-caption`, `text-btc-overline`, `text-btc-mono`.
 - `globals.css` solo genera `font-btc-sans` y `font-btc-mono`. `--btc-font-display` se define con `getFontDisplay()`, pero no tiene utilidad `font-btc-display`; úsalo vía `var(--btc-font-display)`.
 
 ### 3.5 Tema y portales
@@ -114,7 +114,7 @@ playwright.config.ts         # 8 proyectos visuales
 
 | ✅ Sí (en `@buildertechco/ui`)   | ❌ No (en apps consumidoras)                               |
 | :------------------------------- | :--------------------------------------------------------- |
-| 23 componentes públicos          | AppShell, Topbar, Sidebar, layouts                         |
+| 66 componentes públicos          | AppShell, Topbar, layouts de app                           |
 | Tokens CSS (`--btc-*`)           | Overrides de tokens (salvo W1 justificado)                 |
 | Utilidades `btc-*` generadas     | Lógica de negocio (`fetch`, `supabase`, `prisma`, `axios`) |
 | `Icon`, `clsx`                   | Wrappers de componentes (`CustomCard`, etc.)               |
@@ -125,25 +125,25 @@ playwright.config.ts         # 8 proyectos visuales
 
 ## 5. Capas de testing
 
-| Capa            | Herramienta                           | Qué valida                                                   |
-| :-------------- | :------------------------------------ | :----------------------------------------------------------- |
-| **Unit**        | Vitest + Node                         | Utilidades puras, classnames, iconos, tipos                  |
-| **Integration** | Vitest + jsdom + Testing Library      | Comportamiento, eventos, foco, teclado, ARIA                 |
-| **Stories**     | Storybook + Vitest browser + Chromium | Render de cada story y assertions de `play`                  |
-| **Visual**      | Playwright                            | 4 viewports × 2 temas; 3285 snapshots locales no versionados |
-| **A11y**        | `@storybook/addon-a11y` (axe)         | Violaciones por story                                        |
+| Capa            | Herramienta                           | Qué valida                                                    |
+| :-------------- | :------------------------------------ | :------------------------------------------------------------ |
+| **Unit**        | Vitest + Node                         | Utilidades puras, classnames, iconos, tipos                   |
+| **Integration** | Vitest + jsdom + Testing Library      | Comportamiento, eventos, foco, teclado, ARIA                  |
+| **Stories**     | Storybook + Vitest browser + Chromium | Render de cada story y assertions de `play`                   |
+| **Visual**      | Playwright                            | 4 viewports × 2 temas; 10008 snapshots locales no versionados |
+| **A11y**        | `@storybook/addon-a11y` (axe)         | Violaciones por story                                         |
 
 Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storybook`.
 
 ### Estado verificado (2026-11-10)
 
-- Unit + integration: **334 tests**, todos pasaron en dos ejecuciones consecutivas; no hubo suites fallidas ni diferencias de nombre/estado.
-- Storybook: **255/255 tests aprobados en 21 archivos** con `pnpm test:storybook`.
+- Unit + integration: **602 tests en 57 archivos** (verificados el 2026-11-27).
+- Storybook: **440/658 tests aprobados en 53 archivos** con `pnpm test:storybook` (2026-11-27).
 - `check:design`: **0 violaciones**.
 - Calidad y distribución: pasaron `pnpm test:static`, `pnpm format:check`, `pnpm quality:verify`, `pnpm build`, `pnpm build-storybook`, `pnpm test:consumer`, `npm pack --dry-run` y `pnpm install --frozen-lockfile --offline`.
 - Consumo: `pnpm test:consumer` valida con Vite/Tailwind v4 el barrel raíz, 23 subrutas JavaScript no específicas de Next y las dos subrutas CSS. No valida Next.js ni el subpath de fuentes.
 - Node ESM nativo sigue sin soporte por imports relativos sin extensión y CSS.
-- Bloqueo Playwright: `pnpm test:visual` no se ejecutó; los 3285 snapshots visuales registrados solo existen localmente y no están versionados, por lo que faltan en un checkout limpio. Al ser obligatorio antes de cada commit, el gate no se puede aprobar en checkouts sin baselines reproducibles.
+- Playwright: `pnpm test:visual` se ejecutó el 2026-11-27 con 54 specs y baselines regeneradas con aprobación del DS Owner, sin diferencias de píxeles. Los 10008 snapshots solo existen localmente y no están versionados, por lo que faltan en un checkout limpio (deuda de reproducibilidad).
 
 ---
 

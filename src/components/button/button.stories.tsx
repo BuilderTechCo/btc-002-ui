@@ -1,191 +1,195 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Button, type ButtonVariant, type ButtonSize } from "./button";
+import type { Meta, StoryObj } from '@storybook/react';
+import Button from './button';
+import type {
+  ButtonProps,
+  ButtonTone,
+  ButtonEmphasis,
+  ButtonSize,
+} from './button.types';
 
-const meta: Meta<typeof Button> = {
-  title: "Components/Button",
+const tones: ButtonTone[] = [
+  'brand',
+  'neutral',
+  'success',
+  'warning',
+  'danger',
+  'info',
+];
+const emphases: ButtonEmphasis[] = ['strong', 'soft', 'outline', 'quiet'];
+const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+
+const meta: Meta<ButtonProps> = {
+  title: 'Components/Button',
   component: Button,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: "select",
-      options: [
-        "primary",
-        "outline",
-        "ghost",
-        "danger",
-        "danger-outline",
-        "info",
-        "info-outline",
-      ] as ButtonVariant[],
-      description: "Visual variant of the button",
+    tone: {
+      control: 'select',
+      options: tones,
+      description: 'Color semántico del botón',
+      table: { category: 'Apariencia', defaultValue: { summary: 'brand' } },
+    },
+    emphasis: {
+      control: 'select',
+      options: emphases,
+      description: 'Peso visual',
+      table: { category: 'Apariencia', defaultValue: { summary: 'strong' } },
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"] as ButtonSize[],
-      description: "Size of the button",
-    },
-    loading: {
-      control: "boolean",
-      description: "Loading state",
-    },
-    disabled: {
-      control: "boolean",
-      description: "Disabled state",
+      control: 'select',
+      options: sizes,
+      description: 'Tamaño (altura + padding + tipografía)',
+      table: { category: 'Apariencia', defaultValue: { summary: 'md' } },
     },
     fullWidth: {
-      control: "boolean",
-      description: "Full width button",
+      control: 'boolean',
+      description: 'Ancho completo',
+      table: { category: 'Apariencia' },
     },
-    leftIcon: {
-      control: "text",
-      description: "Left icon name (from lucide-react)",
+    children: {
+      control: 'text',
+      description: 'Contenido del botón',
+      table: { category: 'Contenido' },
     },
-    leftIconCategory: {
-      control: "select",
-      options: ["nav", "action", "status", "empty"],
-      description: "Left icon category",
+    disabled: {
+      control: 'boolean',
+      description: 'Deshabilita la interacción',
+      table: { category: 'Estado' },
     },
-    rightIcon: {
-      control: "text",
-      description: "Right icon name",
+    loading: {
+      control: 'boolean',
+      description: 'Muestra spinner y bloquea la interacción',
+      table: { category: 'Estado' },
     },
-    rightIconCategory: {
-      control: "select",
-      options: ["nav", "action", "status", "empty"],
-      description: "Right icon category",
+    onClick: {
+      action: 'click',
+      table: { category: 'Eventos' },
+    },
+    iconStart: {
+      control: 'text',
+      description: 'Nombre del icono inicial (ej: "plus")',
+      table: { category: 'Iconos' },
+    },
+    iconStartCategory: {
+      control: 'select',
+      options: ['nav', 'action', 'status', 'empty'],
+      description: 'Categoría del icono inicial',
+      table: { category: 'Iconos', defaultValue: { summary: 'action' } },
+    },
+    iconEnd: {
+      control: 'text',
+      description: 'Nombre del icono final (ej: "chevronRight")',
+      table: { category: 'Iconos' },
+    },
+    iconEndCategory: {
+      control: 'select',
+      options: ['nav', 'action', 'status', 'empty'],
+      description: 'Categoría del icono final',
+      table: { category: 'Iconos', defaultValue: { summary: 'action' } },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof Button>;
+type Story = StoryObj<ButtonProps>;
 
-export const Primary: Story = {
-  args: {
-    children: "Primary Button",
-    variant: "primary",
-  },
+export const Default: Story = {
+  args: { children: 'Botón principal' },
 };
 
-export const Secondary: Story = {
-  args: {
-    children: "Outline Button",
-    variant: "outline",
-  },
+export const ToneBrand: Story = {
+  args: { tone: 'brand', children: 'Marca' },
+};
+export const ToneNeutral: Story = {
+  args: { tone: 'neutral', children: 'Neutral' },
+};
+export const ToneSuccess: Story = {
+  args: { tone: 'success', children: 'Éxito' },
+};
+export const ToneWarning: Story = {
+  args: { tone: 'warning', children: 'Aviso' },
+};
+export const ToneDanger: Story = {
+  args: { tone: 'danger', children: 'Peligro' },
+};
+export const ToneInfo: Story = {
+  args: { tone: 'info', children: 'Info' },
 };
 
-export const Ghost: Story = {
-  args: {
-    children: "Ghost Button",
-    variant: "ghost",
-  },
+export const EmphasisStrong: Story = {
+  args: { emphasis: 'strong', children: 'Fuerte (default)' },
+};
+export const EmphasisSoft: Story = {
+  args: { emphasis: 'soft', children: 'Suave' },
+};
+export const EmphasisOutline: Story = {
+  args: { emphasis: 'outline', children: 'Outline' },
+};
+export const EmphasisQuiet: Story = {
+  args: { emphasis: 'quiet', children: 'Quiet' },
 };
 
-export const Danger: Story = {
-  args: {
-    children: "Danger Button",
-    variant: "danger",
-  },
+export const SizeXs: Story = { args: { size: 'xs', children: 'Extra Small' } };
+export const SizeSm: Story = { args: { size: 'sm', children: 'Small' } };
+export const SizeMd: Story = {
+  args: { size: 'md', children: 'Medium (default)' },
 };
-
-export const DangerOutline: Story = {
-  args: {
-    children: "Danger Outline",
-    variant: "danger-outline",
-  },
-};
-
-export const Info: Story = {
-  args: {
-    children: "Info Button",
-    variant: "info",
-  },
-};
-
-export const InfoOutline: Story = {
-  args: {
-    children: "Info Outline",
-    variant: "info-outline",
-  },
-};
-
-export const Small: Story = {
-  args: {
-    children: "Small Button",
-    size: "sm",
-  },
-};
-
-export const Large: Story = {
-  args: {
-    children: "Large Button",
-    size: "lg",
-  },
-};
-
-export const Loading: Story = {
-  args: {
-    children: "Loading...",
-    loading: true,
-  },
-};
+export const SizeLg: Story = { args: { size: 'lg', children: 'Large' } };
+export const SizeXl: Story = { args: { size: 'xl', children: 'Extra Large' } };
 
 export const Disabled: Story = {
-  args: {
-    children: "Disabled Button",
-    disabled: true,
-  },
+  args: { disabled: true, children: 'Deshabilitado' },
+};
+export const Loading: Story = {
+  args: { loading: true, children: 'Cargando' },
 };
 
-export const WithLeftIcon: Story = {
-  args: {
-    children: "With Icon",
-    leftIcon: "plus",
-    leftIconCategory: "action",
-  },
+export const WithIconStart: Story = {
+  args: { iconStart: 'plus', children: 'Nuevo' },
 };
-
-export const WithRightIcon: Story = {
+export const WithIconEnd: Story = {
+  args: { iconEnd: 'chevronRight', children: 'Continuar' },
+};
+export const WithBothIcons: Story = {
   args: {
-    children: "Continue",
-    rightIcon: "chevronRight",
-    rightIconCategory: "nav",
+    iconStart: 'user',
+    iconEnd: 'chevronDown',
+    children: 'Usuario',
   },
 };
 
 export const FullWidth: Story = {
-  args: {
-    children: "Full Width Button",
-    fullWidth: true,
-  },
+  args: { fullWidth: true, children: 'Ancho completo' },
   decorators: [
     (Story) => (
-      <div style={{ width: "300px" }}>
+      <div className='w-80'>
         <Story />
       </div>
     ),
   ],
 };
 
-export const AllVariants: Story = {
+export const AllTones: Story = {
   render: () => (
-    <div className="flex flex-wrap gap-btc-4">
-      {(
-        [
-          "primary",
-          "outline",
-          "ghost",
-          "danger",
-          "danger-outline",
-          "info",
-          "info-outline",
-        ] as ButtonVariant[]
-      ).map((variant) => (
-        <Button key={variant} variant={variant}>
-          {variant}
+    <div className='flex flex-wrap gap-btc-3'>
+      {tones.map((tone) => (
+        <Button key={tone} tone={tone} emphasis='strong'>
+          {tone}
+        </Button>
+      ))}
+    </div>
+  ),
+};
+
+export const AllEmphases: Story = {
+  render: () => (
+    <div className='flex flex-wrap items-center gap-btc-3'>
+      {emphases.map((emphasis) => (
+        <Button key={emphasis} emphasis={emphasis}>
+          {emphasis}
         </Button>
       ))}
     </div>
@@ -194,12 +198,40 @@ export const AllVariants: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div className="flex items-center gap-btc-4">
-      {(["sm", "md", "lg"] as ButtonSize[]).map((size) => (
+    <div className='flex items-end gap-btc-3'>
+      {sizes.map((size) => (
         <Button key={size} size={size}>
           {size}
         </Button>
       ))}
     </div>
   ),
+};
+
+export const DarkMode: Story = {
+  decorators: [
+    (Story) => (
+      <div className='p-btc-4 bg-btc-app' data-theme='dark'>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <div className='flex flex-wrap gap-btc-3'>
+      {tones.map((tone) => (
+        <Button key={tone} tone={tone} emphasis='strong'>
+          {tone}
+        </Button>
+      ))}
+    </div>
+  ),
+};
+
+export const Playground: Story = {
+  args: {
+    children: 'Botón',
+    tone: 'brand',
+    emphasis: 'strong',
+    size: 'md',
+  },
 };

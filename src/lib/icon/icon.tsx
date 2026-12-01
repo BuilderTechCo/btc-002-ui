@@ -1,4 +1,4 @@
-// @buildertech/ui - Icon Component
+// @buildertechco/ui - Icon Component
 // Wrapper semántico de Lucide React con props: name, category, size, color, aria-label, decorative
 
 import { forwardRef } from 'react';
