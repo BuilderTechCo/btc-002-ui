@@ -109,9 +109,10 @@ expect.extend({
 
 // Extend Vitest types
 declare module 'vitest' {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Must match Vitest's Assertion<T = any>
-  interface Assertion<T = any> {
-    toHaveDesignToken(token: string): T;
+  // Vitest 5: Assertion<R, T> - R is return type, T is tested value type
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Must match Vitest's Assertion<R, T>
+  interface Assertion<R, T> {
+    toHaveDesignToken(token: string): R;
   }
   interface AsymmetricMatchersContaining {
     toHaveDesignToken(token: string): unknown;

@@ -1,6 +1,6 @@
 # Índice de Decisiones Arquitectónicas (ADRs) — @buildertechco/ui
 
-> **Versión**: 0.3.2 (borrador, no publicado) | **Fecha**: 2026-11-12
+> **Versión**: 0.4.6 (borrador, no publicado) | **Fecha**: 2026-12-01
 
 ---
 
@@ -17,6 +17,7 @@
 | [ADR-007](./007-check-design-multiples-directorios.md) | `check:design` multi-directorio + guardarraíl  | Aceptado            | 2026-11-04 |
 | [ADR-008](./008-reorganizacion-estructura-base.md)     | Reorganización scaffold single-package root    | Aceptado            | 2026-11-07 |
 | [ADR-009](./009-storybook-validacion-visual.md)        | Storybook 8 + a11y + component tests           | Aceptado            | 2026-11-09 |
+| [ADR-012](./012-dependency-upgrades-2026.md)           | Actualización masiva de dependencias mayores   | Aceptado            | 2026-12-01 |
 
 ---
 
