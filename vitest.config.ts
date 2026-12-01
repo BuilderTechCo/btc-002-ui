@@ -96,6 +96,13 @@ export default defineConfig({
             storybookScript: 'pnpm storybook',
           }),
         ],
+        // Pre-bundle explícitamente el runtime de JSX de React: sin este include,
+        // con caché fría (CI), Vite descubre `react/jsx-dev-runtime` en mitad
+        // del run, recarga los test files en curso y Vitest aborta esos suites
+        // con "failed to find the current suite".
+        optimizeDeps: {
+          include: ['react', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+        },
         test: {
           name: 'storybook',
           browser: {
