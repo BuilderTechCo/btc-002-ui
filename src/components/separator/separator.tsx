@@ -1,65 +1,40 @@
-// @buildertech/ui - Separator Component
-// Separador visual accesible (hr) con orientación, variante, texto
+// @buildertechco/ui - Separator Component
+// Separador visual accesible (hr) con orientation, stroke, size y texto
 
-import { forwardRef, type HTMLAttributes } from "react";
-import { clsx } from "../../lib/classnames";
-
-export type SeparatorOrientation = "horizontal" | "vertical";
-export type SeparatorVariant = "default" | "dashed" | "dotted" | "thick";
-
-export interface SeparatorProps extends HTMLAttributes<HTMLHRElement> {
-  orientation?: SeparatorOrientation;
-  variant?: SeparatorVariant;
-  decorative?: boolean;
-  label?: string;
-}
-
-const variantColorClasses: Record<SeparatorVariant, string> = {
-  default: "border-btc-border-default",
-  dashed: "border-btc-border-default border-dashed",
-  dotted: "border-btc-border-default border-dotted",
-  thick: "border-btc-border-strong",
-};
-
-function lineClasses(
-  variant: SeparatorVariant,
-  orientation: SeparatorOrientation,
-): string {
-  const isVertical = orientation === "vertical";
-  const width =
-    variant === "thick"
-      ? isVertical
-        ? "border-l-2"
-        : "border-t-2"
-      : isVertical
-        ? "border-l"
-        : "border-t";
-
-  return clsx(variantColorClasses[variant], width);
-}
+import { forwardRef } from 'react';
+import { clsx } from '@/lib/classnames';
+import type { SeparatorProps } from './separator.types';
+import { separatorStyles } from './separator.styles';
 
 export const Separator = forwardRef<HTMLHRElement, SeparatorProps>(
   (
     {
-      orientation = "horizontal",
-      variant = "default",
+      orientation = 'horizontal',
+      stroke = 'solid',
+      size = 'sm',
       decorative = true,
       label,
-      className = "",
+      className = '',
       ...props
     },
     ref,
   ) => {
-    if (orientation === "vertical") {
+    const lineClasses = clsx(
+      separatorStyles.stroke[stroke],
+      separatorStyles.width[size][orientation],
+      separatorStyles.color[size],
+    );
+
+    if (orientation === 'vertical') {
       return (
         <hr
           ref={ref}
-          role={decorative ? "none" : "separator"}
-          aria-orientation="vertical"
+          role={decorative ? 'none' : 'separator'}
+          aria-orientation='vertical'
           aria-label={label}
           className={clsx(
-            "w-0 self-stretch",
-            lineClasses(variant, orientation),
+            separatorStyles.layout.vertical,
+            lineClasses,
             className,
           )}
           {...props}
@@ -70,20 +45,18 @@ export const Separator = forwardRef<HTMLHRElement, SeparatorProps>(
     if (label && !decorative) {
       return (
         <div
-          role="separator"
-          aria-orientation="horizontal"
+          role='separator'
+          aria-orientation='horizontal'
           aria-label={label}
-          className={clsx("my-btc-4 flex items-center gap-btc-3", className)}
+          className={clsx(separatorStyles.labeled, className)}
           {...props}
         >
           <hr
             ref={ref}
-            className={clsx("flex-1", lineClasses(variant, orientation))}
+            className={clsx(separatorStyles.labeledLine, lineClasses)}
           />
-          <span className="whitespace-nowrap text-btc-caption font-medium text-btc-text-secondary">
-            {label}
-          </span>
-          <hr className={clsx("flex-1", lineClasses(variant, orientation))} />
+          <span className={separatorStyles.labelText}>{label}</span>
+          <hr className={clsx(separatorStyles.labeledLine, lineClasses)} />
         </div>
       );
     }
@@ -91,14 +64,20 @@ export const Separator = forwardRef<HTMLHRElement, SeparatorProps>(
     return (
       <hr
         ref={ref}
-        role={decorative ? "none" : "separator"}
-        aria-orientation="horizontal"
+        role={decorative ? 'none' : 'separator'}
+        aria-orientation='horizontal'
         aria-label={label}
-        className={clsx("w-full", lineClasses(variant, orientation), className)}
+        className={clsx(
+          separatorStyles.layout.horizontal,
+          lineClasses,
+          className,
+        )}
         {...props}
       />
     );
   },
 );
 
-Separator.displayName = "Separator";
+Separator.displayName = 'Separator';
+
+export default Separator;

@@ -1,64 +1,63 @@
-import { test } from "@playwright/test";
-import { testComponent } from "../support/utils";
+import { test } from '@playwright/test';
+import { testComponent } from '../support/utils';
 
 /** Table visual regression tests */
-test.describe("Table", () => {
-  const STORY_URL = "/iframe.html?id=components-table--default";
+test.describe('Table', () => {
+  const STORY_URL = '/iframe.html?id=components-table--default';
 
-  test("visual regression", async ({ page }) => {
+  test('visual regression', async ({ page }) => {
     await testComponent(page, {
-      componentName: "table",
+      componentName: 'table',
       storyUrl: STORY_URL,
-      rootSelector: '[data-testid="story-root"]',
       states: [
-        { name: "default" },
+        { name: 'default' },
         {
-          name: "striped",
+          name: 'striped',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "striped");
+              (node as HTMLElement).setAttribute('data-variant', 'striped');
             });
           },
         },
         {
-          name: "bordered",
+          name: 'bordered',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-variant", "bordered");
+              (node as HTMLElement).setAttribute('data-variant', 'bordered');
             });
           },
         },
         {
-          name: "sm",
+          name: 'sm',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-size", "sm");
+              (node as HTMLElement).setAttribute('data-size', 'sm');
             });
           },
         },
         {
-          name: "lg",
+          name: 'lg',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              (node as HTMLElement).setAttribute("data-size", "lg");
+              (node as HTMLElement).setAttribute('data-size', 'lg');
             });
           },
         },
         {
-          name: "selected-row",
+          name: 'selected-row',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              const row = node.querySelector("tr");
-              row?.setAttribute("data-selected", "true");
+              const row = node.querySelector('tr');
+              row?.setAttribute('data-selected', 'true');
             });
           },
         },
         {
-          name: "clickable-row",
+          name: 'clickable-row',
           setup: async (_page, el) => {
             await el.evaluate((node) => {
-              const row = node.querySelector("tr");
-              row?.setAttribute("data-clickable", "true");
+              const row = node.querySelector('tr');
+              row?.setAttribute('data-clickable', 'true');
             });
           },
         },

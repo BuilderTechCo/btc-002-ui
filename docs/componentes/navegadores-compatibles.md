@@ -46,8 +46,8 @@ No se usan `oklch()`, container queries ni `@property` directamente en los compo
 pnpm test:storybook
 ```
 
-- Ejecuta las **21 stories** en **Chromium** con Vitest browser mode y Playwright.
-- **255 tests en 21 archivos** pasaron en Chromium con `pnpm test:storybook` el 2026-11-10.
+- Ejecuta las **53 archivos de stories** en **Chromium** con Vitest browser mode y Playwright.
+- **658 tests en 53 archivos** pasaron en Chromium con `pnpm test:storybook` el 2026-11-27.
 - Requiere Chromium de Playwright instalado (`pnpm exec playwright install chromium`).
 - Solo cubre Chromium; Firefox y WebKit **no** se ejecutan en esta suite.
 
@@ -65,7 +65,7 @@ pnpm test:visual
 | `desktop` | 1440px | 1024px |
 
 - **8 proyectos**: 4 viewports × 2 temas (`light-*`, `dark-*`).
-- **22 specs** y **3285 snapshots** locales no versionados; no disponibles en un checkout limpio.
+- **54 specs** y **10008 snapshots** locales no versionados; no disponibles en un checkout limpio.
 - Configuración: `maxDiffPixels: 0`, `maxDiffPixelRatio: 0.001`, `threshold: 0.2`.
 - `webServer` arranca Storybook en `http://localhost:6006` en local; en CI se desactiva.
 - Todos los proyectos usan `devices["Desktop Chrome"]` con viewport propio: **la suite no valida Firefox, Safari ni dispositivos reales**.
@@ -91,7 +91,7 @@ pnpm test:visual
 | **PostCSS / Vite / Next.js** | Opciones para procesar Tailwind v4; `pnpm test:consumer` valida Vite, no una app Next.js              |
 | **`@source`**                | Debe apuntar a `node_modules/@buildertechco/ui/dist` para que Tailwind detecte las clases del paquete |
 | **`data-theme` en `<html>`** | Necesario para portales y tokens light/dark                                                           |
-| **React 18.3+**              | Peer dependency                                                                                       |
+| **React 18.3+ o 19+**        | Peer dependency; validado con React 19.3.1                                                            |
 | **Next.js 14+**              | Solo para `@buildertechco/ui/lib/fonts`; `next` es un peer opcional                                   |
 | **Node 26+**                 | Solo para el repositorio del DS; no es requisito de runtime                                           |
 
@@ -99,8 +99,8 @@ El barrel raíz se puede consumir con Vite/Tailwind v4. Los helpers de fuente so
 
 ```css
 /* app/globals.css */
-@import "tailwindcss";
-@import "@buildertechco/ui/styles/globals.css";
+@import 'tailwindcss';
+@import '@buildertechco/ui/styles/globals.css';
 @source "../node_modules/@buildertechco/ui/dist";
 ```
 
@@ -123,7 +123,7 @@ El barrel raíz se puede consumir con Vite/Tailwind v4. Los helpers de fuente so
 ## 6. Checklist de release
 
 - [ ] `pnpm test` verde (unit + integration).
-- [ ] `pnpm test:storybook` verde (21 stories; registrar el total obtenido en la ejecución de release).
+- [ ] `pnpm test:storybook` verde (53 archivos de stories; registrar el total obtenido en la ejecución de release).
 - [ ] `pnpm check:design` sin violaciones.
 - [ ] `pnpm typecheck` y `pnpm lint` sin errores.
 - [ ] `pnpm build` genera `dist/` con JS, `.d.ts` y CSS.
@@ -140,4 +140,4 @@ El barrel raíz se puede consumir con Vite/Tailwind v4. Los helpers de fuente so
 - [`:has()` — MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:has)
 - `docs/adrs/006-playwright-regresion-visual.md`
 - `docs/adrs/009-storybook-validacion-visual.md`
-- `playwright.config.ts`, `vitest.workspace.ts`
+- `playwright.config.ts`, `vitest.config.ts (test.projects)`

@@ -1,0 +1,35 @@
+name: Release
+
+# Publicación semi-automatizada: solo se ejecuta cuando una persona dispara
+# el workflow manualmente. No hace bump, commit ni tag: el incremento de
+# versión y el CHANGELOG se rigen por docs/gobernanza/versionado.md y deben
+# resolverse en la PR antes de publicar.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+      - run: pnpm install --frozen-lockfile
+      - name: Verificación previa
+        run: pnpm quality:verify && pnpm test:static && pnpm test:consumer && pnpm build
+      - name: Versión a publicar
+        run: node -p "'Publicando @buildertechco/ui@' + require('./package.json').version"
+      - name: Publicar
+        run: pnpm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

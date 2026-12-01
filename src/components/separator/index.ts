@@ -1,8 +1,11 @@
-// @buildertech/ui - Separator Barrel Export
+// @buildertechco/ui - Separator Barrel Export
+// ÚNICA responsabilidad: re-exportar la API pública
 
-export { Separator } from "./separator";
+export { Separator } from './separator';
 export type {
+  SeparatorVariant,
   SeparatorProps,
   SeparatorOrientation,
-  SeparatorVariant,
-} from "./separator";
+  SeparatorStroke,
+  SeparatorSize,
+} from './separator.types';

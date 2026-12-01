@@ -1,23 +1,23 @@
-import { describe, test, expect } from "vitest";
-import * as ts from "typescript";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { describe, test, expect } from 'vitest';
+import * as ts from 'typescript';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-describe("fonts: next/font loaders must receive literal objects", () => {
-  const sourcePath = join(__dirname, "fonts.ts");
-  const sourceText = readFileSync(sourcePath, "utf-8");
+describe('fonts: next/font loaders must receive literal objects', () => {
+  const sourcePath = join(__dirname, 'fonts.ts');
+  const sourceText = readFileSync(sourcePath, 'utf-8');
   const sourceFile = ts.createSourceFile(
-    "fonts.ts",
+    'fonts.ts',
     sourceText,
     ts.ScriptTarget.Latest,
     true,
   );
 
-  const loaderNames = ["Inter", "JetBrains_Mono", "Space_Grotesk"] as const;
+  const loaderNames = ['Inter', 'JetBrains_Mono', 'Space_Grotesk'] as const;
   type LoaderName = (typeof loaderNames)[number];
   const foundLoaders = new Set<LoaderName>();
 
@@ -105,7 +105,7 @@ describe("fonts: next/font loaders must receive literal objects", () => {
     ts.forEachChild(node, visit);
   }
 
-  test("has exactly three loader calls (Inter, JetBrains_Mono, Space_Grotesk)", () => {
+  test('has exactly three loader calls (Inter, JetBrains_Mono, Space_Grotesk)', () => {
     visit(sourceFile);
     expect(foundLoaders.size).toBe(3);
     for (const name of loaderNames) {
@@ -113,7 +113,7 @@ describe("fonts: next/font loaders must receive literal objects", () => {
     }
   });
 
-  test("each loader call receives a single object literal argument with no spread and only literal values", () => {
+  test('each loader call receives a single object literal argument with no spread and only literal values', () => {
     // This runs the same checks as above but as a separate test for clarity
     const errors: string[] = [];
     function visitWithErrors(node: ts.Node): void {
@@ -138,7 +138,7 @@ describe("fonts: next/font loaders must receive literal objects", () => {
     }
     visitWithErrors(sourceFile);
     if (errors.length > 0) {
-      throw new Error(errors.join("\n"));
+      throw new Error(errors.join('\n'));
     }
   });
 });

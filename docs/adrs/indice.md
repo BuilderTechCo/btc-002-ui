@@ -54,7 +54,7 @@ La estrategia original usaba `renderToStaticMarkup` sin DOM. Hoy convive con tes
 
 ### ADR-006: Playwright visual regression 4×2
 
-8 proyectos (4 viewports × 2 temas), 22 specs y 3285 snapshots locales no versionados. Un checkout limpio carece de baselines; `test:visual` queda fuera de `quality:verify`, pero es un gate obligatorio antes de cada commit según `AGENTS.md`.
+8 proyectos (4 viewports × 2 temas), 54 specs y 10008 snapshots locales no versionados. Un checkout limpio carece de baselines; `test:visual` queda fuera de `quality:verify`, pero es un gate obligatorio antes de cada commit según `AGENTS.md`. _Actualización 0.4.0: baselines regeneradas con aprobación del DS Owner (2026-11-27), sin diferencias de píxeles._
 
 ### ADR-007: `check:design`
 
@@ -66,4 +66,4 @@ Validador de 12 reglas visuales + guardarraíl anti-lógica-de-negocio. Escanea 
 
 ### ADR-009: Storybook 8 + a11y + component tests
 
-Storybook 8.6.19 con addon-essentials, links, a11y y experimental-addon-test. Vitest browser mode con Chromium/Playwright. Catálogo de 21 stories; **255 tests pasaron en 21 archivos el 2026-11-10**. La regresión visual Playwright mantiene una deuda independiente por falta de baselines reproducibles; ver ADR-006.
+Storybook 10.6.9 con links, a11y, docs y addon-vitest. Vitest browser mode con Chromium/Playwright. Catálogo de 53 archivos de stories; **658 tests pasaron el 2026-11-27** (255 en 21 archivos el 2026-11-10, con el catálogo anterior). La regresión visual Playwright mantiene una deuda independiente por falta de baselines versionadas; ver ADR-006.

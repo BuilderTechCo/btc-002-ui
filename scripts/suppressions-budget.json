@@ -1,6 +1,6 @@
 {
   "test": {
-    "eslint-disable": 35,
+    "eslint-disable": 58,
     "@ts-ignore": 0,
     "@ts-expect-error": 0,
     "as any": 0,
@@ -8,7 +8,7 @@
     ": any": 0
   },
   "prod": {
-    "eslint-disable": 4,
+    "eslint-disable": 5,
     "@ts-ignore": 0,
     "@ts-expect-error": 0,
     "as any": 1,

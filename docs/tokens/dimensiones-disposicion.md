@@ -93,9 +93,9 @@
 
 ### 1.5 Validación (`check:design`)
 
-- **Regla `spacing-scale`**: solo permite valores de la escala `0,1,2,3,4,6,8,12,16`
+- **Regla `spacing-scale`**: solo permite valores de la escala `0,1,2,3,4,5,6,7,8,10,12,16,20,24`
 - **Regla `only-btc-utilities`**: Requiere prefijo `btc-` en todas las utilidades de espaciado
-- Ver: `gobernanza/cumplimiento.md` → `spacing-scale`: escala `0,1,2,3,4,6,8,12,16`
+- Ver: `gobernanza/cumplimiento.md` → `spacing-scale`: escala `0,1,2,3,4,5,6,7,8,10,12,16,20,24`
 
 ---
 
@@ -388,7 +388,7 @@ El DS **no define tokens** para layout general (position, overflow, inset, displ
 
 ```tsx
 // Container principal de la app
-<div className="container mx-auto px-btc-4">
+<div className='container mx-auto px-btc-4'>
   <main>Contenido</main>
 </div>
 
@@ -431,7 +431,7 @@ xl: 1280px
   --btc-elevation-5: 0 28px 64px rgba(var(--forest-950-rgb), 0.2);
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   /* Dark mode — usa rgba(0,0,0,X) */
   --btc-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.15);
   --btc-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.25);
@@ -538,7 +538,7 @@ xl: 1280px
 
 | Tema              | Regla                                                      | Qué valida                                                              |
 | ----------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Spacing**       | `spacing-scale`                                            | Solo valores `0,1,2,3,4,6,8,12,16`                                      |
+| **Spacing**       | `spacing-scale`                                            | Solo valores `0,1,2,3,4,5,6,7,8,10,12,16,20,24`                         |
 | **Spacing**       | `only-btc-utilities`                                       | Prefijo `btc-` obligatorio en padding/margin/gap/space                  |
 | **Sizing**        | `sizing-scale`                                             | `w/h/min/max/size-btc-*` solo en la escala; Tailwind estándar permitido |
 | **Flexbox**       | —                                                          | Sin validación: utilidades Tailwind estándar                            |

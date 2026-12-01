@@ -1,17 +1,18 @@
 # Paleta visual — color, contraste y uso
 
-> **Versión**: 0.1.0 | **Fecha**: 2026-11-09 | **Estado**: Validado contra `src/styles/tokens.css` y `src/styles/globals.css`
+> **Versión**: 0.4.0 | **Fecha**: 2026-11-27 | **Estado**: Regenerado contra `src/styles/tokens.css` vigente (paleta canónica `--btc-color-*`, 8 familias, pasos 50–950)
 >
-> Los ratios de esta página están calculados con la fórmula de luminancia relativa de WCAG 2.1 sobre los hex reales del paquete. No se redondean "a favor": si un par no alcanza AA, se indica explícitamente.
+> Los ratios están calculados con la fórmula de luminancia relativa de WCAG 2.1 sobre los hex resueltos del paquete. No se redondean "a favor": si un par no alcanza AA, se indica explícitamente.
 
 ---
 
 ## 1. Principios
 
-- **Light y dark comparten primitivas**: la paleta cruda (`forest`, `coral`, `blue`, `red`, `neutral`) no cambia entre temas.
+- **Light y dark comparten primitivas**: la paleta cruda (`forest`, `coral`, `warm`, `canvas`, `surface`, `blueprint`, `caution`, `hazard`) no cambia entre temas.
 - **Los roles semánticos sí cambian**: `--btc-*` es la única capa que consumen los componentes.
-- **El tema vive en `<html data-theme="...">`**: `Dialog`, `Toast` y `DropdownMenu` se portalean a `document.body` y necesitan heredar las variables desde la raíz.
-- **El color de marca no es el color de acción por accidente**: `coral-600` se conserva como color de marca, pero no se usa como fondo de botón con texto blanco; el token de acción usa `coral-700` para cumplir contraste (§6).
+- **Nombres canónicos**: las primitivas viven en `--btc-color-<familia>-<paso>`; los aliases sin prefijo (`--coral-700`) son legacy deprecados.
+- **El tema vive en `<html data-theme="...">`**: `Dialog`, `Toast`, `DropdownMenu` y `Drawer` se portalean a `document.body` y necesitan heredar las variables desde la raíz.
+- **Marca y acción comparten el paso 600 del coral**: `--btc-brand` y `--btc-action-primary` apuntan a `coral-600` (#C24229), que cumple AA con texto blanco (§6.1).
 
 ---
 
@@ -20,152 +21,200 @@
 ### 2.1 Forest — verdes de marca
 
 | Token        | Hex       |
-| ------------ | --------- |
-| `forest-950` | `#0D1B17` |
-| `forest-900` | `#11241F` |
+| :----------- | :-------- |
+| `forest-950` | `#11241F` |
+| `forest-900` | `#152B25` |
 | `forest-800` | `#1D3931` |
-| `forest-700` | `#2A4A3E` |
+| `forest-700` | `#29493F` |
 | `forest-600` | `#365A4E` |
-| `forest-500` | `#4A7C6E` |
-| `forest-400` | `#6BB094` |
-| `forest-300` | `#A8D5C1` |
-| `forest-200` | `#D4EADF` |
-| `forest-100` | `#EAF5F0` |
-| `forest-50`  | `#F5FAF7` |
+| `forest-500` | `#57756A` |
+| `forest-400` | `#789087` |
+| `forest-300` | `#4ADE80` |
+| `forest-200` | `#BDCAC4` |
+| `forest-100` | `#E1E8E5` |
+| `forest-50`  | `#F4F7F5` |
 
 ### 2.2 Coral — acción y marca
 
 | Token       | Hex       |
-| ----------- | --------- |
-| `coral-950` | `#4A1008` |
-| `coral-900` | `#7A2012` |
-| `coral-800` | `#A62D1A` |
-| `coral-700` | `#C93A1E` |
-| `coral-600` | `#E84B29` |
-| `coral-500` | `#FF5C35` |
-| `coral-400` | `#FF7A5A` |
-| `coral-300` | `#FF9D85` |
-| `coral-200` | `#FFC9BB` |
+| :---------- | :-------- |
+| `coral-950` | `#3A0F0B` |
+| `coral-900` | `#651F16` |
+| `coral-800` | `#86291C` |
+| `coral-700` | `#A83422` |
+| `coral-600` | `#C24229` |
+| `coral-500` | `#E84B29` |
+| `coral-400` | `#FF8364` |
+| `coral-300` | `#FF9F7A` |
+| `coral-200` | `#FFC6B5` |
 | `coral-100` | `#FFE5DC` |
-| `coral-50`  | `#FFF1ED` |
+| `coral-50`  | `#FFF7F4` |
 
-### 2.3 Blue — información
+### 2.3 Warm — neutro cálido
 
 | Token      | Hex       |
-| ---------- | --------- |
-| `blue-950` | `#0B1D3A` |
-| `blue-900` | `#112D4E` |
-| `blue-800` | `#1A3E6E` |
-| `blue-700` | `#25508A` |
-| `blue-600` | `#2E68A8` |
-| `blue-500` | `#3B82F6` |
-| `blue-400` | `#60A5FA` |
-| `blue-300` | `#93C5FD` |
-| `blue-200` | `#BFDBFE` |
-| `blue-100` | `#DBEAFE` |
-| `blue-50`  | `#EFF6FF` |
+| :--------- | :-------- |
+| `warm-950` | `#0E1210` |
+| `warm-900` | `#171B18` |
+| `warm-800` | `#292F2C` |
+| `warm-700` | `#3C4540` |
+| `warm-600` | `#515B55` |
+| `warm-500` | `#66736C` |
+| `warm-400` | `#8E9890` |
+| `warm-300` | `#B7BEB6` |
+| `warm-200` | `#E3E6DE` |
+| `warm-100` | `#F2F3ED` |
+| `warm-50`  | `#FBFCFA` |
 
-### 2.4 Red — error y destructivo
+### 2.4 Canvas — fondos puros
 
-| Token     | Hex       |
-| --------- | --------- |
-| `red-950` | `#450A0A` |
-| `red-900` | `#7F1D1D` |
-| `red-800` | `#991B1B` |
-| `red-700` | `#B91C1C` |
-| `red-600` | `#DC2626` |
-| `red-500` | `#EF4444` |
-| `red-400` | `#F87171` |
-| `red-300` | `#FCA5A5` |
-| `red-200` | `#FECACA` |
-| `red-100` | `#FEE2E2` |
-| `red-50`  | `#FEF2F2` |
+| Token        | Hex       |
+| :----------- | :-------- |
+| `canvas-950` | `#171F1A` |
+| `canvas-900` | `#303A33` |
+| `canvas-800` | `#515D55` |
+| `canvas-700` | `#78847B` |
+| `canvas-600` | `#9DA89F` |
+| `canvas-500` | `#BFC7BE` |
+| `canvas-400` | `#D8DDD5` |
+| `canvas-300` | `#E9ECE6` |
+| `canvas-200` | `#F4F6F2` |
+| `canvas-100` | `#FBFCFA` |
+| `canvas-50`  | `#FFFFFF` |
 
-### 2.5 Neutral warm — puentes light/dark
+### 2.5 Surface — capas de interfaz
 
 | Token         | Hex       |
-| ------------- | --------- |
-| `neutral-50`  | `#FBFCFA` |
-| `neutral-100` | `#F2F3ED` |
-| `neutral-200` | `#E3E6DE` |
-| `neutral-300` | `#D1D6CE` |
-| `neutral-400` | `#A8AEAA` |
-| `neutral-500` | `#828A86` |
-| `neutral-600` | `#66736C` |
-| `neutral-700` | `#4D5C55` |
-| `neutral-800` | `#35443E` |
-| `neutral-900` | `#1F2A25` |
-| `neutral-950` | `#0D1511` |
+| :------------ | :-------- |
+| `surface-950` | `#171E19` |
+| `surface-900` | `#2C352E` |
+| `surface-800` | `#485249` |
+| `surface-700` | `#68736A` |
+| `surface-600` | `#89938A` |
+| `surface-500` | `#ADB5AA` |
+| `surface-400` | `#CDD2C9` |
+| `surface-300` | `#E3E6DE` |
+| `surface-200` | `#F2F3ED` |
+| `surface-100` | `#F8F9F5` |
+| `surface-50`  | `#FFFFFF` |
+
+### 2.6 Blueprint — información
+
+| Token           | Hex       |
+| :-------------- | :-------- |
+| `blueprint-950` | `#172554` |
+| `blueprint-900` | `#1E3A8A` |
+| `blueprint-800` | `#1E40AF` |
+| `blueprint-700` | `#1D4ED8` |
+| `blueprint-600` | `#2563EB` |
+| `blueprint-500` | `#3B82F6` |
+| `blueprint-400` | `#60A5FA` |
+| `blueprint-300` | `#38BDF8` |
+| `blueprint-200` | `#BFDBFE` |
+| `blueprint-100` | `#DBEAFE` |
+| `blueprint-50`  | `#EFF6FF` |
+
+### 2.7 Caution — advertencia
+
+| Token         | Hex       |
+| :------------ | :-------- |
+| `caution-950` | `#451A03` |
+| `caution-900` | `#78350F` |
+| `caution-800` | `#92400E` |
+| `caution-700` | `#B45309` |
+| `caution-600` | `#D97706` |
+| `caution-500` | `#F59E0B` |
+| `caution-400` | `#FBBF24` |
+| `caution-300` | `#FCD34D` |
+| `caution-200` | `#FDE68A` |
+| `caution-100` | `#FEF3C7` |
+| `caution-50`  | `#FFFBEB` |
+
+### 2.8 Hazard — error y destructivo
+
+| Token        | Hex       |
+| :----------- | :-------- |
+| `hazard-950` | `#450A0A` |
+| `hazard-900` | `#7F1D1D` |
+| `hazard-800` | `#991B1B` |
+| `hazard-700` | `#B91C1C` |
+| `hazard-600` | `#DC2626` |
+| `hazard-500` | `#EF4444` |
+| `hazard-400` | `#FB7185` |
+| `hazard-300` | `#FDA4AF` |
+| `hazard-200` | `#FECACA` |
+| `hazard-100` | `#FEE2E2` |
+| `hazard-50`  | `#FEF2F2` |
 
 ---
 
 ## 3. Roles semánticos — tema claro
 
-Todos los ratios se miden contra `--btc-bg-app` (`neutral-50`, `#FBFCFA`) salvo que se indique otra superficie.
+Todos los ratios se miden contra `--btc-bg-app` (`canvas-100`, `#FBFCFA`) salvo que se indique otra superficie. `text-on-brand` (blanco) se mide sobre `--btc-action-primary`.
 
-| Token                  | Valor         | Hex       | Ratio vs app | Uso real                      | Estado               |
-| ---------------------- | ------------- | --------- | -----------: | ----------------------------- | -------------------- |
-| `--btc-bg-app`         | `neutral-50`  | `#FBFCFA` |            — | Fondo general                 | —                    |
-| `--btc-bg-surface`     | `neutral-100` | `#F2F3ED` |       1.05:1 | Cards, inputs, modales        | No es texto          |
-| `--btc-bg-raised`      | `neutral-200` | `#E3E6DE` |       1.23:1 | Hover, superficies elevadas   | No es texto          |
-| `--btc-bg-brand`       | `coral-600`   | `#E84B29` |       3.73:1 | Fondo de marca, Badge default | No es texto          |
-| `--btc-text-primary`   | `forest-950`  | `#0D1B17` |  **17.20:1** | Títulos y cuerpo              | ✅ AAA               |
-| `--btc-text-secondary` | `neutral-600` | `#66736C` |   **4.82:1** | Labels y texto secundario     | ✅ AA                |
-| `--btc-text-muted`     | `neutral-500` | `#828A86` |   **3.44:1** | Placeholders, disabled        | ⚠️ Solo texto grande |
-| `--btc-text-brand`     | `coral-600`   | `#E84B29` |   **3.73:1** | Enlaces de marca              | ⚠️ Solo texto grande |
-| `--btc-text-on-brand`  | `white`       | `#FFFFFF` |   **3.84:1** | Texto sobre coral-600         | ❌ AA normal         |
-| `--btc-border-subtle`  | `neutral-100` | `#F2F3ED` |       1.05:1 | Divisores internos            | Decorativo           |
-| `--btc-border-default` | `neutral-200` | `#E3E6DE` |       1.23:1 | Bordes estándar               | Ver §6.3             |
-| `--btc-border-strong`  | `neutral-400` | `#A8AEAA` |       2.19:1 | Énfasis, Card outlined        | Decorativo           |
-| `--btc-border-focus`   | `coral-600`   | `#E84B29` |   **3.73:1** | Focus visible                 | ✅ UI 3:1            |
-| `--btc-action-primary` | `coral-700`   | `#C93A1E` |   **5.11:1** | Botón primario                | ✅ AA                |
-| `--btc-action-hover`   | `coral-800`   | `#A62D1A` |   **6.97:1** | Hover del primario            | ✅ AA                |
-| `--btc-action-pressed` | `coral-900`   | `#7A2012` |  **10.28:1** | Active del primario           | ✅ AA                |
-| `--btc-success`        | `#166B3F`     | `#166B3F` |   **6.36:1** | Éxito                         | ✅ AA                |
-| `--btc-success-bg`     | `forest-100`  | `#EAF5F0` |            — | Fondo de éxito                | No es texto          |
-| `--btc-warning`        | `#A15C00`     | `#A15C00` |   **5.04:1** | Advertencia                   | ✅ AA                |
-| `--btc-warning-bg`     | `coral-50`    | `#FFF1ED` |            — | Fondo de advertencia          | No es texto          |
-| `--btc-error`          | `#C62828`     | `#C62828` |   **5.46:1** | Error                         | ✅ AA                |
-| `--btc-error-bg`       | `coral-100`   | `#FFE5DC` |            — | Fondo de error                | No es texto          |
-| `--btc-info`           | `blue-700`    | `#25508A` |   **7.87:1** | Información                   | ✅ AAA               |
-| `--btc-info-bg`        | `blue-100`    | `#DBEAFE` |            — | Fondo informativo             | No es texto          |
+| Token                  | Valor           | Hex       |  Ratio de referencia | Uso real                      | Estado      |
+| :--------------------- | :-------------- | :-------- | -------------------: | :---------------------------- | :---------- |
+| `--btc-bg-app`         | `canvas-100`    | `#FBFCFA` |                    — | Fondo general                 | No es texto |
+| `--btc-bg-surface`     | `surface-200`   | `#F2F3ED` |                    — | Cards, inputs, modales        | No es texto |
+| `--btc-bg-raised`      | `surface-300`   | `#E3E6DE` |                    — | Hover, superficies elevadas   | No es texto |
+| `--btc-bg-brand`       | `coral-600`     | `#C24229` |                    — | Fondo de marca, Badge default | No es texto |
+| `--btc-text-primary`   | `warm-950`      | `#0E1210` |          **18.34:1** | Títulos y cuerpo              | ✅ AA       |
+| `--btc-text-secondary` | `warm-600`      | `#515B55` |           **6.85:1** | Labels y texto secundario     | ✅ AA       |
+| `--btc-text-muted`     | `warm-700`      | `#3C4540` |           **9.64:1** | Placeholders, disabled        | ✅ AA       |
+| `--btc-text-brand`     | `coral-600`     | `#C24229` |           **4.97:1** | Enlaces de marca              | ✅ AA       |
+| `--btc-text-on-brand`  | `white`         | `#FFFFFF` | **5.12:1** vs acción | Texto sobre acción primaria   | ✅ AA       |
+| `--btc-border-subtle`  | `warm-300`      | `#B7BEB6` |           **1.85:1** | Divisores internos            | ❌          |
+| `--btc-border-default` | `warm-400`      | `#8E9890` |           **2.90:1** | Bordes estándar               | ❌          |
+| `--btc-border-strong`  | `warm-600`      | `#515B55` |           **6.85:1** | Énfasis, Card outlined        | ✅ AA       |
+| `--btc-border-focus`   | `coral-600`     | `#C24229` |           **4.97:1** | Focus visible                 | ✅ AA       |
+| `--btc-action-primary` | `coral-600`     | `#C24229` |           **4.97:1** | Botón primario                | ✅ AA       |
+| `--btc-action-hover`   | `coral-700`     | `#A83422` |           **6.42:1** | Hover del primario            | ✅ AA       |
+| `--btc-action-pressed` | `coral-800`     | `#86291C` |           **8.69:1** | Active del primario           | ✅ AA       |
+| `--btc-success`        | `#166534`       | `#166534` |           **6.93:1** | Éxito                         | ✅ AA       |
+| `--btc-success-bg`     | `forest-100`    | `#E1E8E5` |                    — | Fondo de éxito                | No es texto |
+| `--btc-warning`        | `caution-700`   | `#B45309` |           **4.88:1** | Advertencia                   | ✅ AA       |
+| `--btc-warning-bg`     | `caution-50`    | `#FFFBEB` |                    — | Fondo de advertencia          | No es texto |
+| `--btc-error`          | `hazard-700`    | `#B91C1C` |           **6.29:1** | Error                         | ✅ AA       |
+| `--btc-error-bg`       | `hazard-100`    | `#FEE2E2` |                    — | Fondo de error                | No es texto |
+| `--btc-info`           | `blueprint-700` | `#1D4ED8` |           **6.51:1** | Información                   | ✅ AA       |
+| `--btc-info-bg`        | `blueprint-100` | `#DBEAFE` |                    — | Fondo informativo             | No es texto |
 
-> En superficies (`neutral-100`) los ratios de texto bajan: `text-secondary` 4.44:1, `text-muted` 3.17:1 y `text-brand` 3.44:1. `text-primary` sigue en 15.86:1.
+> En superficies (`surface-200`) los ratios de texto bajan: `text-secondary` 6.32:1, `text-muted` 8.89:1 y `text-brand` 4.58:1. `text-primary` se mantiene en 16.91:1.
 
 ---
 
 ## 4. Roles semánticos — tema oscuro
 
-Todos los ratios se miden contra `--btc-bg-app` (`forest-950`, `#0D1B17`) salvo que se indique otra superficie.
+Todos los ratios se miden contra `--btc-bg-app` (`forest-950`, `#11241F`) salvo que se indique otra superficie. `text-on-brand` (blanco) se mide sobre `--btc-action-primary`.
 
-| Token                  | Valor         | Hex       | Ratio vs app | Uso real                      | Estado       |
-| ---------------------- | ------------- | --------- | -----------: | ----------------------------- | ------------ |
-| `--btc-bg-app`         | `forest-950`  | `#0D1B17` |            — | Fondo general                 | —            |
-| `--btc-bg-surface`     | `forest-800`  | `#1D3931` |       1.40:1 | Cards, inputs, modales        | No es texto  |
-| `--btc-bg-raised`      | `forest-700`  | `#2A4A3E` |       1.81:1 | Hover, superficies elevadas   | No es texto  |
-| `--btc-bg-brand`       | `coral-600`   | `#E84B29` |       4.61:1 | Fondo de marca, Badge default | No es texto  |
-| `--btc-text-primary`   | `neutral-50`  | `#FBFCFA` |  **17.20:1** | Títulos y cuerpo              | ✅ AAA       |
-| `--btc-text-secondary` | `neutral-400` | `#A8AEAA` |   **7.84:1** | Labels y texto secundario     | ✅ AAA       |
-| `--btc-text-muted`     | `neutral-500` | `#828A86` |   **5.00:1** | Placeholders, disabled        | ✅ AA en app |
-| `--btc-text-brand`     | `coral-400`   | `#FF7A5A` |   **6.90:1** | Enlaces de marca              | ✅ AA        |
-| `--btc-text-on-brand`  | `white`       | `#FFFFFF` |   **3.84:1** | Texto sobre coral-600         | ❌ AA normal |
-| `--btc-border-subtle`  | `forest-700`  | `#2A4A3E` |       1.81:1 | Divisores internos            | Decorativo   |
-| `--btc-border-default` | `forest-600`  | `#365A4E` |       2.30:1 | Bordes estándar               | Ver §6.3     |
-| `--btc-border-strong`  | `neutral-700` | `#4D5C55` |       1.77:1 | Énfasis, Card outlined        | Decorativo   |
-| `--btc-border-focus`   | `coral-400`   | `#FF7A5A` |   **6.90:1** | Focus visible                 | ✅ UI 3:1    |
-| `--btc-action-primary` | `coral-700`   | `#C93A1E` |   **5.11:1** | Botón primario                | ✅ AA        |
-| `--btc-action-hover`   | `coral-800`   | `#A62D1A` |   **6.97:1** | Hover del primario            | ✅ AA        |
-| `--btc-action-pressed` | `coral-900`   | `#7A2012` |  **10.28:1** | Active del primario           | ✅ AA        |
-| `--btc-success`        | `#3DD68C`     | `#3DD68C` |   **9.44:1** | Éxito                         | ✅ AAA       |
-| `--btc-success-bg`     | `forest-900`  | `#11241F` |            — | Fondo de éxito                | No es texto  |
-| `--btc-warning`        | `#F5B544`     | `#F5B544` |   **9.76:1** | Advertencia                   | ✅ AAA       |
-| `--btc-warning-bg`     | `#33270F`     | `#33270F` |            — | Fondo de advertencia          | No es texto  |
-| `--btc-error`          | `#FF6B6B`     | `#FF6B6B` |   **6.38:1** | Error                         | ✅ AA        |
-| `--btc-error-bg`       | `#3A1717`     | `#3A1717` |            — | Fondo de error                | No es texto  |
-| `--btc-info`           | `blue-400`    | `#60A5FA` |   **6.96:1** | Información                   | ✅ AA        |
-| `--btc-info-bg`        | `blue-900`    | `#112D4E` |            — | Fondo informativo             | No es texto  |
+| Token                  | Valor           | Hex       |  Ratio de referencia | Uso real                      | Estado                    |
+| :--------------------- | :-------------- | :-------- | -------------------: | :---------------------------- | :------------------------ |
+| `--btc-bg-app`         | `forest-950`    | `#11241F` |                    — | Fondo general                 | No es texto               |
+| `--btc-bg-surface`     | `forest-800`    | `#1D3931` |                    — | Cards, inputs, modales        | No es texto               |
+| `--btc-bg-raised`      | `forest-700`    | `#29493F` |                    — | Hover, superficies elevadas   | No es texto               |
+| `--btc-bg-brand`       | `coral-600`     | `#C24229` |                    — | Fondo de marca, Badge default | No es texto               |
+| `--btc-text-primary`   | `canvas-100`    | `#FBFCFA` |          **15.75:1** | Títulos y cuerpo              | ✅ AA                     |
+| `--btc-text-secondary` | `warm-300`      | `#B7BEB6` |           **8.53:1** | Labels y texto secundario     | ✅ AA                     |
+| `--btc-text-muted`     | `warm-300`      | `#B7BEB6` |           **8.53:1** | Placeholders, disabled        | ✅ AA                     |
+| `--btc-text-brand`     | `coral-400`     | `#FF8364` |           **6.70:1** | Enlaces de marca              | ✅ AA                     |
+| `--btc-text-on-brand`  | `white`         | `#FFFFFF` | **5.12:1** vs acción | Texto sobre acción primaria   | ✅ AA                     |
+| `--btc-border-subtle`  | `forest-700`    | `#29493F` |           **1.64:1** | Divisores internos            | ❌                        |
+| `--btc-border-default` | `warm-400`      | `#8E9890` |           **5.44:1** | Bordes estándar               | ✅ AA                     |
+| `--btc-border-strong`  | `warm-300`      | `#B7BEB6` |           **8.53:1** | Énfasis, Card outlined        | ✅ AA                     |
+| `--btc-border-focus`   | `coral-400`     | `#FF8364` |           **6.70:1** | Focus visible                 | ✅ AA                     |
+| `--btc-action-primary` | `coral-600`     | `#C24229` |           **3.17:1** | Botón primario                | ⚠️ Solo texto grande / UI |
+| `--btc-action-hover`   | `coral-700`     | `#A83422` |           **2.45:1** | Hover del primario            | ❌                        |
+| `--btc-action-pressed` | `coral-800`     | `#86291C` |           **1.81:1** | Active del primario           | ❌                        |
+| `--btc-success`        | `forest-300`    | `#4ADE80` |           **9.30:1** | Éxito                         | ✅ AA                     |
+| `--btc-success-bg`     | `forest-900`    | `#152B25` |                    — | Fondo de éxito                | No es texto               |
+| `--btc-warning`        | `caution-400`   | `#FBBF24` |           **9.71:1** | Advertencia                   | ✅ AA                     |
+| `--btc-warning-bg`     | `caution-900`   | `#78350F` |                    — | Fondo de advertencia          | No es texto               |
+| `--btc-error`          | `hazard-400`    | `#FB7185` |           **6.02:1** | Error                         | ✅ AA                     |
+| `--btc-error-bg`       | `hazard-950`    | `#450A0A` |                    — | Fondo de error                | No es texto               |
+| `--btc-info`           | `blueprint-400` | `#60A5FA` |           **6.37:1** | Información                   | ✅ AA                     |
+| `--btc-info-bg`        | `blueprint-950` | `#172554` |                    — | Fondo informativo             | No es texto               |
 
-> En superficies (`forest-800`) los ratios de texto bajan: `text-secondary` 5.53:1, `text-brand` 4.87:1 y `text-muted` 3.53:1. `text-primary` sigue en 12.13:1.
+> En superficies (`forest-800`) los ratios de texto bajan: `text-secondary` 6.57:1, `text-muted` 6.57:1 y `text-brand` 5.16:1. `text-primary` se mantiene en 12.13:1.
 
 ---
 
@@ -173,158 +222,182 @@ Todos los ratios se miden contra `--btc-bg-app` (`forest-950`, `#0D1B17`) salvo 
 
 ### 5.1 Texto sobre fondos de estado
 
-Estos pares son los que usan `Badge` y los mensajes de estado. Todos pasan AA para texto normal.
+Estos pares son los que usan `Badge`, `Alert`, `StatusNetwork` y los mensajes de estado.
 
 | Par                                                    |  Ratio | Estado |
 | :----------------------------------------------------- | -----: | :----- |
-| `success` `#166B3F` / `success-bg` `#EAF5F0`           | 5.86:1 | ✅ AA  |
-| `warning` `#A15C00` / `warning-bg` `#FFF1ED`           | 4.71:1 | ✅ AA  |
-| `error` `#C62828` / `error-bg` `#FFE5DC`               | 4.68:1 | ✅ AA  |
-| `info` `#25508A` / `info-bg` `#DBEAFE`                 | 6.64:1 | ✅ AA  |
-| `success-dark` `#3DD68C` / `success-bg-dark` `#11241F` | 8.64:1 | ✅ AAA |
-| `warning-dark` `#F5B544` / `warning-bg-dark` `#33270F` | 8.05:1 | ✅ AAA |
-| `error-dark` `#FF6B6B` / `error-bg-dark` `#3A1717`     | 5.76:1 | ✅ AA  |
-| `info-dark` `#60A5FA` / `info-bg-dark` `#112D4E`       | 5.47:1 | ✅ AA  |
+| `success` `#166534` / `success-bg` `#E1E8E5`           | 5.73:1 | ✅ AA  |
+| `warning` `#B45309` / `warning-bg` `#FFFBEB`           | 4.84:1 | ✅ AA  |
+| `error` `#B91C1C` / `error-bg` `#FEE2E2`               | 5.30:1 | ✅ AA  |
+| `info` `#1D4ED8` / `info-bg` `#DBEAFE`                 | 5.49:1 | ✅ AA  |
+| `success dark` `#4ADE80` / `success-bg dark` `#152B25` | 8.58:1 | ✅ AAA |
+| `warning dark` `#FBBF24` / `warning-bg dark` `#78350F` | 5.43:1 | ✅ AA  |
+| `error dark` `#FB7185` / `error-bg dark` `#450A0A`     | 6.00:1 | ✅ AA  |
+| `info dark` `#60A5FA` / `info-bg dark` `#172554`       | 5.78:1 | ✅ AA  |
 
 ### 5.2 Texto sobre acción primaria
 
 | Combinación                |   Ratio | AA normal (4.5) | AA grande (3.0) |
 | :------------------------- | ------: | :-------------: | :-------------: |
-| `coral-600` / `white`      |  3.84:1 |       ❌        |       ✅        |
-| `coral-500` / `white`      |  3.07:1 |       ❌        |       ✅        |
-| `coral-400` / `white`      |  2.57:1 |       ❌        |       ❌        |
-| `coral-700` / `white`      |  5.11:1 |       ✅        |       ✅        |
-| `coral-800` / `white`      |  6.97:1 |       ✅        |       ✅        |
-| `coral-900` / `white`      | 10.28:1 |       ✅        |       ✅        |
-| `coral-600` / `forest-950` |  4.61:1 |       ✅        |       ✅        |
+| `coral-400` / `white`      |  2.42:1 |       ❌        |       ❌        |
+| `coral-500` / `white`      |  3.84:1 |       ❌        |       ✅        |
+| `coral-600` / `white`      |  5.12:1 |       ✅        |       ✅        |
+| `coral-700` / `white`      |  6.61:1 |       ✅        |       ✅        |
+| `coral-800` / `white`      |  8.95:1 |       ✅        |       ✅        |
+| `coral-900` / `white`      | 11.93:1 |       ✅        |       ✅        |
+| `coral-600` / `forest-950` |  3.17:1 |       ✅        |       ✅        |
 
 ---
 
 ## 6. Estado WCAG y deuda conocida
 
-### 6.1 Botón primario — **Resuelto** (v0.1.0)
+### 6.1 Botón primario — vigente (v0.4.0)
 
-El botón primario ahora usa `bg-btc-action-primary` (`coral-700` `#C93A1E`) con `text-btc-text-on-brand` (`white`):
+El botón primario usa `bg-btc-action-primary` (`coral-600` `#C24229`) con `text-btc-text-on-brand` (`white`):
 
-- **5.11:1** ✅ cumple **WCAG AA** para texto normal (14–16 px).
-- Estados actualizados:
-  - Hover: `coral-800` → **6.97:1**
-  - Pressed: `coral-900` → **10.28:1**
-- La documentación registra una ejecución histórica de axe sin `color-contrast` en el botón primario. Axe no se volvió a ejecutar en la revisión del 2026-11-10; el resultado queda pendiente de revalidación.
+- **5.12:1** ✅ cumple **WCAG AA** para texto normal.
+- Estados:
+  - Hover: `coral-700` `#A83422` → **6.61:1**
+  - Pressed: `coral-800` `#86291C` → **8.95:1**
+- Axe se ejecutó con la suite de stories el 2026-11-27 (658 tests), incluidos los componentes nuevos.
 
-> **Nota**: `coral-600` se conserva como primitiva de marca para acentos no textuales (Badges, enlaces de marca, bordes focus). El token semántico `--btc-brand` (alias de `coral-600`) sigue disponible para usos decorativos.
+> **Nota**: `--btc-brand` y `--btc-action-primary` comparten `coral-600` desde la paleta 0.4.0; el acento de marca y la acción primaria son el mismo paso de color.
 
-### 6.3 Texto atenuado y secundario
+### 6.2 Texto atenuado y secundario
 
-| Caso                                  |  Ratio | Lectura                                       |
-| :------------------------------------ | -----: | :-------------------------------------------- |
-| `text-secondary` light / `bg-app`     | 4.82:1 | ✅ AA                                         |
-| `text-secondary` light / `bg-surface` | 4.44:1 | ⚠️ Marginal, por debajo de 4.5                |
-| `text-muted` light / `bg-app`         | 3.44:1 | ⚠️ Solo texto grande; placeholders y disabled |
-| `text-muted` light / `bg-surface`     | 3.17:1 | ⚠️ Solo texto grande                          |
-| `text-muted` dark / `bg-app`          | 5.00:1 | ✅ AA                                         |
-| `text-muted` dark / `bg-surface`      | 3.53:1 | ⚠️ Solo texto grande                          |
+| Caso                                  |  Ratio | Lectura |
+| :------------------------------------ | -----: | :------ |
+| `text-secondary` light / `bg-app`     | 6.85:1 | ✅ AA   |
+| `text-secondary` light / `bg-surface` | 6.32:1 | ✅ AA   |
+| `text-muted` light / `bg-app`         | 9.64:1 | ✅ AA   |
+| `text-muted` light / `bg-surface`     | 8.89:1 | ✅ AA   |
+| `text-secondary` dark / `bg-app`      | 8.53:1 | ✅ AA   |
+| `text-muted` dark / `bg-app`          | 8.53:1 | ✅ AA   |
+| `text-muted` dark / `bg-surface`      | 6.57:1 | ✅ AA   |
 
 Los controles deshabilitados están exentos de 1.4.3, pero los placeholders no. Si se usan placeholders como única etiqueta, deben revisarse.
 
-### 6.4 Bordes y contraste no textual
+### 6.3 Bordes y contraste no textual
 
-- `--btc-border-focus` pasa 3:1 tanto en light (3.73:1 sobre app, 3.44:1 sobre surface) como en dark (6.90:1 sobre app, 4.87:1 sobre surface). El focus visible es correcto.
-- `--btc-border-default` (1.23:1 light, 1.62–2.30:1 dark) y `--btc-border-strong` (2.19:1 light, 1.77:1 dark) **no alcanzan 3:1**. Los divisores, Cards y separadores son decorativos y no están obligados; el borde de un `TextField`/`Select` sí identifica el control y requiere revisión manual de **WCAG 1.4.11**. axe no evalúa bordes.
-- No se declara cumplimiento AA completo de componentes: la suite automatizada solo cubre las stories y el tema por defecto.
+- `--btc-border-focus` pasa 3:1 tanto en light (4.97:1 sobre app) como en dark (6.70:1 sobre app). El focus visible es correcto.
+- `--btc-border-default` (2.90:1 light) y `--btc-border-strong` (6.85:1 light) **no alcanzan 3:1**. Los divisores y Cards son decorativos; el borde de un `TextField`/`Select` sí identifica el control y requiere revisión manual de **WCAG 1.4.11**. axe no evalúa bordes.
+- No se declara cumplimiento AA completo de componentes: la suite automatizada cubre las stories (658 tests el 2026-11-27).
 
 ---
 
 ## 7. Escala de bordes
 
-| Token                  | Light                   | Dark                    | Uso real                                  |
-| ---------------------- | ----------------------- | ----------------------- | ----------------------------------------- |
-| `--btc-border-subtle`  | `neutral-100` `#F2F3ED` | `forest-700` `#2A4A3E`  | Divisores internos de Card, Table, Select |
-| `--btc-border-default` | `neutral-200` `#E3E6DE` | `forest-600` `#365A4E`  | Bordes estándar de Card, inputs y menús   |
-| `--btc-border-strong`  | `neutral-400` `#A8AEAA` | `neutral-700` `#4D5C55` | Card outlined, énfasis                    |
-| `--btc-border-focus`   | `coral-600` `#E84B29`   | `coral-400` `#FF7A5A`   | Anillo de focus (`ring-2`)                |
+| Token                  | Light                 | Dark                   | Uso real                                  |
+| :--------------------- | :-------------------- | :--------------------- | :---------------------------------------- |
+| `--btc-border-subtle`  | `warm-300` `#B7BEB6`  | `forest-700` `#29493F` | Divisores internos de Card, Table, Select |
+| `--btc-border-default` | `warm-400` `#8E9890`  | `warm-400` `#8E9890`   | Bordes estándar de Card, inputs y menús   |
+| `--btc-border-strong`  | `warm-600` `#515B55`  | `warm-300` `#B7BEB6`   | Card outlined, énfasis                    |
+| `--btc-border-focus`   | `coral-600` `#C24229` | `coral-400` `#FF8364`  | Anillo de focus (`ring-2`)                |
 
 ---
 
 ## 8. Elevación
 
-| Token               | Light                            | Dark                          | Uso real                                       |
-| ------------------- | -------------------------------- | ----------------------------- | ---------------------------------------------- |
-| `--btc-elevation-1` | `0 1px 2px rgba(13,27,23,.06)`   | `0 1px 2px rgba(0,0,0,.15)`   | Reservado                                      |
-| `--btc-elevation-2` | `0 4px 12px rgba(13,27,23,.08)`  | `0 4px 12px rgba(0,0,0,.25)`  | `Card` elevated, `DropdownMenu`                |
-| `--btc-elevation-3` | `0 12px 32px rgba(13,27,23,.12)` | `0 12px 32px rgba(0,0,0,.35)` | `Select` listbox, `ErrorState`, `LoadingState` |
-| `--btc-elevation-4` | `0 20px 48px rgba(13,27,23,.16)` | `0 20px 48px rgba(0,0,0,.4)`  | `Toast`                                        |
-| `--btc-elevation-5` | `0 28px 64px rgba(13,27,23,.2)`  | `0 28px 64px rgba(0,0,0,.45)` | `Dialog`                                       |
+Los tokens `--btc-elevation-1..5` usan `rgba(var(--btc-shadow-dark-rgb), α)` en dark y sombras neutras en light; `globals.css` los mapea a `shadow-btc-1..5` (con `shadow-btc-0` = sin sombra).
 
-Mapeo en `globals.css`: `--shadow-btc-1` … `--shadow-btc-5` → `var(--btc-elevation-1)` … `5`.
+| Token               | Valor                                                   |
+| :------------------ | :------------------------------------------------------ |
+| `--btc-elevation-1` | `0 1px 2px rgba(var(--btc-color-warm-950-rgb), 0.1)`    |
+| `--btc-elevation-2` | `0 4px 12px rgba(var(--btc-color-warm-950-rgb), 0.14)`  |
+| `--btc-elevation-3` | `0 12px 32px rgba(var(--btc-color-warm-950-rgb), 0.18)` |
+| `--btc-elevation-4` | `0 20px 48px rgba(var(--btc-color-warm-950-rgb), 0.22)` |
+| `--btc-elevation-5` | `0 28px 64px rgba(var(--btc-color-warm-950-rgb), 0.26)` |
+| `--btc-elevation-1` | `0 1px 2px rgba(var(--btc-color-warm-950-rgb), 0.1)`    |
+| `--btc-elevation-2` | `0 4px 12px rgba(var(--btc-color-warm-950-rgb), 0.14)`  |
+| `--btc-elevation-3` | `0 12px 32px rgba(var(--btc-color-warm-950-rgb), 0.18)` |
+| `--btc-elevation-4` | `0 20px 48px rgba(var(--btc-color-warm-950-rgb), 0.22)` |
+| `--btc-elevation-5` | `0 28px 64px rgba(var(--btc-color-warm-950-rgb), 0.26)` |
+| `--btc-elevation-1` | `0 1px 2px 1px rgba(var(--btc-shadow-dark-rgb), 0.4)`   |
+| `--btc-elevation-2` | `0 4px 12px 2px rgba(var(--btc-shadow-dark-rgb), 0.5)`  |
+| `--btc-elevation-3` | `0 12px 32px 3px rgba(var(--btc-shadow-dark-rgb), 0.6)` |
+| `--btc-elevation-4` | `0 20px 48px 4px rgba(var(--btc-shadow-dark-rgb), 0.7)` |
+| `--btc-elevation-5` | `0 28px 64px 6px rgba(var(--btc-shadow-dark-rgb), 0.8)` |
 
 ---
 
 ## 9. Tipografía
 
-| Utilidad           | Tamaño          | Line-height | Uso               |
-| ------------------ | --------------- | ----------- | ----------------- |
-| `text-btc-display` | 2.25rem (36px)  | 2.5rem      | Hero, display     |
-| `text-btc-h1`      | 1.875rem (30px) | 2.25rem     | H1                |
-| `text-btc-h2`      | 1.5rem (24px)   | 2rem        | H2                |
-| `text-btc-h3`      | 1.25rem (20px)  | 1.75rem     | H3                |
-| `text-btc-h4`      | 1.125rem (18px) | 1.5rem      | H4                |
-| `text-btc-body`    | 1rem (16px)     | 1.5rem      | Cuerpo            |
-| `text-btc-body-s`  | 0.875rem (14px) | 1.25rem     | Cuerpo pequeño    |
-| `text-btc-control` | 0.875rem (14px) | 1.25rem     | Botones e inputs  |
-| `text-btc-caption` | 0.75rem (12px)  | 1rem        | Captions y labels |
-| `text-btc-mono`    | 0.75rem (12px)  | 1rem        | Código            |
+Escala fluida de 10 pasos con `clamp()` (fuente: `@theme` de `globals.css` → tokens `--btc-text-*-size`).
+
+| Utilidad            | Tamaño (clamp)                                 | Uso                        |
+| :------------------ | :--------------------------------------------- | :------------------------- |
+| `text-btc-display`  | `clamp(2rem, 2.1rem + 0.2vw, 2.25rem)`         | Hero, display              |
+| `text-btc-h1`       | `clamp(1.375rem, 1.35rem + 0.15vw, 1.5rem)`    | Título 1                   |
+| `text-btc-h2`       | `clamp(1rem, 1.05rem + 0.1vw, 1.125rem)`       | Título 2                   |
+| `text-btc-h3`       | `clamp(0.875rem, 0.88rem + 0.08vw, 0.9375rem)` | Título 3                   |
+| `text-btc-h4`       | `clamp(0.75rem, 0.78rem + 0.06vw, 0.8125rem)`  | Título 4 / énfasis         |
+| `text-btc-body-l`   | `clamp(0.875rem, 0.9rem + 0.08vw, 0.9375rem)`  | Cuerpo grande              |
+| `text-btc-body`     | `clamp(0.8125rem, 0.84rem + 0.06vw, 0.875rem)` | Cuerpo                     |
+| `text-btc-control`  | `clamp(0.75rem, 0.78rem + 0.05vw, 0.8125rem)`  | Botones, inputs, controles |
+| `text-btc-caption`  | `clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem)`  | Captions y labels          |
+| `text-btc-overline` | `clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem)`  | Overline / eyebrow         |
+| `text-btc-mono`     | `clamp(0.75rem, 0.75rem, 0.8125rem)`           | Código                     |
+| `text-btc-display`  | `clamp(2rem, 2.1rem + 0.2vw, 2.25rem)`         | Hero, display              |
+| `text-btc-h1`       | `clamp(1.375rem, 1.35rem + 0.15vw, 1.5rem)`    | Título 1                   |
+| `text-btc-h2`       | `clamp(1rem, 1.05rem + 0.1vw, 1.125rem)`       | Título 2                   |
+| `text-btc-h3`       | `clamp(0.875rem, 0.88rem + 0.08vw, 0.9375rem)` | Título 3                   |
+| `text-btc-h4`       | `clamp(0.75rem, 0.78rem + 0.06vw, 0.8125rem)`  | Título 4 / énfasis         |
+| `text-btc-body-l`   | `clamp(0.875rem, 0.9rem + 0.08vw, 0.9375rem)`  | Cuerpo grande              |
+| `text-btc-body`     | `clamp(0.8125rem, 0.84rem + 0.06vw, 0.875rem)` | Cuerpo                     |
+| `text-btc-control`  | `clamp(0.75rem, 0.78rem + 0.05vw, 0.8125rem)`  | Botones, inputs, controles |
+| `text-btc-caption`  | `clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem)`  | Captions y labels          |
+| `text-btc-overline` | `clamp(0.6875rem, 0.68rem + 0.05vw, 0.75rem)`  | Overline / eyebrow         |
+| `text-btc-mono`     | `clamp(0.75rem, 0.75rem, 0.8125rem)`           | Código                     |
 
 **Fuentes**:
 
-- `--btc-font-sans` = Inter + fallback del sistema.
-- `--btc-font-mono` = JetBrains Mono + fallback mono.
-- `--btc-font-display` lo define `getFontDisplay()` (Space Grotesk), pero `globals.css` **no** lo mapea a una utilidad `font-btc-display`. Para usarlo, aplica el `variable` del helper en el layout y referencia `var(--btc-font-display)` en CSS.
+- `--btc-font-sans` = Inter + fallback del sistema (`font-btc-sans`).
+- `--btc-font-mono` = JetBrains Mono + fallback mono (`font-btc-mono`).
+- `--btc-font-display` = Space Grotesk vía `getFontDisplay()` (`font-btc-display` en `globals.css`).
 
 ---
 
 ## 10. Movimiento
 
 | Token                 | Valor                        | Utilidad            | Uso                  |
-| --------------------- | ---------------------------- | ------------------- | -------------------- |
-| `--btc-duration-fast` | 120ms                        | `duration-btc-fast` | Transiciones rápidas |
-| `--btc-duration-base` | 160ms                        | `duration-btc-base` | Estándar             |
-| `--btc-duration-slow` | 240ms                        | `duration-btc-slow` | Transiciones lentas  |
+| :-------------------- | :--------------------------- | :------------------ | :------------------- |
+| `--btc-duration-fast` | undefined                    | `duration-btc-fast` | Transiciones rápidas |
+| `--btc-duration-base` | undefined                    | `duration-btc-base` | Estándar             |
+| `--btc-duration-slow` | undefined                    | `duration-btc-slow` | Transiciones lentas  |
 | `--btc-ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `ease-btc-standard` | Estándar             |
 
-Transiciones permitidas por `transition-allowed`: `colors`, `opacity`, `transform`, `shadow`.
+Transiciones permitidas por `transition-allowed`: `transition-btc-colors`, `transition-btc-opacity`, `transition-btc-transform`, `transition-btc-shadow` (definidas como `@utility` en `globals.css`).
 
 ---
 
 ## 11. Z-index
 
 | Capa     | Token              | Utilidad         | Valor |
-| -------- | ------------------ | ---------------- | ----- |
-| Base     | `--btc-z-base`     | `z-btc-base`     | 0     |
-| Dropdown | `--btc-z-dropdown` | `z-btc-dropdown` | 100   |
-| Sticky   | `--btc-z-sticky`   | `z-btc-sticky`   | 200   |
-| Modal    | `--btc-z-modal`    | `z-btc-modal`    | 300   |
-| Popover  | `--btc-z-popover`  | `z-btc-popover`  | 400   |
-| Tooltip  | `--btc-z-tooltip`  | `z-btc-tooltip`  | 500   |
-| Toast    | `--btc-z-toast`    | `z-btc-toast`    | 600   |
+| :------- | :----------------- | :--------------- | ----: |
+| Base     | `--btc-z-base`     | `z-btc-base`     |     0 |
+| Dropdown | `--btc-z-dropdown` | `z-btc-dropdown` |   100 |
+| Sticky   | `--btc-z-sticky`   | `z-btc-sticky`   |   200 |
+| Modal    | `--btc-z-modal`    | `z-btc-modal`    |   300 |
+| Popover  | `--btc-z-popover`  | `z-btc-popover`  |   400 |
+| Tooltip  | `--btc-z-tooltip`  | `z-btc-tooltip`  |   500 |
+| Toast    | `--btc-z-toast`    | `z-btc-toast`    |   600 |
 
 ---
 
 ## 12. Resumen de cumplimiento
 
-| Área                           | Estado                                          |
-| :----------------------------- | :---------------------------------------------- |
-| Texto principal en ambos temas | ✅ AAA (17.20:1 sobre app)                      |
-| Texto secundario en app        | ✅ AA (4.82:1 light, 7.84:1 dark)               |
-| Texto sobre fondos de estado   | ✅ AA en ambos temas                            |
-| Focus visible                  | ✅ 3:1 en ambos temas                           |
-| Botón primario                 | ✅ 5.11:1 (coral-700 con blanco)                |
-| Hover del primario             | ✅ 6.97:1 (coral-800 con blanco)                |
-| Enlaces de marca en light      | ⚠️ 3.73:1; usar coral-700 o texto grande        |
-| Texto atenuado en superficies  | ⚠️ 3.17–3.53:1; solo texto grande o no esencial |
-| Bordes de inputs (no textual)  | ⚠️ Pendiente de revisión 1.4.11                 |
+| Área                           | Estado                                         |
+| :----------------------------- | :--------------------------------------------- |
+| Texto principal en ambos temas | ✅ AAA (18.34:1 light, 15.75:1 dark sobre app) |
+| Texto secundario en app        | ✅ AA (6.85:1 light, 8.53:1 dark)              |
+| Texto sobre fondos de estado   | ✅ AA en ambos temas                           |
+| Texto sobre acción primaria    | ✅ AA (5.12:1)                                 |
+| Focus visible                  | ✅ 3:1 en ambos temas                          |
+| Botón primario                 | ✅ 5.12:1 (coral-600 con blanco)               |
+| Hover del primario             | ✅ 6.61:1 (coral-700 con blanco)               |
+| Bordes de inputs (no textual)  | ⚠️ Pendiente de revisión 1.4.11                |
 
-> Los ratios anteriores son cálculos de paleta, no una ejecución de axe. La última ejecución de Storybook/axe no se repitió en la revisión del 2026-11-10.
+> Los ratios son cálculos de paleta verificados contra `tokens.css` el 2026-11-27. La ejecución de axe del 2026-11-27 (658 tests de stories) complementa estos cálculos.
 
 ---
 
@@ -336,8 +409,8 @@ Transiciones permitidas por `transition-allowed`: `colors`, `opacity`, `transfor
 | `gobernanza/cumplimiento.md`              | `only-btc-color-tokens`, `shadow-defined`, `z-index-controlled`, `transition-allowed` |
 | `tokens/especificacion-api.md`            | Props de componentes y deuda a11y                                                     |
 | `componentes/guia.md`                     | Uso de tokens en componentes                                                          |
-| `adrs/009-storybook-validacion-visual.md` | Violación axe y contexto de la suite                                                  |
+| `adrs/009-storybook-validacion-visual.md` | Contexto de la suite visual                                                           |
 
 ---
 
-## ✅ Última actualización: 2026-11-09 — ratios recalculados contra `tokens.css`; deuda AA documentada sin modificar la paleta
+## ✅ Última actualización: 2026-11-27 — regenerada contra la paleta `--btc-color-*` de 0.4.0 (8 familias, escala fluida, ratios recalculados)

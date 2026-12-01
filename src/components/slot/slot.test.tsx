@@ -1,87 +1,79 @@
-import { describe, expect, vi, test } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { Slot } from "./slot";
+import { describe, expect, vi, test } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import Slot from './slot';
 
-describe("slot", () => {
-  test("renders children when provided", () => {
+describe('slot', () => {
+  test('renderiza el contenido cuando hay children', () => {
     render(
       <Slot>
-        <span>Child content</span>
+        <span>Contenido hijo</span>
       </Slot>,
     );
-    expect(screen.getByText("Child content")).toBeInTheDocument();
+    expect(screen.getByText('Contenido hijo')).toBeInTheDocument();
   });
 
-  test("renders nothing when children is null/undefined", () => {
-    render(<Slot />);
-    expect(screen.queryByText("Child content")).not.toBeInTheDocument();
-  });
-
-  test("renders nothing when children is empty", () => {
-    render(<Slot>{null}</Slot>);
-    expect(screen.queryByText("Child content")).not.toBeInTheDocument();
-  });
-
-  test("forwards ref to underlying div element", () => {
+  test('renderiza un div por defecto', () => {
     const ref = vi.fn();
     render(
-      <Slot ref={ref}>
-        <span>Content</span>
+      <Slot ref={ref} title='slot-root'>
+        <span>Contenido</span>
       </Slot>,
     );
+    expect(screen.getByTitle('slot-root')).toBeInTheDocument();
     expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
   });
 
-  test("applies custom className", () => {
+  test('renderiza como sección cuando as=section', () => {
     render(
-      <Slot className="custom-class">
-        <span>Content</span>
+      <Slot as='section' aria-label='Sección de prueba'>
+        <span>Contenido de sección</span>
       </Slot>,
     );
-    // The Slot applies className to the wrapper element (div by default)
-    // eslint-disable-next-line testing-library/no-node-access -- parentElement required to verify Tailwind classes on wrapper element; no Testing Library query exposes wrapper classes directly
-    expect(screen.getByText("Content").parentElement).toHaveClass(
-      "custom-class",
-    );
+    expect(
+      screen.getByRole('region', { name: /sección de prueba/i }),
+    ).toBeInTheDocument();
   });
 
-  test("renders multiple children", () => {
+  test('aplica props adicionales al elemento generado', () => {
+    render(
+      <Slot id='custom-id' data-test='value' title='slot-root-props'>
+        <span>Contenido</span>
+      </Slot>,
+    );
+    const wrapper = screen.getByTitle('slot-root-props');
+    expect(wrapper).toHaveAttribute('data-test', 'value');
+    expect(wrapper).toHaveAttribute('id', 'custom-id');
+  });
+
+  test('aplica className personalizado al elemento generado', () => {
+    render(
+      <Slot className='custom-class' title='slot-root-class'>
+        <span>Contenido</span>
+      </Slot>,
+    );
+    expect(screen.getByTitle('slot-root-class')).toHaveClass('custom-class');
+  });
+
+  test('renderiza varios children', () => {
     render(
       <Slot>
-        <span>Child 1</span>
-        <span>Child 2</span>
-        <span>Child 3</span>
+        <span>Hijo 1</span>
+        <span>Hijo 2</span>
+        <span>Hijo 3</span>
       </Slot>,
     );
-    expect(screen.getByText("Child 1")).toBeInTheDocument();
-    expect(screen.getByText("Child 2")).toBeInTheDocument();
-    expect(screen.getByText("Child 3")).toBeInTheDocument();
+    expect(screen.getByText('Hijo 1')).toBeInTheDocument();
+    expect(screen.getByText('Hijo 2')).toBeInTheDocument();
+    expect(screen.getByText('Hijo 3')).toBeInTheDocument();
   });
 
-  test("renders as different element when as prop provided", () => {
+  test('forwardRef: expone la ref al elemento div', () => {
+    const ref = vi.fn();
     render(
-      <Slot as="section" aria-label="Test section">
-        <span>Section content</span>
+      <Slot ref={ref}>
+        <span>Contenido</span>
       </Slot>,
     );
-    expect(screen.getByText("Section content")).toBeInTheDocument();
-    // Verify the section element is rendered by checking its role (section has implicit role="region" with aria-label)
-    expect(
-      screen.getByRole("region", { name: /test section/i }),
-    ).toBeInTheDocument();
-    // Note: ref type changes with `as` prop, so we don't test ref here
-  });
-
-  test("applies additional props to underlying element", () => {
-    render(
-      <Slot id="custom-id" data-test="value">
-        <span>Content</span>
-      </Slot>,
-    );
-    // The Slot applies props to the wrapper element (div by default)
-    // eslint-disable-next-line testing-library/no-node-access -- parentElement required to verify attributes on wrapper element; no Testing Library query exposes wrapper attributes directly
-    const wrapper = screen.getByText("Content").parentElement;
-    expect(wrapper).toHaveAttribute("data-test", "value");
-    expect(wrapper).toHaveAttribute("id", "custom-id");
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
   });
 });

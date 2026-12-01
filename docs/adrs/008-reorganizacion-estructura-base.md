@@ -45,7 +45,7 @@ btc-002-ui/
 ├── tsconfig.build.json           # Build → dist/
 ├── tsconfig.eslint.json          # ESLint
 ├── vitest.config.ts              # Config base
-├── vitest.workspace.ts           # unit + integration + storybook
+├── vitest.config.ts (test.projects)           # unit + integration + storybook
 ├── playwright.config.ts          # 8 proyectos visuales
 ├── eslint.config.js
 ├── package.json
@@ -54,15 +54,15 @@ btc-002-ui/
 
 ### Cambios principales
 
-| Antes (legacy)                            | Después (actual)            | Razón                                |
-| :---------------------------------------- | :-------------------------- | :----------------------------------- |
-| `packages/ui/`                            | Raíz del repo               | ADR-001: single-package              |
-| `src/scripts/`                            | `scripts/`                  | Separar tooling del código fuente    |
-| `tests/visual/`                           | `e2e/visual/`               | Convención Playwright                |
-| `test/`                                   | `src/test/`                 | Setup junto al código                |
-| `playwright.config.ts` en `tests/visual/` | Raíz                        | Config unificada visible             |
-| `vitest.config.ts` con 2 proyectos        | `vitest.workspace.ts` con 3 | Unit + integration + storybook       |
-| Sin catálogo                              | `.storybook/`               | Storybook 8 + a11y + component tests |
+| Antes (legacy)                            | Después (actual)                         | Razón                                |
+| :---------------------------------------- | :--------------------------------------- | :----------------------------------- |
+| `packages/ui/`                            | Raíz del repo                            | ADR-001: single-package              |
+| `src/scripts/`                            | `scripts/`                               | Separar tooling del código fuente    |
+| `tests/visual/`                           | `e2e/visual/`                            | Convención Playwright                |
+| `test/`                                   | `src/test/`                              | Setup junto al código                |
+| `playwright.config.ts` en `tests/visual/` | Raíz                                     | Config unificada visible             |
+| `vitest.config.ts` con 2 proyectos        | `vitest.config.ts (test.projects)` con 3 | Unit + integration + storybook       |
+| Sin catálogo                              | `.storybook/`                            | Storybook 8 + a11y + component tests |
 
 ### TypeScript
 
@@ -144,4 +144,4 @@ Los conteos siguientes son el resultado registrado al completar la reorganizaci�
 - `docs/adrs/001-paquete-workspace-solo-fuente.md`
 - `docs/adrs/005-pruebas-sin-dom.md`
 - `docs/adrs/009-storybook-validacion-visual.md`
-- `vitest.workspace.ts`, `playwright.config.ts`, `.storybook/`
+- `vitest.config.ts (test.projects)`, `playwright.config.ts`, `.storybook/`

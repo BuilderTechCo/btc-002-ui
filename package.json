@@ -1,12 +1,15 @@
 {
   "name": "@buildertechco/ui",
-  "version": "0.3.2",
+  "version": "0.4.5",
   "description": "BuilderTech Design System — Tokens, componentes, utilidades y validación",
   "repository": {
     "type": "git",
     "url": "https://github.com/BuilderTechCo/btc-002-ui.git"
   },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist"
   ],
@@ -16,155 +19,378 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles/globals.css": "./dist/styles/globals.css",
-    "./styles/tokens.css": "./dist/styles/tokens.css",
-    "./lib/classnames": {
-      "types": "./dist/lib/classnames.d.ts",
-      "import": "./dist/lib/classnames.js",
-      "default": "./dist/lib/classnames.js"
+    "./accordion": {
+      "types": "./dist/components/accordion/index.d.ts",
+      "import": "./dist/components/accordion/index.js",
+      "default": "./dist/components/accordion/index.js"
     },
-    "./lib/icon": {
-      "types": "./dist/lib/icon/index.d.ts",
-      "import": "./dist/lib/icon/index.js",
-      "default": "./dist/lib/icon/index.js"
+    "./active-organization": {
+      "types": "./dist/components/active-organization/index.d.ts",
+      "import": "./dist/components/active-organization/index.js",
+      "default": "./dist/components/active-organization/index.js"
     },
-    "./lib/fonts": {
-      "types": "./dist/lib/fonts.d.ts",
-      "import": "./dist/lib/fonts.js",
-      "default": "./dist/lib/fonts.js"
+    "./alert": {
+      "types": "./dist/components/alert/index.d.ts",
+      "import": "./dist/components/alert/index.js",
+      "default": "./dist/components/alert/index.js"
     },
-    "./button": {
-      "types": "./dist/components/button/index.d.ts",
-      "import": "./dist/components/button/index.js",
-      "default": "./dist/components/button/index.js"
-    },
-    "./card": {
-      "types": "./dist/components/card/index.d.ts",
-      "import": "./dist/components/card/index.js",
-      "default": "./dist/components/card/index.js"
-    },
-    "./dialog": {
-      "types": "./dist/components/dialog/index.d.ts",
-      "import": "./dist/components/dialog/index.js",
-      "default": "./dist/components/dialog/index.js"
-    },
-    "./select": {
-      "types": "./dist/components/select/index.d.ts",
-      "import": "./dist/components/select/index.js",
-      "default": "./dist/components/select/index.js"
-    },
-    "./table": {
-      "types": "./dist/components/table/index.d.ts",
-      "import": "./dist/components/table/index.js",
-      "default": "./dist/components/table/index.js"
-    },
-    "./nav-link": {
-      "types": "./dist/components/nav-link/index.d.ts",
-      "import": "./dist/components/nav-link/index.js",
-      "default": "./dist/components/nav-link/index.js"
-    },
-    "./badge": {
-      "types": "./dist/components/badge/index.d.ts",
-      "import": "./dist/components/badge/index.js",
-      "default": "./dist/components/badge/index.js"
-    },
-    "./textfield": {
-      "types": "./dist/components/textfield/index.d.ts",
-      "import": "./dist/components/textfield/index.js",
-      "default": "./dist/components/textfield/index.js"
-    },
-    "./empty-state": {
-      "types": "./dist/components/empty-state/index.d.ts",
-      "import": "./dist/components/empty-state/index.js",
-      "default": "./dist/components/empty-state/index.js"
-    },
-    "./loading-state": {
-      "types": "./dist/components/loading-state/index.d.ts",
-      "import": "./dist/components/loading-state/index.js",
-      "default": "./dist/components/loading-state/index.js"
-    },
-    "./error-state": {
-      "types": "./dist/components/error-state/index.d.ts",
-      "import": "./dist/components/error-state/index.js",
-      "default": "./dist/components/error-state/index.js"
-    },
-    "./error-page": {
-      "types": "./dist/components/error-page/index.d.ts",
-      "import": "./dist/components/error-page/index.js",
-      "default": "./dist/components/error-page/index.js"
-    },
-    "./copy-button": {
-      "types": "./dist/components/copy-button/index.d.ts",
-      "import": "./dist/components/copy-button/index.js",
-      "default": "./dist/components/copy-button/index.js"
+    "./avatar": {
+      "types": "./dist/components/avatar/index.d.ts",
+      "import": "./dist/components/avatar/index.js",
+      "default": "./dist/components/avatar/index.js"
     },
     "./back-button": {
       "types": "./dist/components/back-button/index.d.ts",
       "import": "./dist/components/back-button/index.js",
       "default": "./dist/components/back-button/index.js"
     },
-    "./theme-toggle": {
-      "types": "./dist/components/theme-toggle/index.d.ts",
-      "import": "./dist/components/theme-toggle/index.js",
-      "default": "./dist/components/theme-toggle/index.js"
+    "./badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "import": "./dist/components/badge/index.js",
+      "default": "./dist/components/badge/index.js"
     },
-    "./skeleton": {
-      "types": "./dist/components/skeleton/index.d.ts",
-      "import": "./dist/components/skeleton/index.js",
-      "default": "./dist/components/skeleton/index.js"
+    "./box": {
+      "types": "./dist/components/box/index.d.ts",
+      "import": "./dist/components/box/index.js",
+      "default": "./dist/components/box/index.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/components/breadcrumbs/index.d.ts",
+      "import": "./dist/components/breadcrumbs/index.js",
+      "default": "./dist/components/breadcrumbs/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "import": "./dist/components/button/index.js",
+      "default": "./dist/components/button/index.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/button-group/index.d.ts",
+      "import": "./dist/components/button-group/index.js",
+      "default": "./dist/components/button-group/index.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/components/card/index.js",
+      "default": "./dist/components/card/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "import": "./dist/components/checkbox/index.js",
+      "default": "./dist/components/checkbox/index.js"
+    },
+    "./container": {
+      "types": "./dist/components/container/index.d.ts",
+      "import": "./dist/components/container/index.js",
+      "default": "./dist/components/container/index.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/copy-button/index.d.ts",
+      "import": "./dist/components/copy-button/index.js",
+      "default": "./dist/components/copy-button/index.js"
+    },
+    "./data-quality": {
+      "types": "./dist/components/data-quality/index.d.ts",
+      "import": "./dist/components/data-quality/index.js",
+      "default": "./dist/components/data-quality/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog/index.d.ts",
+      "import": "./dist/components/dialog/index.js",
+      "default": "./dist/components/dialog/index.js"
+    },
+    "./discovery-sources": {
+      "types": "./dist/components/discovery-sources/index.d.ts",
+      "import": "./dist/components/discovery-sources/index.js",
+      "default": "./dist/components/discovery-sources/index.js"
+    },
+    "./download-button": {
+      "types": "./dist/components/download-button/index.d.ts",
+      "import": "./dist/components/download-button/index.js",
+      "default": "./dist/components/download-button/index.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer/index.d.ts",
+      "import": "./dist/components/drawer/index.js",
+      "default": "./dist/components/drawer/index.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/components/dropdown-menu/index.d.ts",
+      "import": "./dist/components/dropdown-menu/index.js",
+      "default": "./dist/components/dropdown-menu/index.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/empty-state/index.d.ts",
+      "import": "./dist/components/empty-state/index.js",
+      "default": "./dist/components/empty-state/index.js"
+    },
+    "./error-page": {
+      "types": "./dist/components/error-page/index.d.ts",
+      "import": "./dist/components/error-page/index.js",
+      "default": "./dist/components/error-page/index.js"
+    },
+    "./error-state": {
+      "types": "./dist/components/error-state/index.d.ts",
+      "import": "./dist/components/error-state/index.js",
+      "default": "./dist/components/error-state/index.js"
+    },
+    "./file-upload": {
+      "types": "./dist/components/file-upload/index.d.ts",
+      "import": "./dist/components/file-upload/index.js",
+      "default": "./dist/components/file-upload/index.js"
+    },
+    "./heading": {
+      "types": "./dist/components/heading/index.d.ts",
+      "import": "./dist/components/heading/index.js",
+      "default": "./dist/components/heading/index.js"
+    },
+    "./image": {
+      "types": "./dist/components/image/index.d.ts",
+      "import": "./dist/components/image/index.js",
+      "default": "./dist/components/image/index.js"
+    },
+    "./kpi": {
+      "types": "./dist/components/kpi/index.d.ts",
+      "import": "./dist/components/kpi/index.js",
+      "default": "./dist/components/kpi/index.js"
     },
     "./label": {
       "types": "./dist/components/label/index.d.ts",
       "import": "./dist/components/label/index.js",
       "default": "./dist/components/label/index.js"
     },
+    "./lib/classnames": {
+      "types": "./dist/lib/classnames.d.ts",
+      "import": "./dist/lib/classnames.js",
+      "default": "./dist/lib/classnames.js"
+    },
+    "./lib/fonts": {
+      "types": "./dist/lib/fonts.d.ts",
+      "import": "./dist/lib/fonts.js",
+      "default": "./dist/lib/fonts.js"
+    },
+    "./lib/icon": {
+      "types": "./dist/lib/icon/index.d.ts",
+      "import": "./dist/lib/icon/index.js",
+      "default": "./dist/lib/icon/index.js"
+    },
+    "./lib/widgets": {
+      "types": "./dist/lib/widgets/index.d.ts",
+      "import": "./dist/lib/widgets/index.js",
+      "default": "./dist/lib/widgets/index.js"
+    },
+    "./link-button": {
+      "types": "./dist/components/link-button/index.d.ts",
+      "import": "./dist/components/link-button/index.js",
+      "default": "./dist/components/link-button/index.js"
+    },
+    "./list": {
+      "types": "./dist/components/list/index.d.ts",
+      "import": "./dist/components/list/index.js",
+      "default": "./dist/components/list/index.js"
+    },
+    "./loading-state": {
+      "types": "./dist/components/loading-state/index.d.ts",
+      "import": "./dist/components/loading-state/index.js",
+      "default": "./dist/components/loading-state/index.js"
+    },
+    "./nav-link": {
+      "types": "./dist/components/nav-link/index.d.ts",
+      "import": "./dist/components/nav-link/index.js",
+      "default": "./dist/components/nav-link/index.js"
+    },
+    "./no-follow-up": {
+      "types": "./dist/components/no-follow-up/index.d.ts",
+      "import": "./dist/components/no-follow-up/index.js",
+      "default": "./dist/components/no-follow-up/index.js"
+    },
+    "./number-field": {
+      "types": "./dist/components/number-field/index.d.ts",
+      "import": "./dist/components/number-field/index.js",
+      "default": "./dist/components/number-field/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/pagination/index.d.ts",
+      "import": "./dist/components/pagination/index.js",
+      "default": "./dist/components/pagination/index.js"
+    },
+    "./paragraph": {
+      "types": "./dist/components/paragraph/index.d.ts",
+      "import": "./dist/components/paragraph/index.js",
+      "default": "./dist/components/paragraph/index.js"
+    },
+    "./password-field": {
+      "types": "./dist/components/password-field/index.d.ts",
+      "import": "./dist/components/password-field/index.js",
+      "default": "./dist/components/password-field/index.js"
+    },
+    "./phone-field": {
+      "types": "./dist/components/phone-field/index.d.ts",
+      "import": "./dist/components/phone-field/index.js",
+      "default": "./dist/components/phone-field/index.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress/index.d.ts",
+      "import": "./dist/components/progress/index.js",
+      "default": "./dist/components/progress/index.js"
+    },
+    "./prospect-card": {
+      "types": "./dist/components/prospect-card/index.d.ts",
+      "import": "./dist/components/prospect-card/index.js",
+      "default": "./dist/components/prospect-card/index.js"
+    },
+    "./prospecting-funnel": {
+      "types": "./dist/components/prospecting-funnel/index.d.ts",
+      "import": "./dist/components/prospecting-funnel/index.js",
+      "default": "./dist/components/prospecting-funnel/index.js"
+    },
+    "./qualification-distribution": {
+      "types": "./dist/components/qualification-distribution/index.d.ts",
+      "import": "./dist/components/qualification-distribution/index.js",
+      "default": "./dist/components/qualification-distribution/index.js"
+    },
+    "./radio": {
+      "types": "./dist/components/radio/index.d.ts",
+      "import": "./dist/components/radio/index.js",
+      "default": "./dist/components/radio/index.js"
+    },
+    "./recent-activity": {
+      "types": "./dist/components/recent-activity/index.d.ts",
+      "import": "./dist/components/recent-activity/index.js",
+      "default": "./dist/components/recent-activity/index.js"
+    },
+    "./research-queue": {
+      "types": "./dist/components/research-queue/index.d.ts",
+      "import": "./dist/components/research-queue/index.js",
+      "default": "./dist/components/research-queue/index.js"
+    },
+    "./select": {
+      "types": "./dist/components/select/index.d.ts",
+      "import": "./dist/components/select/index.js",
+      "default": "./dist/components/select/index.js"
+    },
     "./separator": {
       "types": "./dist/components/separator/index.d.ts",
       "import": "./dist/components/separator/index.js",
       "default": "./dist/components/separator/index.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/sidebar/index.d.ts",
+      "import": "./dist/components/sidebar/index.js",
+      "default": "./dist/components/sidebar/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "import": "./dist/components/skeleton/index.js",
+      "default": "./dist/components/skeleton/index.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/index.d.ts",
+      "import": "./dist/components/slider/index.js",
+      "default": "./dist/components/slider/index.js"
     },
     "./slot": {
       "types": "./dist/components/slot/index.d.ts",
       "import": "./dist/components/slot/index.js",
       "default": "./dist/components/slot/index.js"
     },
+    "./status-network": {
+      "types": "./dist/components/status-network/index.d.ts",
+      "import": "./dist/components/status-network/index.js",
+      "default": "./dist/components/status-network/index.js"
+    },
+    "./steps": {
+      "types": "./dist/components/steps/index.d.ts",
+      "import": "./dist/components/steps/index.js",
+      "default": "./dist/components/steps/index.js"
+    },
+    "./styles/globals.css": "./dist/styles/globals.css",
+    "./styles/tokens.css": "./dist/styles/tokens.css",
+    "./switch": {
+      "types": "./dist/components/switch/index.d.ts",
+      "import": "./dist/components/switch/index.js",
+      "default": "./dist/components/switch/index.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/components/table/index.js",
+      "default": "./dist/components/table/index.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/index.d.ts",
+      "import": "./dist/components/tabs/index.js",
+      "default": "./dist/components/tabs/index.js"
+    },
+    "./text": {
+      "types": "./dist/components/text/index.d.ts",
+      "import": "./dist/components/text/index.js",
+      "default": "./dist/components/text/index.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/textarea/index.d.ts",
+      "import": "./dist/components/textarea/index.js",
+      "default": "./dist/components/textarea/index.js"
+    },
+    "./textfield": {
+      "types": "./dist/components/textfield/index.d.ts",
+      "import": "./dist/components/textfield/index.js",
+      "default": "./dist/components/textfield/index.js"
+    },
+    "./theme-toggle": {
+      "types": "./dist/components/theme-toggle/index.d.ts",
+      "import": "./dist/components/theme-toggle/index.js",
+      "default": "./dist/components/theme-toggle/index.js"
+    },
+    "./to-qualify": {
+      "types": "./dist/components/to-qualify/index.d.ts",
+      "import": "./dist/components/to-qualify/index.js",
+      "default": "./dist/components/to-qualify/index.js"
+    },
     "./toast": {
       "types": "./dist/components/toast/index.d.ts",
       "import": "./dist/components/toast/index.js",
       "default": "./dist/components/toast/index.js"
     },
-    "./dropdown-menu": {
-      "types": "./dist/components/dropdown-menu/index.d.ts",
-      "import": "./dist/components/dropdown-menu/index.js",
-      "default": "./dist/components/dropdown-menu/index.js"
+    "./tooltip": {
+      "types": "./dist/components/tooltip/index.d.ts",
+      "import": "./dist/components/tooltip/index.js",
+      "default": "./dist/components/tooltip/index.js"
+    },
+    "./top-prospects": {
+      "types": "./dist/components/top-prospects/index.d.ts",
+      "import": "./dist/components/top-prospects/index.js",
+      "default": "./dist/components/top-prospects/index.js"
     }
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build-storybook": "storybook build",
+    "build:docs": "docusaurus build website",
+    "build:storybook": "NODE_OPTIONS=--disable-warning=DEP0205 storybook build",
     "build:watch": "tsc --watch",
     "check:component-files": "node scripts/check-component-files.mjs",
     "check:contract": "node --import ./scripts/register.mjs ./scripts/check-component-contract.ts",
+    "check:cvd": "node scripts/check-cvd.mjs",
     "check:design": "node --import ./scripts/register.mjs ./scripts/check-design.ts",
     "check:suppressions": "node scripts/check-suppressions.mjs",
+    "dev:docs": "docusaurus start website",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm run lint:src && pnpm run lint:e2e && pnpm run lint:scripts && pnpm run lint:configs",
-    "lint:configs": "eslint . --ext .js,.mjs,.ts,.tsx --max-warnings 0 --report-unused-disable-directives --ignore-pattern 'src/**' --ignore-pattern 'e2e/**' --ignore-pattern 'scripts/**' --ignore-pattern 'dist/**' --ignore-pattern 'storybook-static/**' --ignore-pattern 'coverage/**' --ignore-pattern 'playwright-report/**' --ignore-pattern 'test-results/**' --ignore-pattern 'node_modules/**' --ignore-pattern '.storybook/**' --ignore-pattern '*.tsbuildinfo'",
+    "lint:configs": "eslint . --max-warnings 0 --report-unused-disable-directives --ignore-pattern 'src/**' --ignore-pattern 'e2e/**' --ignore-pattern 'scripts/**' --ignore-pattern 'dist/**' --ignore-pattern 'storybook-static/**' --ignore-pattern 'coverage/**' --ignore-pattern 'playwright-report/**' --ignore-pattern 'test-results/**' --ignore-pattern 'node_modules/**' --ignore-pattern '.storybook/**' --ignore-pattern '*.tsbuildinfo'",
     "lint:e2e": "eslint e2e --ext .ts,.tsx --max-warnings 0 --report-unused-disable-directives",
     "lint:fix": "eslint src --ext .ts,.tsx --fix && eslint e2e --ext .ts,.tsx --fix && eslint scripts --ext .ts,.tsx,.mjs --fix",
     "lint:scripts": "eslint scripts --ext .ts,.tsx,.mjs --max-warnings 0 --report-unused-disable-directives",
     "lint:src": "eslint src --ext .ts,.tsx --max-warnings 0 --report-unused-disable-directives",
     "prepublishOnly": "pnpm run quality:verify && pnpm run check:component-files && pnpm run check:contract && pnpm run check:suppressions && pnpm run test:docs-contract && pnpm run build && pnpm run test:consumer",
     "quality:verify": "pnpm run typecheck && pnpm run lint && pnpm run check:design && pnpm run test",
-    "storybook": "lsof -ti:6006 | xargs -r kill -9 && storybook dev -p 6006",
-    "storybook:static": "storybook build --output-dir storybook-static",
+    "serve:docs": "docusaurus serve website",
+    "storybook": "NODE_OPTIONS=--disable-warning=DEP0205 storybook dev -p 6006 --no-open",
     "test": "vitest run --project=unit --project=integration",
     "test:consumer": "node scripts/test-package-consumer.mjs",
     "test:coverage": "vitest run --project=unit --project=integration --coverage",
     "test:docs-contract": "node --test scripts/package-docs.test.mjs",
-    "test:static": "pnpm run typecheck && pnpm run lint && pnpm run check:component-files && pnpm run check:contract && pnpm run check:suppressions && pnpm run test:docs-contract",
-    "test:storybook": "vitest run --project=storybook",
+    "test:static": "pnpm run typecheck && pnpm run lint && pnpm run check:component-files && pnpm run check:contract && pnpm run check:cvd && node --test scripts/check-cvd.test.mjs && pnpm run check:suppressions && pnpm run test:docs-contract",
+    "test:storybook": "NODE_OPTIONS=--disable-warning=DEP0205 vitest run --project=storybook",
     "test:ui": "vitest --ui",
     "test:visual": "playwright test",
     "test:watch": "vitest",
@@ -186,55 +412,60 @@
     "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "@playwright/test": "^1.49.1",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@eslint/js": "^9.13.0",
+    "@playwright/test": "^1.65.0",
     "@radix-ui/react-slot": "^1.5.0",
-    "@storybook/addon-a11y": "8.6.19",
-    "@storybook/addon-docs": "^8.6.19",
-    "@storybook/addon-essentials": "^8.6.19",
-    "@storybook/addon-links": "^8.6.19",
-    "@storybook/blocks": "^8.6.19",
-    "@storybook/experimental-addon-test": "8.6.19",
-    "@storybook/react": "^8.6.19",
-    "@storybook/react-vite": "^8.6.19",
-    "@storybook/test": "^8.6.19",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/addon-links": "10.6.9",
+    "@storybook/addon-vitest": "10.6.9",
+    "@storybook/react": "10.6.9",
+    "@storybook/react-vite": "10.6.9",
     "@tailwindcss/vite": "^4.0.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
-    "@types/node": "^22.10.0",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/browser": "2.1.9",
-    "@vitest/coverage-v8": "^2.1.8",
+    "@vitest/browser": "4.1.12",
+    "@vitest/browser-playwright": "4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
     "@vitest/eslint-plugin": "^1.1.20",
-    "@vitest/runner": "2.1.9",
-    "@vitest/ui": "2.1.9",
-    "eslint": "^9.17.0",
-    "eslint-config-prettier": "^10.0.1",
+    "@vitest/runner": "4.1.12",
+    "@vitest/ui": "4.1.12",
+    "eslint": "^9.13.0",
+    "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-playwright": "^2.1.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.0.0",
-    "eslint-plugin-storybook": "^10.6.6",
-    "eslint-plugin-testing-library": "^7.1.0",
-    "glob": "^11.0.0",
+    "eslint-plugin-storybook": "10.6.9",
+    "eslint-plugin-testing-library": "^7.16.2",
+    "glob": "^13.0.7",
     "jsdom": "^26.0.0",
-    "playwright": "^1.49.1",
-    "prettier": "^3.4.1",
-    "storybook": "^8.6.19",
+    "playwright": "^1.65.0",
+    "prettier": "^3.9.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.9",
     "tsx": "^4.19.1",
     "typescript": "^5.7.2",
-    "typescript-eslint": "^8.18.0",
-    "vite": "^5.4.11",
-    "vitest": "^2.1.8"
+    "typescript-eslint": "^8.72.1",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
   },
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@9.12.0",
+  "packageManager": "pnpm@12.23.0",
   "publishConfig": {
     "access": "restricted",
     "registry": "https://npm.pkg.github.com"

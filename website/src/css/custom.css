@@ -1,0 +1,58 @@
+@import '../../../src/styles/tokens.css';
+
+:root {
+  --ifm-color-primary: var(--btc-color-coral-600);
+  --ifm-color-primary-dark: var(--btc-color-coral-700);
+  --ifm-color-primary-darker: var(--btc-color-coral-800);
+  --ifm-color-primary-darkest: var(--btc-color-coral-900);
+  --ifm-color-primary-light: var(--btc-color-coral-500);
+  --ifm-color-primary-lighter: var(--btc-color-coral-400);
+  --ifm-color-primary-lightest: var(--btc-color-coral-300);
+  --ifm-font-family-base: var(--btc-font-sans);
+  --ifm-font-family-monospace: var(--btc-font-mono);
+  --ifm-background-color: var(--btc-bg-app);
+  --ifm-font-color-base: var(--btc-text-primary);
+  --ifm-link-color: var(--btc-action-primary);
+  --ifm-code-background: var(--btc-bg-surface);
+  --ifm-code-color: var(--btc-text-primary);
+  --ifm-navbar-background-color: var(--btc-bg-surface);
+  --ifm-footer-background-color: var(--btc-color-forest-950);
+}
+
+[data-theme='dark'] {
+  --ifm-background-color: var(--btc-bg-app);
+  --ifm-font-color-base: var(--btc-text-primary);
+  --ifm-navbar-background-color: var(--btc-bg-surface);
+  --ifm-code-background: var(--btc-bg-raised);
+}
+
+.navbar__title {
+  font-weight: var(--btc-font-weight-semibold);
+  letter-spacing: var(--btc-tracking-tight);
+}
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    var(--btc-color-forest-950) 0%,
+    var(--btc-color-forest-800) 55%,
+    var(--btc-color-forest-700) 100%
+  );
+  color: var(--btc-color-canvas-50);
+}
+
+.hero__title {
+  font-size: var(--btc-text-h1-size);
+  line-height: var(--btc-text-h1-leading);
+  font-weight: var(--btc-text-h1-weight);
+  letter-spacing: var(--btc-text-h1-tracking);
+}
+
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+}
+
+.theme-doc-markdown code {
+  border-radius: var(--btc-radius-sm);
+}

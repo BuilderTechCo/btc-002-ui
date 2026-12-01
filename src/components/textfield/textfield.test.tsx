@@ -1,212 +1,234 @@
-import { describe, expect, vi, test } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { TextField } from "./textfield";
+import { describe, expect, test, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import TextField from './textfield';
+import type { TextFieldProps } from './textfield.types';
 
-describe("textField", () => {
-  test("renders with default props", () => {
-    render(<TextField placeholder="Enter text" />);
-    const input = screen.getByPlaceholderText("Enter text");
+const appearances = ['default', 'filled', 'outline'] as const;
+const sizes = ['sm', 'md', 'lg'] as const;
+
+describe('textField', () => {
+  test('renderiza con props por defecto', () => {
+    render(<TextField placeholder='Escribe texto' />);
+    const input = screen.getByPlaceholderText('Escribe texto');
     expect(input).toBeInTheDocument();
     expect(input).not.toBeDisabled();
   });
 
-  test("renders with label", () => {
-    render(<TextField label="Email" placeholder="Enter email" />);
-    expect(screen.getByLabelText("Email")).toBeInTheDocument();
-    expect(screen.getByText("Email")).toBeInTheDocument();
-  });
-
-  test("applies variant classes", () => {
-    // TextField is forwardRef, use typeof to access props type
-    type TextFieldProps = React.ComponentProps<typeof TextField>;
-    const variants: TextFieldProps["variant"][] = [
-      "default",
-      "filled",
-      "outline",
-    ];
-
-    variants.forEach((variant) => {
+  describe.each(appearances)('appearance=%s', (appearance) => {
+    test('aplica las clases de la apariencia', () => {
       const { unmount } = render(
-        <TextField variant={variant} key={variant} placeholder={variant} />,
+        <TextField appearance={appearance} placeholder='Campo' />,
       );
-      expect(
-        screen.getByPlaceholderText(variant as string),
-      ).toBeInTheDocument();
+      const input = screen.getByPlaceholderText('Campo');
+      if (appearance === 'default')
+        expect(input).toHaveClass(
+          'bg-btc-surface',
+          'border-btc-border-default',
+        );
+      if (appearance === 'filled')
+        expect(input).toHaveClass('bg-btc-raised', 'border-transparent');
+      if (appearance === 'outline')
+        expect(input).toHaveClass('bg-transparent', 'border-btc-border-strong');
       unmount();
     });
   });
 
-  test("applies size classes", () => {
-    type TextFieldProps = React.ComponentProps<typeof TextField>;
-    const sizes: TextFieldProps["size"][] = ["sm", "md", "lg"];
-
-    sizes.forEach((size) => {
-      const { unmount } = render(
-        <TextField size={size} key={size} placeholder={size} />,
+  describe.each(sizes)('size=%s', (size) => {
+    test('aplica la altura del tamaño', () => {
+      const { unmount } = render(<TextField size={size} placeholder='Campo' />);
+      expect(screen.getByPlaceholderText('Campo')).toHaveClass(
+        `h-btc-btn-${size}`,
       );
-      expect(screen.getByPlaceholderText(size as string)).toBeInTheDocument();
       unmount();
     });
   });
 
-  test("shows error state with errorMessage", () => {
+  test('renderiza el label y lo asocia al input', () => {
+    render(<TextField label='Correo' placeholder='tu@empresa.com' />);
+    expect(screen.getByLabelText('Correo')).toBeInTheDocument();
+    expect(screen.getByText('Correo')).toBeInTheDocument();
+  });
+
+  test('invalid: aria-invalid, borde de error y mensaje con role alert', () => {
     render(
-      <TextField error errorMessage="Invalid email" placeholder="Email" />,
+      <TextField invalid errorMessage='Correo inválido' placeholder='Correo' />,
     );
-    const input = screen.getByPlaceholderText("Email");
-    expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByRole("alert")).toHaveTextContent("Invalid email");
-    expect(input).toHaveClass("border-btc-error");
+    const input = screen.getByPlaceholderText('Correo');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveClass('border-btc-error');
+    expect(screen.getByRole('alert')).toHaveTextContent('Correo inválido');
   });
 
-  test("shows helpText when not in error", () => {
-    render(<TextField helpText="Enter your email" placeholder="Email" />);
-    expect(screen.getByText("Enter your email")).toBeInTheDocument();
+  test('muestra helpText cuando no es inválido', () => {
+    render(<TextField helpText='Usa tu correo corporativo' placeholder='x' />);
+    expect(screen.getByText('Usa tu correo corporativo')).toBeInTheDocument();
   });
 
-  test("does not show helpText when in error", () => {
-    render(
-      <TextField
-        error
-        errorMessage="Error"
-        helpText="Help"
-        placeholder="Email"
-      />,
-    );
-    expect(screen.queryByText("Help")).not.toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("Error");
-  });
-
-  test("renders leftIcon when provided", () => {
+  test('oculta helpText cuando es inválido', () => {
     render(
       <TextField
-        leftIcon="search"
-        leftIconCategory="nav"
-        placeholder="Search"
+        invalid
+        errorMessage='Error'
+        helpText='Ayuda'
+        placeholder='x'
       />,
     );
-    expect(screen.getByPlaceholderText("Search")).toBeInTheDocument();
-    // leftIcon is rendered as SVG, verified by component rendering without error
+    expect(screen.queryByText('Ayuda')).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Error');
   });
 
-  test("renders clearable button when clearable and has value", () => {
-    render(<TextField clearable defaultValue="test" placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toHaveValue("test");
-
-    // Clear button uses close icon from action category
-    const clearButton = screen.getByRole("button", { name: /limpiar/i });
-    expect(clearButton).toBeInTheDocument();
-
-    // Click clear - note: with defaultValue the value won't change in jsdom
-    // This test verifies the clear button is rendered
-    expect(clearButton).toBeInTheDocument();
+  test('asocia el mensaje de error con aria-describedby', () => {
+    render(<TextField invalid errorMessage='Error msg' placeholder='Campo' />);
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toHaveAttribute('aria-describedby');
+    expect(input.getAttribute('aria-describedby')).toContain('error');
   });
 
-  test("shows password toggle when showPasswordToggle and type=password", () => {
+  test('asocia la ayuda con aria-describedby cuando no hay error', () => {
+    render(<TextField helpText='Ayuda msg' placeholder='Campo' />);
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toHaveAttribute('aria-describedby');
+    expect(input.getAttribute('aria-describedby')).toContain('help');
+  });
+
+  test('iconStart renderiza el icono inicial con aria-hidden', () => {
     render(
-      <TextField type="password" showPasswordToggle placeholder="Password" />,
+      <TextField
+        iconStart='search'
+        iconStartCategory='nav'
+        placeholder='Buscar'
+      />,
     );
-    const input = screen.getByPlaceholderText("Password");
-    expect(input).toHaveAttribute("type", "password");
+    expect(screen.getByPlaceholderText('Buscar')).toBeInTheDocument();
+  });
 
-    const toggleButton = screen.getByRole("button", {
-      name: /mostrar contraseña/i,
-    });
-    expect(toggleButton).toBeInTheDocument();
+  test('iconEnd renderiza el icono final cuando no hay botón de sufijo', () => {
+    render(<TextField iconEnd='chevron-down' placeholder='Campo' />);
+    expect(screen.getByPlaceholderText('Campo')).toBeInTheDocument();
+  });
 
-    fireEvent.click(toggleButton);
-    expect(screen.getByPlaceholderText("Password")).toHaveAttribute(
-      "type",
-      "text",
+  test('clearable: muestra el botón de limpiar cuando hay valor', () => {
+    render(
+      <TextField clearable defaultValue='contenido' placeholder='Campo' />,
     );
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toHaveValue('contenido');
     expect(
-      screen.getByRole("button", { name: /ocultar contraseña/i }),
+      screen.getByRole('button', { name: /limpiar/i }),
     ).toBeInTheDocument();
   });
 
-  test("disables input when disabled prop", () => {
-    render(<TextField disabled placeholder="Disabled" />);
-    const input = screen.getByPlaceholderText("Disabled");
-    expect(input).toBeDisabled();
-    expect(input).toHaveAttribute("disabled", "");
-  });
-
-  test("sets readonly when readOnly prop", () => {
-    render(<TextField readOnly defaultValue="Readonly" placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toHaveAttribute("readonly", "");
-    expect(input).toHaveAttribute("aria-readonly", "true");
-  });
-
-  test("calls onChange with value and event", () => {
-    const handleChange = vi.fn();
-    render(<TextField onChange={handleChange} placeholder="Test" />);
-
-    fireEvent.change(screen.getByPlaceholderText("Test"), {
-      target: { value: "hello" },
-    });
-    expect(handleChange).toHaveBeenCalledWith("hello", expect.any(Object));
-  });
-
-  test("forwards ref to underlying input element", () => {
-    const ref = vi.fn();
-    render(<TextField ref={ref} placeholder="Test" />);
-    // Component uses forwardRef - ref may be called with the input element
-    expect(typeof ref).toBe("function");
-  });
-
-  test("applies required attribute and shows asterisk in label", () => {
-    render(<TextField label="Required" required placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toBeRequired();
-    expect(screen.getByText("*")).toBeInTheDocument();
-  });
-
-  test("renders rightIcon when provided", () => {
+  test('clearable: al limpiar llama onChange con cadena vacía', async () => {
+    const onChange = vi.fn();
     render(
       <TextField
-        rightIcon="chevronDown"
-        rightIconCategory="nav"
-        placeholder="Select"
+        clearable
+        defaultValue='contenido'
+        onChange={onChange}
+        placeholder='Campo'
       />,
     );
-    expect(screen.getByPlaceholderText("Select")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /limpiar/i }));
+    expect(onChange).toHaveBeenCalledWith('', expect.anything());
   });
 
-  test("applies custom className", () => {
-    render(<TextField className="custom-class" placeholder="Test" />);
-    // className prop is accepted but not currently applied to wrapper
-    // This test verifies the prop is accepted without error
-    expect(screen.getByPlaceholderText("Test")).toBeInTheDocument();
+  test('showPasswordToggle con type=password alterna la visibilidad', async () => {
+    render(
+      <TextField type='password' showPasswordToggle placeholder='Clave' />,
+    );
+    const input = screen.getByPlaceholderText('Clave');
+    expect(input).toHaveAttribute('type', 'password');
+
+    await userEvent.click(
+      screen.getByRole('button', { name: /mostrar contraseña/i }),
+    );
+    expect(screen.getByPlaceholderText('Clave')).toHaveAttribute(
+      'type',
+      'text',
+    );
+    expect(
+      screen.getByRole('button', { name: /ocultar contraseña/i }),
+    ).toBeInTheDocument();
   });
 
-  test("sets correct id when provided", () => {
-    render(<TextField id="custom-id" placeholder="Test" />);
-    expect(screen.getByPlaceholderText("Test")).toHaveAttribute(
-      "id",
-      "custom-id",
+  test('deshabilitado: input deshabilitado sin botón de limpiar', () => {
+    render(
+      <TextField disabled clearable defaultValue='valor' placeholder='Campo' />,
+    );
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toBeDisabled();
+    expect(input).toHaveAttribute('disabled', '');
+    expect(
+      screen.queryByRole('button', { name: /limpiar/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  test('readOnly: atributo readonly y aria-readonly', () => {
+    render(
+      <TextField readOnly defaultValue='Solo lectura' placeholder='Campo' />,
+    );
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toHaveAttribute('readonly', '');
+    expect(input).toHaveAttribute('aria-readonly', 'true');
+  });
+
+  test('required: atributo required y asterisco en el label', () => {
+    render(<TextField label='Requerido' required placeholder='Campo' />);
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toBeRequired();
+    expect(screen.getByText('*')).toBeInTheDocument();
+  });
+
+  test('onChange recibe el valor como primer argumento', () => {
+    const onChange = vi.fn();
+    render(<TextField onChange={onChange} placeholder='Campo' />);
+
+    fireEvent.change(screen.getByPlaceholderText('Campo'), {
+      target: { value: 'hola' },
+    });
+    expect(onChange).toHaveBeenCalledWith('hola', expect.anything());
+  });
+
+  test('forwardRef: expone la ref al elemento input', () => {
+    const ref = vi.fn();
+    render(<TextField ref={ref} placeholder='Campo' />);
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLInputElement));
+  });
+
+  test('usa el id proporcionado', () => {
+    render(<TextField id='custom-id' placeholder='Campo' />);
+    expect(screen.getByPlaceholderText('Campo')).toHaveAttribute(
+      'id',
+      'custom-id',
     );
   });
 
-  test("generates id when not provided", () => {
-    render(<TextField placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toHaveAttribute("id");
-    expect(input.id).toMatch(/^:/); // React 18+ useId generates : prefix
+  test('genera un id estable cuando no se proporciona', () => {
+    render(<TextField placeholder='Campo' />);
+    const input = screen.getByPlaceholderText('Campo');
+    expect(input).toHaveAttribute('id');
+    expect(input.id.length).toBeGreaterThan(0);
   });
 
-  test("associates error message with aria-describedby", () => {
-    render(<TextField error errorMessage="Error msg" placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toHaveAttribute("aria-describedby");
-    expect(input.getAttribute("aria-describedby")!).toContain("error");
+  test('aplica la clase adicional al contenedor y no al input', () => {
+    render(<TextField className='custom-class' placeholder='Campo' />);
+    // La clase va al wrapper: el input no debe heredarla
+    expect(screen.getByPlaceholderText('Campo')).not.toHaveClass(
+      'custom-class',
+    );
   });
 
-  test("associates help text with aria-describedby when no error", () => {
-    render(<TextField helpText="Help msg" placeholder="Test" />);
-    const input = screen.getByPlaceholderText("Test");
-    expect(input).toHaveAttribute("aria-describedby");
-    expect(input.getAttribute("aria-describedby")!).toContain("help");
+  test('acepta props nativas del input', () => {
+    const props: TextFieldProps = { autoComplete: 'email', inputMode: 'email' };
+    render(<TextField {...props} placeholder='Campo' />);
+    expect(screen.getByPlaceholderText('Campo')).toHaveAttribute(
+      'autocomplete',
+      'email',
+    );
+    expect(screen.getByPlaceholderText('Campo')).toHaveAttribute(
+      'inputmode',
+      'email',
+    );
   });
 });

@@ -1,4 +1,4 @@
-import { createRequire } from "node:module";
+import { createRequire } from 'node:module';
 import {
   existsSync,
   mkdirSync,
@@ -8,62 +8,62 @@ import {
   rmSync,
   symlinkSync,
   writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import tailwindcss from "@tailwindcss/vite";
-import { build } from "vite";
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import tailwindcss from '@tailwindcss/vite';
+import { build } from 'vite';
 
-const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(
-  readFileSync(join(packageRoot, "package.json"), "utf8"),
+  readFileSync(join(packageRoot, 'package.json'), 'utf8'),
 );
-const packageDist = join(packageRoot, "dist");
+const packageDist = join(packageRoot, 'dist');
 
-if (!existsSync(join(packageDist, "index.js"))) {
-  throw new Error("Run `pnpm build` before testing package consumption.");
+if (!existsSync(join(packageDist, 'index.js'))) {
+  throw new Error('Run `pnpm build` before testing package consumption.');
 }
 
 const javascriptExports = Object.entries(packageJson.exports)
   .filter(
     ([name, value]) =>
-      name !== "./lib/fonts" &&
-      typeof value === "object" &&
-      typeof value.import === "string",
+      name !== './lib/fonts' &&
+      typeof value === 'object' &&
+      typeof value.import === 'string',
   )
   .map(([name]) =>
-    name === "." ? "@buildertechco/ui" : `@buildertechco/ui/${name.slice(2)}`,
+    name === '.' ? '@buildertechco/ui' : `@buildertechco/ui/${name.slice(2)}`,
   );
 
-const consumerRoot = mkdtempSync(join(tmpdir(), "buildertech-ui-consumer-"));
+const consumerRoot = mkdtempSync(join(tmpdir(), 'buildertech-ui-consumer-'));
 
 function readCssFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) return readCssFiles(path);
-    return entry.isFile() && entry.name.endsWith(".css")
-      ? [readFileSync(path, "utf8")]
+    return entry.isFile() && entry.name.endsWith('.css')
+      ? [readFileSync(path, 'utf8')]
       : [];
   });
 }
 
 try {
-  const consumerNodeModules = join(consumerRoot, "node_modules");
-  const scopedPackageDirectory = join(consumerNodeModules, "@buildertechco");
+  const consumerNodeModules = join(consumerRoot, 'node_modules');
+  const scopedPackageDirectory = join(consumerNodeModules, '@buildertechco');
   const tailwindcssRequire = createRequire(
-    import.meta.resolve("@tailwindcss/vite"),
+    import.meta.resolve('@tailwindcss/vite'),
   );
   const tailwindcssPackageDirectory = dirname(
-    tailwindcssRequire.resolve("tailwindcss/package.json"),
+    tailwindcssRequire.resolve('tailwindcss/package.json'),
   );
-  const packageLinkType = process.platform === "win32" ? "junction" : "dir";
+  const packageLinkType = process.platform === 'win32' ? 'junction' : 'dir';
 
   mkdirSync(scopedPackageDirectory, { recursive: true });
-  symlinkSync(packageRoot, join(scopedPackageDirectory, "ui"), packageLinkType);
+  symlinkSync(packageRoot, join(scopedPackageDirectory, 'ui'), packageLinkType);
   symlinkSync(
     tailwindcssPackageDirectory,
-    join(consumerNodeModules, "tailwindcss"),
+    join(consumerNodeModules, 'tailwindcss'),
     packageLinkType,
   );
 
@@ -72,27 +72,27 @@ try {
       (specifier, index) =>
         `import * as export${index} from ${JSON.stringify(specifier)};`,
     )
-    .join("\n");
+    .join('\n');
   const referencedExports = javascriptExports
     .map((_, index) => `export${index}`)
-    .join(", ");
+    .join(', ');
 
   writeFileSync(
-    join(consumerRoot, "entry.js"),
+    join(consumerRoot, 'entry.js'),
     `${importStatements}\nimport './styles.css';\nconsole.log(${referencedExports});\n`,
   );
   writeFileSync(
-    join(consumerRoot, "styles.css"),
+    join(consumerRoot, 'styles.css'),
     '@import "tailwindcss";\n' +
       '@import "@buildertechco/ui/styles/globals.css";\n' +
       '@import "@buildertechco/ui/styles/tokens.css";\n' +
       '@source "./node_modules/@buildertechco/ui/dist";\n',
   );
 
-  const outputDirectory = join(consumerRoot, "dist");
+  const outputDirectory = join(consumerRoot, 'dist');
   await build({
     configFile: false,
-    logLevel: "error",
+    logLevel: 'error',
     plugins: [tailwindcss()],
     resolve: { preserveSymlinks: true },
     root: consumerRoot,
@@ -100,10 +100,10 @@ try {
       outDir: outputDirectory,
       emptyOutDir: true,
       rollupOptions: {
-        input: join(consumerRoot, "entry.js"),
-        external: ["react", "react-dom", "react/jsx-runtime"],
+        input: join(consumerRoot, 'entry.js'),
+        external: ['react', 'react-dom', 'react/jsx-runtime'],
         onwarn(warning, defaultHandler) {
-          if (warning.code !== "MODULE_LEVEL_DIRECTIVE")
+          if (warning.code !== 'MODULE_LEVEL_DIRECTIVE')
             defaultHandler(warning);
         },
       },
@@ -111,9 +111,9 @@ try {
   });
 
   if (
-    !readCssFiles(outputDirectory).some((css) => css.includes("--btc-bg-app"))
+    !readCssFiles(outputDirectory).some((css) => css.includes('--btc-bg-app'))
   ) {
-    throw new Error("The consumer build did not emit the package CSS.");
+    throw new Error('The consumer build did not emit the package CSS.');
   }
 
   process.stdout.write(

@@ -1,46 +1,53 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuLabel,
-} from "./dropdown-menu";
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
+import DropdownMenu from './dropdown-menu';
+import type {
+  DropdownMenuPlacement,
+  DropdownMenuProps,
+  DropdownMenuSide,
+} from './dropdown-menu.types';
 
-const meta: Meta<typeof DropdownMenu> = {
-  title: "Components/DropdownMenu",
+const meta: Meta<DropdownMenuProps> = {
+  title: 'Components/DropdownMenu',
   component: DropdownMenu,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
+    children: {
+      control: 'text',
+      description: 'Contenido: Trigger + Content',
+      table: { category: 'Contenido' },
+    },
     modal: {
-      control: "boolean",
-      description: "Modal mode (close on outside click)",
+      control: 'boolean',
+      description: 'Modo modal (reserva de API; sin efecto hoy)',
+      table: { category: 'Estado' },
+    },
+    onOpenChange: {
+      action: 'openChange',
+      description: 'Callback al abrir/cerrar el menú',
+      table: { category: 'Eventos' },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof DropdownMenu>;
+type Story = StoryObj<DropdownMenuProps>;
 
 export const Default: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Open menu">
+      <DropdownMenu.Trigger aria-label='Open menu'>
         Open Menu
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem>Profile</DropdownMenuItem>
-        <DropdownMenuItem>Settings</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Logout</DropdownMenuItem>
-      </DropdownMenuContent>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item>Profile</DropdownMenu.Item>
+        <DropdownMenu.Item>Settings</DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item>Logout</DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu>
   ),
 };
@@ -48,24 +55,24 @@ export const Default: Story = {
 export const WithIcons: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="User menu">
+      <DropdownMenu.Trigger aria-label='User menu'>
         User Menu
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem icon="user" iconCategory="nav">
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item icon='user' iconCategory='nav'>
           Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem icon="settings" iconCategory="nav">
+        </DropdownMenu.Item>
+        <DropdownMenu.Item icon='settings' iconCategory='nav'>
           Settings
-        </DropdownMenuItem>
-        <DropdownMenuItem icon="bell" iconCategory="action">
+        </DropdownMenu.Item>
+        <DropdownMenu.Item icon='bell' iconCategory='action'>
           Notifications
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem icon="logOut" iconCategory="nav">
+        </DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item icon='logOut' iconCategory='nav'>
           Logout
-        </DropdownMenuItem>
-      </DropdownMenuContent>
+        </DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu>
   ),
 };
@@ -77,66 +84,66 @@ export const WithCheckboxes: Story = {
       pending: true,
       archived: false,
     });
-    const [sort, setSort] = useState("name");
+    const [sort, setSort] = useState('name');
 
     return (
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="Filter options">
+        <DropdownMenu.Trigger aria-label='Filter options'>
           Filter Options
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuLabel>Filters</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem
-            value="active"
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Label>Filters</DropdownMenu.Label>
+          <DropdownMenu.CheckboxItem
+            value='active'
             checked={filters.active}
             onCheckedChange={(checked) =>
               setFilters((current) => ({ ...current, active: checked }))
             }
           >
             Active
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem
-            value="pending"
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem
+            value='pending'
             checked={filters.pending}
             onCheckedChange={(checked) =>
               setFilters((current) => ({ ...current, pending: checked }))
             }
           >
             Pending
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem
-            value="archived"
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem
+            value='archived'
             checked={filters.archived}
             onCheckedChange={(checked) =>
               setFilters((current) => ({ ...current, archived: checked }))
             }
           >
             Archived
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuLabel>Sort</DropdownMenuLabel>
-          <DropdownMenuRadioItem
-            value="name"
-            checked={sort === "name"}
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Label>Sort</DropdownMenu.Label>
+          <DropdownMenu.RadioItem
+            value='name'
+            checked={sort === 'name'}
             onCheckedChange={setSort}
           >
             By Name
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem
-            value="date"
-            checked={sort === "date"}
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem
+            value='date'
+            checked={sort === 'date'}
             onCheckedChange={setSort}
           >
             By Date
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem
-            value="status"
-            checked={sort === "status"}
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem
+            value='status'
+            checked={sort === 'status'}
             onCheckedChange={setSort}
           >
             By Status
-          </DropdownMenuRadioItem>
-        </DropdownMenuContent>
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.Content>
       </DropdownMenu>
     );
   },
@@ -145,44 +152,15 @@ export const WithCheckboxes: Story = {
 export const WithShortcuts: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Actions">Actions</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem shortcut="⌘N">New File</DropdownMenuItem>
-        <DropdownMenuItem shortcut="⌘O">Open File</DropdownMenuItem>
-        <DropdownMenuItem shortcut="⌘S">Save</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem shortcut="⌘Z">Undo</DropdownMenuItem>
-        <DropdownMenuItem shortcut="⌘⇧Z">Redo</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  ),
-};
-
-export const AlignEnd: Story = {
-  render: () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Align end">
-        Align End
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem>Option 1</DropdownMenuItem>
-        <DropdownMenuItem>Option 2</DropdownMenuItem>
-        <DropdownMenuItem>Option 3</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  ),
-};
-
-export const SideTop: Story = {
-  render: () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Top menu">
-        Opens Upward
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="top">
-        <DropdownMenuItem>Option 1</DropdownMenuItem>
-        <DropdownMenuItem>Option 2</DropdownMenuItem>
-      </DropdownMenuContent>
+      <DropdownMenu.Trigger aria-label='Actions'>Actions</DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item shortcut='⌘N'>New File</DropdownMenu.Item>
+        <DropdownMenu.Item shortcut='⌘O'>Open File</DropdownMenu.Item>
+        <DropdownMenu.Item shortcut='⌘S'>Save</DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item shortcut='⌘Z'>Undo</DropdownMenu.Item>
+        <DropdownMenu.Item shortcut='⌘⇧Z'>Redo</DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu>
   ),
 };
@@ -190,14 +168,14 @@ export const SideTop: Story = {
 export const WithDisabled: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="With disabled">
+      <DropdownMenu.Trigger aria-label='With disabled'>
         With Disabled
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem>Enabled Item</DropdownMenuItem>
-        <DropdownMenuItem disabled>Disabled Item</DropdownMenuItem>
-        <DropdownMenuItem>Another Enabled</DropdownMenuItem>
-      </DropdownMenuContent>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item>Enabled Item</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Disabled Item</DropdownMenu.Item>
+        <DropdownMenu.Item>Another Enabled</DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu>
   ),
 };
@@ -205,17 +183,181 @@ export const WithDisabled: Story = {
 export const InsetItems: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Inset items">
+      <DropdownMenu.Trigger aria-label='Inset items'>
         Inset Items
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuLabel>Sections</DropdownMenuLabel>
-        <DropdownMenuItem inset>Dashboard</DropdownMenuItem>
-        <DropdownMenuItem inset>Reports</DropdownMenuItem>
-        <DropdownMenuItem inset>Analytics</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Settings</DropdownMenuItem>
-      </DropdownMenuContent>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Label>Sections</DropdownMenu.Label>
+        <DropdownMenu.Item inset>Dashboard</DropdownMenu.Item>
+        <DropdownMenu.Item inset>Reports</DropdownMenu.Item>
+        <DropdownMenu.Item inset>Analytics</DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item>Settings</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+// --- Anclaje: side × placement (glosario: left→start, right→end; align→placement) ---
+
+const sides: DropdownMenuSide[] = ['top', 'bottom', 'start', 'end'];
+const placements: DropdownMenuPlacement[] = ['start', 'center', 'end'];
+
+export const SideTop: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Top menu'>
+        Opens Upward
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content side='top'>
+        <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+export const SideStart: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Side start'>
+        Opens To The Left
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content side='start'>
+        <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+export const SideEnd: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Side end'>
+        Opens To The Right
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content side='end'>
+        <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+export const PlacementEnd: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Placement end'>
+        Placement End
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content placement='end'>
+        <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 3</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+export const PlacementCenter: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Placement center'>
+        Placement Center
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content placement='center'>
+        <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+        <DropdownMenu.Item>Option 3</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+export const AllSides: Story = {
+  render: () => (
+    <div className='flex flex-wrap gap-btc-3'>
+      {sides.map((side) => (
+        <DropdownMenu key={side}>
+          <DropdownMenu.Trigger aria-label={`Side ${side}`}>
+            side={side}
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Content side={side}>
+            <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+            <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      ))}
+    </div>
+  ),
+};
+
+export const AllPlacements: Story = {
+  render: () => (
+    <div className='flex flex-wrap gap-btc-3'>
+      {placements.map((placement) => (
+        <DropdownMenu key={placement}>
+          <DropdownMenu.Trigger aria-label={`Placement ${placement}`}>
+            placement={placement}
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Content placement={placement}>
+            <DropdownMenu.Item>Option 1</DropdownMenu.Item>
+            <DropdownMenu.Item>Option 2</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      ))}
+    </div>
+  ),
+};
+
+// --- Dark Mode ---
+
+export const DarkMode: Story = {
+  decorators: [
+    (Story) => (
+      <div className='p-btc-4 bg-btc-app' data-theme='dark'>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenu.Trigger aria-label='Open menu'>
+        Open Menu
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Label>Cuenta</DropdownMenu.Label>
+        <DropdownMenu.Item icon='user' iconCategory='nav'>
+          Profile
+        </DropdownMenu.Item>
+        <DropdownMenu.Item icon='settings' iconCategory='nav'>
+          Settings
+        </DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item disabled>Logout</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  ),
+};
+
+// --- Playground (controles interactivos) ---
+
+export const Playground: Story = {
+  args: { modal: false },
+  render: (args) => (
+    <DropdownMenu {...args}>
+      <DropdownMenu.Trigger aria-label='Playground menu'>
+        Open Menu
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Item icon='edit' iconCategory='action'>
+          Edit
+        </DropdownMenu.Item>
+        <DropdownMenu.Item shortcut='⌘D'>Duplicate</DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item disabled>Delete</DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu>
   ),
 };

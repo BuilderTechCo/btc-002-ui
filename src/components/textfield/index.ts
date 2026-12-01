@@ -1,8 +1,11 @@
-// @buildertech/ui - TextField Barrel Export
+// @buildertechco/ui - TextField Barrel Export
+// ÚNICA responsabilidad: re-exportar la API pública
 
-export { TextField } from "./textfield";
+export { TextField } from './textfield';
 export type {
-  TextFieldProps,
   TextFieldVariant,
+  TextFieldProps,
+  TextFieldAppearance,
   TextFieldSize,
-} from "./textfield";
+  TextFieldIconCategory,
+} from './textfield.types';
