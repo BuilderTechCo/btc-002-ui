@@ -43,7 +43,7 @@ catalog:
   tailwind-merge: '2.5.4'
 
   # Testing
-  playwright: '1.48.1'
+  playwright: '1.65.1'
   '@playwright/test': '1.48.1'
   tsx: '4.19.1'
 
