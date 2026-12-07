@@ -410,7 +410,7 @@
     "@vitest/mocker": "^5.1.2",
     "clsx": "^2.1.1",
     "lucide-react": "^1.84.0",
-    "tailwind-merge": "^2.5.4"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@docusaurus/core": "3.10.2",
