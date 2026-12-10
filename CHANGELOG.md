@@ -69,6 +69,7 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 - **Vulnerabilidad moderada GHSA-qxr8-q827-836c** (`glob@13`): resuelta forzando `glob@^13.0.0: 14.0.6` y `glob>minimatch: 11.0.1` en overrides.
 - **Aviso DEP0205** acotado a scripts de Storybook (`storybook`, `test:storybook`, `build:storybook`).
+- **Vulnerabilidades transitivas** (CI `security-audit`): overrides en `pnpm-workspace.yaml` para `websocket-driver@0.8.3` (GHSA-v36f-rjg3-3v46 y asociadas, vía Docusaurus/`webpack-dev-server`) y `minimatch@11.0.12` (GHSA-cf2h-pxjq-68xw y GHSA-3924-r96c-gp9w, vía ESLint/`typescript-estree`); `pnpm audit` queda sin vulnerabilidades conocidas.
 - **Visual tests**: puerto 6006 liberado antes de cada ejecución (`pkill -f storybook`); suite estable (712 snapshots).
 
 ### Verificación
