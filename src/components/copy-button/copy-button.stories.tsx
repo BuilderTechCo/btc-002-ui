@@ -32,6 +32,24 @@ const meta: Meta<CopyButtonProps> = {
       description: 'Texto visible tras copiar',
       table: { category: 'Contenido', defaultValue: { summary: '¡Copiado!' } },
     },
+    errorText: {
+      control: 'text',
+      description: 'Texto visible si el portapapeles rechaza la copia',
+      table: {
+        category: 'Contenido',
+        defaultValue: { summary: '¡Error al copiar!' },
+      },
+    },
+    errorIcon: {
+      control: 'text',
+      description: 'Icono de error (nombre del icono)',
+      table: { category: 'Iconos', defaultValue: { summary: 'close' } },
+    },
+    errorDuration: {
+      control: 'number',
+      description: 'Duración del feedback de error en ms',
+      table: { category: 'Estado', defaultValue: { summary: '3000' } },
+    },
     emphasis: {
       control: 'select',
       options: ['strong', 'outline', 'quiet'],
@@ -67,6 +85,11 @@ const meta: Meta<CopyButtonProps> = {
     onCopy: {
       action: 'copy',
       description: 'Callback con el resultado de la copia',
+      table: { category: 'Eventos' },
+    },
+    onError: {
+      action: 'error',
+      description: 'Callback cuando el portapapeles rechaza la copia',
       table: { category: 'Eventos' },
     },
   },

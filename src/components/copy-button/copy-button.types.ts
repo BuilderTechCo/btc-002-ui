@@ -16,7 +16,7 @@ export type CopyButtonSize = Size3;
 
 export interface CopyButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  'onClick' | 'onCopy' | 'aria-label'
+  'onClick' | 'onCopy' | 'onError' | 'aria-label'
 > {
   /** Texto a copiar al portapapeles */
   text: string;
@@ -36,6 +36,15 @@ export interface CopyButtonProps extends Omit<
   /** Duración del feedback de éxito en ms — default 2000 */
   feedbackDuration?: number;
 
+  /** Texto visible cuando la copia falla — default "¡Error al copiar!" */
+  errorText?: string;
+
+  /** Icono de error (nombre del icono) — default "close" */
+  errorIcon?: string;
+
+  /** Duración del feedback de error en ms — default 3000 */
+  errorDuration?: number;
+
   /** Peso visual (glosario; default "quiet" — antiguo variant="ghost") */
   emphasis?: CopyButtonEmphasis;
 
@@ -44,4 +53,7 @@ export interface CopyButtonProps extends Omit<
 
   /** Callback al intentar copiar: recibe el resultado (se conserva `onCopy`) */
   onCopy?: (success: boolean) => void;
+
+  /** Callback cuando el portapapeles rechaza la copia (además del feedback visual) */
+  onError?: (error: Error) => void;
 }
