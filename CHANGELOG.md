@@ -7,6 +7,26 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.2] — Borrador (sin publicar)
+
+> `0.5.1` → `0.5.2` (**patch**, según `docs/gobernanza/versionado.md`): validación de seguridad de dependencias (issue #52). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.
+
+### Corregido
+
+- **Vulnerabilidades `css-what`**: override fijado a `css-what@8.1.0` en `pnpm-workspace.yaml` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y tercera asociada vía Docusaurus/webpack, solo devDependencies). `pnpm audit` queda sin vulnerabilidades conocidas; verificado con `build:docs` y `build:storybook` completos.
+
+### Cambiado
+
+- **Dependabot validado PR a PR** (#39-#48) aplicando las versiones estables sin reporte de vulnerabilidades: `vite 8.4.1`, `prettier 3.10.2`, `playwright/@playwright/test 1.65.2` (Chromium 1255), `@vitejs/plugin-react 6.3.1`, `@testing-library/user-event 14.6.14`, `lucide-react 1.87.0` (fijada exacta; el rango `^` resolvía 1.89.0), `tailwind-merge 3.7.3` (mayor; `extendTailwindMerge` tipado sin cambios de uso, verificado con unit + visual afectados) y `@testing-library/jest-dom 8.0.0` (mayor; exige Vitest ≥5, ya vigente). `eslint-plugin-storybook 11.0.2` (fijada exacta; el rango `^` resolvía 11.0.3) validado solo (peer `eslint>=8`; el core Storybook 11 queda fuera de alcance) y `next` sin cambio de manifiesto (peer `>=14` ya cubre 16.5.0; validado por consumer smoke).
+- **Referencias de versión** actualizadas a `0.5.2` en `package.json`, `README.md` y `pnpm-workspace.yaml` (catalog/overrides).
+
+### Verificación
+
+- `pnpm audit` sin vulnerabilidades; `pnpm install --frozen-lockfile` consistente.
+- `quality:verify` (939 tests), `test:static` (7/7 + CVD), `test:coverage` (90.67% líneas), `test:consumer` (69 exports JS + 2 CSS), `build`, `build:storybook` (0 avisos de directiva), `test:storybook` (735) y `build:docs` — todo en verde tras el grafo resultante.
+
+---
+
 ## [0.5.1] — Borrador (sin publicar)
 
 > `0.5.0` → `0.5.1` (**patch**, según `docs/gobernanza/versionado.md`): documentación de arquitectura (issue #17). Sin cambios de API, componentes ni dependencias. Esta versión **no está publicada**.
