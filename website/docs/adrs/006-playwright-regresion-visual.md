@@ -31,7 +31,7 @@ Los tests de contrato y de integración validan clases, comportamiento y accesib
 
 **Proyectos**: `light-mobile`, `dark-mobile`, `light-tablet`, `dark-tablet`, `light-laptop`, `dark-laptop`, `light-desktop`, `dark-desktop`.
 
-**Baselines locales**: existen **10008 PNGs** en `e2e/visual/snapshots/` en el entorno de trabajo auditado (_regenerados el 2026-11-27 con la paleta 0.4.0 y los 32 componentes nuevos, con aprobación del DS Owner_). No están versionados; `.git/info/exclude` los excluye solo en ese clon. Un checkout limpio no contiene estos baselines y no puede ejecutar la regresión visual de forma reproducible.
+**Baselines locales**: existen **10208 PNGs** en `e2e/visual/snapshots/` en el entorno de trabajo auditado (_regenerados el 2026-11-27 con la paleta 0.4.0 y los 32 componentes nuevos, con aprobación del DS Owner_). No están versionados; `.git/info/exclude` los excluye solo en ese clon. Un checkout limpio no contiene estos baselines y no puede ejecutar la regresión visual de forma reproducible.
 
 **Umbral** (`playwright.config.ts`):
 
@@ -75,7 +75,7 @@ pnpm test:visual --update-snapshots
 - Specs en `e2e/visual/*.visual.spec.ts` (22).
 - Config en `playwright.config.ts` (raíz).
 - `test:visual` ejecuta `playwright test`.
-- **Deuda técnica abierta:** la suite se ejecutó el 2026-11-27 (54 specs, baselines regeneradas con aprobación del DS Owner) sin diferencias de píxeles. Los 10008 snapshots son locales y no están versionados; la reproducibilidad en un checkout limpio sigue pendiente hasta versionar una fuente de baselines para el equipo. La suite sigue fuera de `quality:verify`.
+- **Deuda técnica abierta:** la suite se ejecutó el 2026-11-27 (54 specs, baselines regeneradas con aprobación del DS Owner) sin diferencias de píxeles. Los 10208 snapshots son locales y no están versionados; la reproducibilidad en un checkout limpio sigue pendiente hasta versionar una fuente de baselines para el equipo. La suite sigue fuera de `quality:verify`.
 
 ---
 

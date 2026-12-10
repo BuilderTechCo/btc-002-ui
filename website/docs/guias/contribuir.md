@@ -96,7 +96,7 @@ Atajos:
 pnpm test:visual
 ```
 
-- 8 proyectos (4 viewports × 2 temas), 54 specs y 10008 snapshots locales no versionados. En un checkout limpio faltan los baselines.
+- 8 proyectos (4 viewports × 2 temas), 54 specs y baselines locales no versionadas. En un checkout limpio faltan los baselines. Estrategia y operación completa: [`visual-regression.md`](./visual-regression.md) (ADR-010).
 - El `webServer` arranca Storybook en local si no está corriendo.
 - Los proyectos Playwright establecen el viewport. `testComponent` itera nombres de viewports para los snapshots, pero no llama por sí mismo a `page.setViewportSize`; no interpretar esa iteración como cambio de tamaño dentro de un proyecto.
 - Aunque no forma parte de `quality:verify`, `test:visual` es obligatorio antes de cada commit.

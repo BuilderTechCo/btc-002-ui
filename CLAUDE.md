@@ -13,7 +13,7 @@ Guía de trabajo para agentes y colaboradores del Design System `@buildertechco/
 - **Estructura**: single-package en la raíz del repositorio (`btc-002-ui/`). No hay `packages/ui/`.
 - **Estilo**: Tailwind CSS v4 CSS-first (`@theme inline`) + tokens `btc-*`.
 - **Calidad**: 12 reglas visuales (`check:design`) + guardarraíl anti-lógica-de-negocio, contrato de exports, typecheck estricto, lint, tests unit/integration, Storybook component tests y regresión visual Playwright.
-- **Documentación**: `website/docs/` es el portal publicado (Docusaurus + MDX, 75 páginas); `docs/` se conserva como material de referencia de la migración v1.0.0-draft. Todo cambio de API o de tokens debe actualizar ambos y `CHANGELOG.md`.
+- **Documentación**: `website/docs/` es el portal publicado (Docusaurus + MDX); `docs/` se conserva como material de referencia de la migración v1.0.0-draft. Todo cambio de API o de tokens debe actualizar ambos y `CHANGELOG.md`.
 
 ### Versiones reales
 
@@ -143,7 +143,7 @@ El proyecto `storybook` **no** extiende `vitest.config.ts` para evitar el warnin
 - 8 proyectos: `light-mobile`, `dark-mobile`, `light-tablet`, `dark-tablet`, `light-laptop`, `dark-laptop`, `light-desktop`, `dark-desktop`.
 - Viewports reales: 360×800, 768×1024, 1024×1024, 1440×1024.
 - `webServer` arranca Storybook en local (`reuseExistingServer: true`) y se desactiva en CI.
-- Snapshots en `e2e/visual/snapshots/` (~10k PNGs, ignorados por `.gitignore` por decisión del DS Owner; regenerables con `pnpm test:visual --update-snapshots`).
+- Snapshots en `e2e/visual/snapshots/` (~10k PNGs, ignorados por `.gitignore` por decisión del DS Owner; regenerables con `pnpm test:visual --update-snapshots`). Estrategia completa en ADR-010 y `docs/guias/visual-regression.md`.
 
 ---
 
@@ -181,7 +181,7 @@ pnpm build
 - **Estado verificado (2026-11-30)**: 919 tests unit/integration (68 archivos), 732 tests de Storybook en 64 archivos, 712 snapshots visuales, 0 violaciones `check:design`; cobertura 90.43% líneas / 82.95% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer`, `test:storybook` y `test:visual`.
 - **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
-- No hay CI ni Husky configurados; la validación es local y obligatoria antes del commit/PR. Los comandos completos están en `AGENTS.md`.
+- Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Visual Smoke, Security Audit) y release manual (`release.yml`); sin Husky. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md` y ADR-011. Los comandos completos están en `AGENTS.md`.
 
 ---
 

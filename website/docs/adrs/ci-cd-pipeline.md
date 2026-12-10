@@ -1,0 +1,114 @@
+---
+title: 'ADR-011: Arquitectura del pipeline CI/CD'
+sidebar_label: 'ADR-011: Arquitectura CI/CD'
+---
+
+# ADR-011: Arquitectura del pipeline CI/CD
+
+**Estado**: Aceptado | **Fecha**: 2026-12-10
+
+---
+
+## Contexto
+
+Los gates obligatorios (formato, tipos, lint, diseño, contratos, tests,
+cobertura, consumo, auditoría) se ejecutaban solo en local: no había
+enforcement en PR ni escaneo de dependencias en CI. El pipeline debía
+cubrir lo que ya era obligatorio según `AGENTS.md`/`CLAUDE.md` sin bloquear el trabajo por
+dependencias que no pueden correr en CI (baselines visuales locales,
+ver ADR-010).
+
+## Decisión
+
+**GitHub Actions con cuatro jobs independientes** en
+`.github/workflows/ci.yml` (PRs y pushes a `main`/`develop`), publicación
+manual separada en `.github/workflows/release.yml` y Dependabot semanal.
+
+| Job              | Qué ejecuta                                                                                              | Disparador |
+| :--------------- | :------------------------------------------------------------------------------------------------------- | :--------- |
+| Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`    | PR + push  |
+| Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                            | PR + push  |
+| Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots) | PR + push  |
+| Security Audit   | `pnpm audit --audit-level=high`                                                                          | PR + push  |
+| Publish (manual) | Gates + `pnpm publish` a GitHub Packages (`workflow_dispatch`, sin bump/tag)                             | Manual     |
+
+Principios aplicados:
+
+- **Permisos mínimos**: `contents: read` en CI; `packages: write` solo en el
+  job de publicación.
+- **Concurrencia por rama** (`ci-${{ github.ref }}`, `cancel-in-progress: true`):
+  una corrida nueva cancela la anterior de la misma ref.
+- **Cache de pnpm** (`actions/setup-node` con `cache: pnpm`); instalación
+  siempre con `--frozen-lockfile`.
+- **`check:contract` construye `dist/` internamente** (`build` embebido en el
+  script), así que es autosuficiente tanto suelto como dentro de
+  `test:static`/`prepublishOnly` sin depender del orden del job.
+- **Sin job agregador ni matriz de 11 jobs**: cuatro jobs independientes,
+  cada uno con su propio timeout (10–20 min). La protección de rama
+  (checks obligatorios, aprobaciones) es configuración de GitHub Settings,
+  no versionable en el repositorio.
+- **Sin Husky ni commitlint**: la validación local obligatoria sigue siendo
+  la fuente de verdad pre-commit; CI la refuerza, no la sustituye.
+
+### Seguridad y dependencias
+
+- `pnpm audit --audit-level=high` bloquea el merge ante vulnerabilidades
+  high/critical; las transitivas se parchean con overrides fijados en
+  `pnpm-workspace.yaml` (nunca `latest`).
+- Dependabot (`/.github/dependabot.yml`): semanal, límite de 10 PRs,
+  labels `dependencies`/`automated`, prefijo `chore(deps)`.
+- CodeQL/SAST, SBOM y provenance quedan **fuera de este ADR**: son alcance
+  de la issue de seguridad (#20), no de este pipeline base.
+
+## Alternativas consideradas
+
+### Matriz de 11 jobs + job agregador `ci-gate`
+
+- **Pros**: fallos aislados por gate y `needs` explícitos.
+- **Cons**: once instalaciones de dependencias por run; más superficie de
+  configuración para el mismo resultado.
+- **Por qué no**: cuatro jobs cubren los mismos gates con menos coste; la
+  agregación la hace la protección de rama de GitHub.
+
+### Runner propio o plataforma externa (GitLab, runners self-hosted)
+
+- **Pros**: control del entorno (útil para baselines visuales).
+- **Cons**: mantenimiento de infraestructura ajeno al alcance del DS.
+- **Por qué no**: GitHub-hosted basta para los gates actuales; si se
+  versionan baselines (ADR-010), se reevalúa entonces.
+
+### Husky + commitlint como primer enforcement
+
+- **Pros**: feedback pre-commit inmediato.
+- **Cons**: no sustituye la validación en PR ni el historial de CI.
+- **Por qué no**: se priorizó el enforcement en servidor; los hooks locales
+  quedan como mejora futura (issue #19).
+
+## Consecuencias
+
+### Positivas
+
+- Todo PR ejecuta los gates obligatorios sin depender de la memoria del autor.
+- Historial de CI biseccionable; onboarding: los checks visibles definen qué correr.
+- Seguridad de dependencias bloqueante (`audit --audit-level=high`).
+
+### Negativas
+
+- La regresión visual completa no corre en CI (ADR-010): CI solo hace smoke.
+- Sin job agregador: un job caído obliga a leer los cuatro estados (mitigado
+  por la protección de rama en Settings).
+
+### Riesgos
+
+- **Checks no obligatorios si no se configuran en Settings**: la protección
+  de rama es manual; hasta aplicarla, un merge puede saltarse un job rojo.
+- **Deriva local/CI**: mitigada ejecutando los mismos scripts de
+  `package.json` en ambos entornos.
+
+## Referencias
+
+- `.github/workflows/ci.yml`, `.github/workflows/release.yml`
+- `.github/dependabot.yml`
+- `guias/ci-cd.md`
+- `adrs/versionado-independiente.md` (ADR-004), `adrs/visual-regression-baselines.md` (ADR-010)
+- Issue #19 (CI/CD) e issue #20 (seguridad: CodeQL, SBOM, provenance)

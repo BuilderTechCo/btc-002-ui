@@ -7,6 +7,23 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.1] — Borrador (sin publicar)
+
+> `0.5.0` → `0.5.1` (**patch**, según `docs/gobernanza/versionado.md`): documentación de arquitectura (issue #17). Sin cambios de API, componentes ni dependencias. Esta versión **no está publicada**.
+
+### Agregado
+
+- **ADR-010** (`docs/adrs/010-visual-regression-baselines.md` + espejo en el portal): estrategia vigente de baselines — locales e ignoradas por decisión del DS Owner, regenerables con aprobación; CI solo hace smoke de render (`Visual Smoke`). Git LFS y servicios externos quedan evaluados como alternativas con criterio de revisión, sin adoptarlos.
+- **ADR-011** (`docs/adrs/011-ci-cd-pipeline.md` + espejo): arquitectura real del pipeline (4 jobs de `ci.yml`, `release.yml` manual sin bump/tag, Dependabot semanal, permisos mínimos, concurrencia y cache de pnpm).
+
+### Cambiado
+
+- **Guías operativas nuevas**: `docs/guias/visual-regression.md` (setup, ejecución local completa, smoke de CI, actualización con aprobación, tolerancias y problemas frecuentes) y `docs/guias/ci-cd.md` (jobs, orden build→contratos, publicación manual y reproducción local de fallos), con espejos en `website/docs/guias/`.
+- **Índices enlazados**: ADR-010/011 en `docs/adrs/indice.md` y su espejo del portal, fila de `Pipeline CI/CD` en `docs/arquitectura/indice.md`, entradas en `website/sidebars.ts` y corrección de la nota obsoleta «No hay CI» en `CLAUDE.md`.
+- **Referencias de versión** actualizadas a `0.5.1` en `package.json` y `README.md`.
+
+---
+
 ## [0.5.0] — Borrador (sin publicar)
 
 > `0.4.7` → `0.5.0` (**minor**, según `docs/gobernanza/versionado.md`): limpieza de deuda técnica (issue #16). En fase `0.x` los cambios incompatibles van en `minor`. Esta versión **no está publicada**.

@@ -8,7 +8,7 @@
 >
 > Se versiona y publica de forma independiente en GitHub Packages. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada y el estado de cada versión.
 
-[![Version](https://img.shields.io/badge/version-0.5.0-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
+[![Version](https://img.shields.io/badge/version-0.5.1-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
 
 ## En cifras
 
@@ -20,7 +20,7 @@
 | **Temas**       | Light y dark con roles semánticos y ratios WCAG documentados                                     |
 | **UI externa**  | 0 dependencias: Dialog, Select, DropdownMenu, Toast… son nativos                                 |
 | **Storybook**   | Catálogo de 53 archivos de stories con controles, viewports, tema, a11y y component tests        |
-| **Docs**        | Portal Docusaurus + MDX con 75 páginas y demos integradas de Storybook                           |
+| **Docs**        | Portal Docusaurus + MDX y demos integradas de Storybook                                          |
 
 ---
 
@@ -186,7 +186,7 @@ btc-002-ui/
 │       ├── setup.ts              # Integration (jsdom)
 │       └── setup-unit.ts         # Unit (Node)
 ├── e2e/
-│   ├── visual/                   # 54 specs; los 10008 snapshots locales no están versionados
+│   ├── visual/                   # 54 specs; los 10208 snapshots locales no están versionados
 │   └── support/                  # global setup/teardown y utilidades
 ├── scripts/
 │   ├── check-design.ts           # 12 reglas + guardarraíl
@@ -314,7 +314,7 @@ pnpm test:visual
 | **Temas**          | Light, Dark                                                           |
 | **Proyectos**      | 8 (`light-*` / `dark-*`)                                              |
 | **Specs**          | 54                                                                    |
-| **Snapshots base** | 10008 PNGs locales; excluidos de Git y ausentes en un checkout limpio |
+| **Snapshots base** | 10208 PNGs locales; excluidos de Git y ausentes en un checkout limpio |
 | **Umbral**         | `maxDiffPixels: 0`, `maxDiffPixelRatio: 0.001`, `threshold: 0.2`      |
 
 El `webServer` de Playwright arranca Storybook automáticamente en local si no está corriendo. En CI requiere Storybook disponible o un servidor equivalente; por eso no forma parte de `quality:verify`.

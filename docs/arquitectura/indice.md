@@ -14,7 +14,8 @@
 | **Cero dependencias de UI externas** | Dialog, Select, DropdownMenu, Toast, Label, Separator y Slot son nativos. ADR-003                                                                                    |
 | **Versionado independiente**         | `0.1.0` publicado; `0.3.2` en preparación; `1.0.0` como objetivo de congelación. ADR-004                                                                             |
 | **Testing en capas**                 | Unit (Node), integration (jsdom), stories (Chromium) y regresión visual Playwright. ADR-005 / ADR-009                                                                |
-| **Regresión visual**                 | Playwright: 4 viewports × 2 temas = 8 proyectos. ADR-006                                                                                                             |
+| **Regresión visual**                 | Playwright: 4 viewports × 2 temas = 8 proyectos; baselines locales ignoradas + smoke en CI. ADR-006 / ADR-010                                                        |
+| **Pipeline CI/CD**                   | GitHub Actions: 4 jobs (calidad, stories, smoke visual, auditoría) + release manual. ADR-011                                                                         |
 | **Validación visual**                | `check:design`: 12 reglas + guardarraíl anti-lógica-de-negocio. ADR-007                                                                                              |
 | **Catálogo vivo**                    | Storybook 10.6.9 con controles, a11y y component tests. ADR-009                                                                                                      |
 
@@ -60,7 +61,7 @@ src/
 
 ```text
 src/test/                    # Setup de unit (Node) e integration (jsdom)
-e2e/visual/                  # 54 specs; 10008 snapshots locales no versionados
+e2e/visual/                  # 54 specs; baselines locales ignoradas (ADR-010)
 e2e/support/                 # global setup/teardown y utilidades
 .storybook/                  # main.ts, preview.tsx, preview-head.html, vitest.setup.ts
 scripts/                     # check-design, contract, component-files, suppressions
@@ -125,15 +126,15 @@ playwright.config.ts         # 8 proyectos visuales
 
 ## 5. Capas de testing
 
-| Capa            | Herramienta                           | Qué valida                                                    |
-| :-------------- | :------------------------------------ | :------------------------------------------------------------ |
-| **Unit**        | Vitest + Node                         | Utilidades puras, classnames, iconos, tipos                   |
-| **Integration** | Vitest + jsdom + Testing Library      | Comportamiento, eventos, foco, teclado, ARIA                  |
-| **Stories**     | Storybook + Vitest browser + Chromium | Render de cada story y assertions de `play`                   |
-| **Visual**      | Playwright                            | 4 viewports × 2 temas; 10008 snapshots locales no versionados |
-| **A11y**        | `@storybook/addon-a11y` (axe)         | Violaciones por story                                         |
+| Capa            | Herramienta                           | Qué valida                                                                                             |
+| :-------------- | :------------------------------------ | :----------------------------------------------------------------------------------------------------- |
+| **Unit**        | Vitest + Node                         | Utilidades puras, classnames, iconos, tipos                                                            |
+| **Integration** | Vitest + jsdom + Testing Library      | Comportamiento, eventos, foco, teclado, ARIA                                                           |
+| **Stories**     | Storybook + Vitest browser + Chromium | Render de cada story y assertions de `play`                                                            |
+| **Visual**      | Playwright                            | 4 viewports × 2 temas; baselines locales ignoradas (ADR-010); CI solo smoke sin comparación de píxeles |
+| **A11y**        | `@storybook/addon-a11y` (axe)         | Violaciones por story                                                                                  |
 
-Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storybook`.
+Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storybook`. Estrategia de baselines y pipeline: ADR-010 / ADR-011 y las guías `docs/guias/visual-regression.md` / `docs/guias/ci-cd.md`.
 
 ### Estado verificado (2026-11-10)
 
@@ -143,7 +144,7 @@ Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storyboo
 - Calidad y distribución: pasaron `pnpm test:static`, `pnpm format:check`, `pnpm quality:verify`, `pnpm build`, `pnpm build-storybook`, `pnpm test:consumer`, `npm pack --dry-run` y `pnpm install --frozen-lockfile --offline`.
 - Consumo: `pnpm test:consumer` valida con Vite/Tailwind v4 el barrel raíz, 23 subrutas JavaScript no específicas de Next y las dos subrutas CSS. No valida Next.js ni el subpath de fuentes.
 - Node ESM nativo sigue sin soporte por imports relativos sin extensión y CSS.
-- Playwright: `pnpm test:visual` se ejecutó el 2026-11-27 con 54 specs y baselines regeneradas con aprobación del DS Owner, sin diferencias de píxeles. Los 10008 snapshots solo existen localmente y no están versionados, por lo que faltan en un checkout limpio (deuda de reproducibilidad).
+- Playwright: `pnpm test:visual` se ejecutó el 2026-11-27 con 54 specs y baselines regeneradas con aprobación del DS Owner, sin diferencias de píxeles. Los 10208 snapshots solo existen localmente y no están versionados, por lo que faltan en un checkout limpio (deuda de reproducibilidad).
 
 ---
 
