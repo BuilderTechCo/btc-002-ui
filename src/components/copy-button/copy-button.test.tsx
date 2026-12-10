@@ -56,20 +56,74 @@ describe('copyButton', () => {
     });
   });
 
-  test('mantiene el estado por defecto si la copia falla (sin estado visual de error)', async () => {
+  test('muestra el estado de error visible si la copia falla', async () => {
     vi.mocked(navigator.clipboard.writeText).mockRejectedValue(
       new Error('Failed'),
     );
 
-    render(<CopyButton text='Test' />);
+    render(<CopyButton text='Test' errorDuration={60} />);
+    fireEvent.click(
+      screen.getByRole('button', { name: /copiar al portapapeles/i }),
+    );
+
+    // UI visible de error + nombre accesible estable (la acción, no el estado)
+    const button = await screen.findByRole('button', {
+      name: /copiar al portapapeles/i,
+    });
+    await waitFor(() => {
+      expect(button).toHaveTextContent('¡Error al copiar!');
+    });
+    expect(button.className).toContain('text-btc-error');
+
+    // El feedback de error es temporal: vuelve al texto por defecto
+    await waitFor(() => {
+      expect(button).toHaveTextContent('Copiar');
+    });
+  });
+
+  test('invoca onError con el error y conserva onCopy(false) si la copia falla', async () => {
+    const failure = new Error('Clipboard unavailable');
+    vi.mocked(navigator.clipboard.writeText).mockRejectedValue(failure);
+    const onError = vi.fn();
+    const onCopy = vi.fn();
+
+    render(<CopyButton text='Test' onError={onError} onCopy={onCopy} />);
     fireEvent.click(
       screen.getByRole('button', { name: /copiar al portapapeles/i }),
     );
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /copiar al portapapeles/i }),
-      ).toBeInTheDocument();
+      expect(onError).toHaveBeenCalledWith(failure);
+    });
+    expect(onCopy).toHaveBeenCalledWith(false);
+  });
+
+  test('errorText/errorIcon personalizados y reintento tras el error', async () => {
+    vi.mocked(navigator.clipboard.writeText)
+      .mockRejectedValueOnce(new Error('Failed'))
+      .mockResolvedValue(undefined);
+
+    render(
+      <CopyButton
+        text='Test'
+        errorText='No se pudo copiar'
+        errorIcon='close'
+        errorDuration={60}
+      />,
+    );
+    const button = screen.getByRole('button', {
+      name: /copiar al portapapeles/i,
+    });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(button).toHaveTextContent('No se pudo copiar');
+    });
+
+    // El botón no queda bloqueado por el error: se puede reintentar enseguida
+    fireEvent.click(button);
+    await waitFor(() => {
+      expect(button).toHaveTextContent('¡Copiado!');
     });
   });
 

@@ -64,6 +64,7 @@ Fuente: `src/index.ts` y el campo `exports` de `package.json`.
 | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`                             | `AccordionProps`, `Accordion*Props`                                       | `@buildertechco/ui/accordion`       |
 | `Drawer`                                                                                         | `DrawerProps`, `DrawerSide`, `DrawerSize`                                 | `@buildertechco/ui/drawer`          |
 | `DownloadButton`                                                                                 | `DownloadButtonProps`, `DownloadButtonVariant`, `DownloadButtonSize`      | `@buildertechco/ui/download-button` |
+| `Spinner`                                                                                        | `SpinnerProps`, `SpinnerSize`                                             | `@buildertechco/ui/lib/spinner`     |
 | `Icon`                                                                                           | `IconProps`, `IconName`, `IconCategory`, `IconSize`                       | `@buildertechco/ui/lib/icon`        |
 | `clsx`                                                                                           | `ClassValue`                                                              | `@buildertechco/ui/lib/classnames`  |
 | `getFontSans`, `getFontMono`, `getFontDisplay`                                                   | —                                                                         | `@buildertechco/ui/lib/fonts`       |

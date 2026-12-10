@@ -37,7 +37,11 @@ interface CopyButtonProps extends Omit<
   feedbackDuration?: number; // default: 2000 ms
   variant?: 'ghost' | 'outline' | 'primary';
   size?: 'sm' | 'md' | 'lg';
+  errorText?: string; // default: "¡Error al copiar!"
+  errorIcon?: string; // default: "close"
+  errorDuration?: number; // default: 3000 ms
   onCopy?: (success: boolean) => void;
+  onError?: (error: Error) => void;
 }
 ```
 
@@ -45,7 +49,7 @@ interface CopyButtonProps extends Omit<
 - `aria-label` **fijo** ("Copiar al portapapeles"); no cambia al estado success (WCAG: nombre accesible = acción, no estado).
 - `successText` se muestra visualmente al copiar; el botón se deshabilita mientras tanto.
 - `onCopy(success)` se invoca tras el intento.
-- **Pendiente de producto:** el requisito es mostrar un estado de error cuando falla la copia. La implementación actual solo llama a `onCopy(false)` y no presenta feedback de error; no asumir que esta UX ya está disponible.
+- Si el portapapeles rechaza la copia, muestra `errorText` con `errorIcon` y estilos de error durante `errorDuration` (el botón sigue operativo para reintentar); `onError(error)` se invoca además de `onCopy(false)`.
 
 ```tsx
 <CopyButton

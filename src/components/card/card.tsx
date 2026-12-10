@@ -16,6 +16,7 @@ import type {
   CardPadding,
 } from './card.types';
 import { cardStyles } from './card.styles';
+import { getCardBleed } from './card-bleed';
 
 const CardPaddingContext = createContext<CardPadding>('md');
 
@@ -57,7 +58,8 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(
 
 CardRoot.displayName = 'Card';
 
-/** Header - apila título/descripción y separa con un divisor sutil */
+/** Header - apila título/descripción y separa con un divisor sutil.
+ *  @deprecated Usa `Card.Header`. */
 export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
   (
     {
@@ -77,7 +79,7 @@ export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
         ref={ref}
         className={clsx(
           cardStyles.header,
-          cardStyles.sectionBleed[padding].header,
+          getCardBleed(padding).header,
           className,
         )}
         {...props}
@@ -128,7 +130,8 @@ export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
 
 CardHeader.displayName = 'CardHeader';
 
-/** Title - h3, font-semibold, text-btc-text-primary */
+/** Title - h3, font-semibold, text-btc-text-primary.
+ *  @deprecated Usa `Card.Title`. */
 export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
@@ -141,7 +144,8 @@ export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
 
 CardTitle.displayName = 'CardTitle';
 
-/** Description - text-btc-caption, text-btc-text-primary */
+/** Description - text-btc-caption, text-btc-text-primary.
+ *  @deprecated Usa `Card.Description`. */
 export const CardDescription = forwardRef<
   HTMLParagraphElement,
   CardDescriptionProps
@@ -155,7 +159,8 @@ export const CardDescription = forwardRef<
 
 CardDescription.displayName = 'CardDescription';
 
-/** Content - ocupa el espacio restante; el padding lo aporta el Card */
+/** Content - ocupa el espacio restante; el padding lo aporta el Card.
+ *  @deprecated Usa `Card.Content`. */
 export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
@@ -168,7 +173,8 @@ export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
 
 CardContent.displayName = 'CardContent';
 
-/** Footer - acciones alineadas a la derecha con divisor superior */
+/** Footer - acciones alineadas a la derecha con divisor superior.
+ *  @deprecated Usa `Card.Footer`. */
 export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
   ({ className = '', children, ...props }, ref) => {
     const padding = useContext(CardPaddingContext);
@@ -178,7 +184,7 @@ export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
         ref={ref}
         className={clsx(
           cardStyles.footer,
-          cardStyles.sectionBleed[padding].footer,
+          getCardBleed(padding).footer,
           className,
         )}
         {...props}
@@ -191,7 +197,8 @@ export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
 
 CardFooter.displayName = 'CardFooter';
 
-/** Actions - contenedor de acciones (sin borde; úsalo dentro de CardFooter) */
+/** Actions - contenedor de acciones (sin borde; úsalo dentro de CardFooter).
+ *  @deprecated Usa `Card.Actions`. */
 export const CardActions = forwardRef<HTMLDivElement, CardActionsProps>(
   ({ className = '', children, ...props }, ref) => {
     const padding = useContext(CardPaddingContext);
@@ -201,7 +208,7 @@ export const CardActions = forwardRef<HTMLDivElement, CardActionsProps>(
         ref={ref}
         className={clsx(
           cardStyles.actions,
-          cardStyles.sectionBleed[padding].footer,
+          getCardBleed(padding).footer,
           className,
         )}
         {...props}
@@ -216,7 +223,8 @@ CardActions.displayName = 'CardActions';
 
 /**
  * API pública: `Card` conserva los sub-componentes como estáticos
- * (`Card.Header`, `Card.Title`, ...) y además se exportan por nombre.
+ * (`Card.Header`, `Card.Title`, ...). Los exports por nombre
+ * (`CardHeader`, etc.) se mantienen marcados `@deprecated` por compatibilidad.
  */
 const Card = Object.assign(CardRoot, {
   Header: CardHeader,

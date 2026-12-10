@@ -8,10 +8,10 @@
     ": any": 0
   },
   "prod": {
-    "eslint-disable": 5,
+    "eslint-disable": 4,
     "@ts-ignore": 0,
     "@ts-expect-error": 0,
-    "as any": 1,
+    "as any": 0,
     "as unknown as": 0,
     ": any": 0
   }

@@ -23,9 +23,6 @@ export interface DropdownMenuProps {
   /** Contenido del menú: `Trigger` + `Content` (o render prop con `{ open, onOpenChange }`) */
   children: ReactNode;
 
-  /** Modo modal (reserva de API; declarado sin efecto hoy) */
-  modal?: boolean;
-
   /** Callback al abrir/cerrar el menú */
   onOpenChange?: (open: boolean) => void;
 }

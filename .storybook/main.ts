@@ -3,7 +3,12 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import tailwindcss from '@tailwindcss/vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/components/**/*.stories.@(ts|tsx)'],
+  stories: [
+    '../src/components/**/*.stories.@(ts|tsx)',
+    // Spinner vive en lib/ (utilidad presentacional, no componente público
+    // con página propia); sus stories se catalogan igual que el resto.
+    '../src/lib/**/*.stories.@(ts|tsx)',
+  ],
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',

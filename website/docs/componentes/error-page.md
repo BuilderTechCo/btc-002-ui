@@ -33,12 +33,10 @@ interface ErrorPageProps extends HTMLAttributes<HTMLDivElement> {
   action?: {
     label: string;
     onClick: () => void;
-    href?: string; // reservado: no implementado
   };
   secondaryAction?: {
     label: string;
     onClick: () => void;
-    href?: string; // reservado: no implementado
   };
   showBackButton?: boolean;
   onBack?: () => void;
@@ -46,7 +44,7 @@ interface ErrorPageProps extends HTMLAttributes<HTMLDivElement> {
 }
 ```
 
-- `action` y `secondaryAction` renderizan `<Button>`, no enlaces. `href` está en el tipo pero **no se usa**.
+- `action` y `secondaryAction` renderizan `<Button>`, no enlaces (sin `href` en el tipo).
 - Para navegación, pasa `onClick` con el router de la app.
 - `showBack` añade `BackButton`; `onBack` se delega.
 

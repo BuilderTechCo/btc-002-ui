@@ -30,6 +30,7 @@ function useRadioGroup(): RadioGroupContextValue | null {
   return useContext(RadioGroupContext);
 }
 
+/** @deprecated Usa `Radio.Group`. */
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
   (
     {
@@ -121,6 +122,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 
 RadioGroup.displayName = 'RadioGroup';
 
+/** @deprecated Usa `Radio (raíz)`. */
 export const RadioItem = forwardRef<HTMLInputElement, RadioProps>(
   (
     { value, label, description, disabled = false, id: providedId, ...props },
@@ -190,7 +192,7 @@ export const RadioItem = forwardRef<HTMLInputElement, RadioProps>(
 
 RadioItem.displayName = 'RadioItem';
 
-/** Radio con Group adjunto: `<Radio.Group>` o `RadioGroup` importado por separado */
+/** Radio con Group adjunto: `<Radio.Group>` (el export `RadioGroup` está `@deprecated`) */
 export const Radio = Object.assign(RadioItem, { Group: RadioGroup });
 
 export default Radio;

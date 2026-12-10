@@ -46,7 +46,7 @@ Seis componentes exponen sub-componentes estáticos además de exports nombrados
 </DropdownMenu>
 ```
 
-Los sub-componentes también están exportados por nombre (`CardHeader`, `DialogFooter`, `DropdownMenuItem`, …). `Card` y `Dialog` conservan sus sub-componentes con `Object.assign`; `DropdownMenu` también.
+Los sub-componentes también están exportados por nombre (`CardHeader`, `DialogFooter`, `DropdownMenuItem`, …), marcados `@deprecated`: la API recomendada es la estática (`Card.Header`, `Dialog.Footer`, `DropdownMenu.Item`, …). `Card` y `Dialog` conservan sus sub-componentes con `Object.assign`; `DropdownMenu` también.
 
 ### 1.2 Iconos por nombre
 
@@ -198,7 +198,7 @@ Sub-componentes (todos `HTMLAttributes`):
 </Card>
 ```
 
-Los exports nombrados `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `CardActions` y sus tipos están disponibles en el barrel.
+Los exports nombrados `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `CardActions` y sus tipos están disponibles en el barrel pero marcados `@deprecated`: usa `Card.Header`, `Card.Title`, ….
 
 ### 2.3 Dialog
 
@@ -963,7 +963,6 @@ const Slot: ForwardRefExoticComponent<...> & (<T extends ElementType>(props: Slo
 ```tsx
 interface DropdownMenuProps {
   children: ReactNode;
-  modal?: boolean; // declarado; actualmente no se usa
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -1041,10 +1040,11 @@ Comportamiento:
 
 ### 4.1 Utilidades
 
-| Export | Tipo       | Descripción                                        |
-| :----- | :--------- | :------------------------------------------------- |
-| `clsx` | función    | `clsx` + `tailwind-merge` configurado para `btc-*` |
-| `Icon` | componente | Wrapper semántico de Lucide                        |
+| Export    | Tipo       | Descripción                                                            |
+| :-------- | :--------- | :--------------------------------------------------------------------- |
+| `clsx`    | función    | `clsx` + `tailwind-merge` configurado para `btc-*`                     |
+| `Icon`    | componente | Wrapper semántico de Lucide                                            |
+| `Spinner` | componente | Spinner único del DS (Button, Select, LoadingState); tamaño xs–xl o px |
 
 Los estilos se importan desde CSS usando `@buildertechco/ui/styles/globals.css` o `@buildertechco/ui/styles/tokens.css`; no son exports JavaScript del barrel. Los helpers `getFontSans`, `getFontMono`, `getFontDisplay` y el tipo `FontHelpers` se exportan solo desde `@buildertechco/ui/lib/fonts`, subpath exclusivo para Next.js.
 
@@ -1139,7 +1139,6 @@ Todos se importan desde el barrel (`@buildertechco/ui`) y desde su sub-ruta (`@b
 ### Deuda conocida
 
 - **Contraste del botón primario**: resuelto con `coral-600` y blanco (5.12:1, WCAG AA); ratios vigentes en `paleta-visual.md` §6.1. Axe se ejecutó con la suite de stories el 2026-11-27 (658 tests).
-- **ErrorPage**: pendiente de producto. Las props `action.href` y `secondaryAction.href` existen en el tipo, pero no se implementan; ambas acciones se renderizan como botones y requieren `onClick`.
-- **CopyButton**: el estado de error visible solicitado está pendiente. Actualmente solo emite `onCopy(false)` ante un fallo de portapapeles.
+- **ErrorPage**: acciones como `<Button>` con `onClick`. Las props `action.href`/`secondaryAction.href` (nunca implementadas) se retiraron del tipo en 0.5.0.
+- **CopyButton**: ante un fallo de portapapeles muestra feedback visual de error (`errorText`, `errorDuration`) y emite `onError(error)` además de `onCopy(false)`.
 - **Distribución ESM:** el build postprocesa imports relativos en `.js` y `.d.ts`, incluyendo `import("...").Tipo`, para que el runtime ESM y TypeScript `NodeNext` resuelvan los destinos generados. `pnpm test:consumer` valida el barrel raíz, las subrutas JavaScript no específicas de Next y ambos exports CSS con Vite/Tailwind v4; no valida una app Next.js/Turbopack ni el subpath `@buildertechco/ui/lib/fonts`. CSS requiere un bundler.
-- **DropdownMenu `modal`**: aceptado en tipos, no consumido.
