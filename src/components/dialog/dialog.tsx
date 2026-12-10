@@ -240,7 +240,8 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
 
 DialogRoot.displayName = 'Dialog';
 
-/** Header - Se usa internamente, expuesto para casos avanzados */
+/** Header - Se usa internamente, expuesto para casos avanzados.
+ *  @deprecated Usa `Dialog.Header`. */
 export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
@@ -262,7 +263,8 @@ export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
 
 DialogHeader.displayName = 'DialogHeader';
 
-/** Content */
+/** Content.
+ *  @deprecated Usa `Dialog.Content`. */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
@@ -280,7 +282,8 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
 
 DialogContent.displayName = 'DialogContent';
 
-/** Footer */
+/** Footer.
+ *  @deprecated Usa `Dialog.Footer`. */
 export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
@@ -302,7 +305,8 @@ export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
 
 DialogFooter.displayName = 'DialogFooter';
 
-/** Close Button */
+/** Close Button.
+ *  @deprecated Usa `Dialog.Close`. */
 export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
   ({ onClose, className = '', ...props }, ref) => {
     return (
@@ -330,8 +334,8 @@ DialogClose.displayName = 'DialogClose';
 
 /**
  * API pública: `Dialog` expone los sub-componentes como estáticos
- * (`Dialog.Header`, `Dialog.Content`, `Dialog.Footer`, `Dialog.Close`)
- * y además se exportan por nombre desde el barrel.
+ * (`Dialog.Header`, `Dialog.Content`, `Dialog.Footer`, `Dialog.Close`).
+ * Los exports por nombre desde el barrel están `@deprecated`.
  */
 export const Dialog = Object.assign(DialogRoot, {
   Header: DialogHeader,

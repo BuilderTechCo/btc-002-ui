@@ -84,6 +84,7 @@ function useDropdownMenu() {
   return context;
 }
 
+/** @deprecated Usa `DropdownMenu.Trigger`. */
 export const DropdownMenuTrigger = forwardRef<
   HTMLButtonElement,
   DropdownMenuTriggerProps
@@ -141,6 +142,7 @@ export const DropdownMenuTrigger = forwardRef<
 
 DropdownMenuTrigger.displayName = 'DropdownMenuTrigger';
 
+/** @deprecated Usa `DropdownMenu.Content`. */
 export const DropdownMenuContent = forwardRef<
   HTMLDivElement,
   DropdownMenuContentProps
@@ -372,6 +374,7 @@ export const DropdownMenuContent = forwardRef<
 
 DropdownMenuContent.displayName = 'DropdownMenuContent';
 
+/** @deprecated Usa `DropdownMenu.Item`. */
 export const DropdownMenuItem = forwardRef<
   HTMLButtonElement,
   DropdownMenuItemProps
@@ -436,6 +439,7 @@ export const DropdownMenuItem = forwardRef<
 
 DropdownMenuItem.displayName = 'DropdownMenuItem';
 
+/** @deprecated Usa `DropdownMenu.CheckboxItem`. */
 export const DropdownMenuCheckboxItem = forwardRef<
   HTMLButtonElement,
   DropdownMenuCheckboxItemProps
@@ -493,6 +497,7 @@ export const DropdownMenuCheckboxItem = forwardRef<
 
 DropdownMenuCheckboxItem.displayName = 'DropdownMenuCheckboxItem';
 
+/** @deprecated Usa `DropdownMenu.RadioItem`. */
 export const DropdownMenuRadioItem = forwardRef<
   HTMLButtonElement,
   DropdownMenuRadioItemProps
@@ -545,6 +550,7 @@ export const DropdownMenuRadioItem = forwardRef<
 
 DropdownMenuRadioItem.displayName = 'DropdownMenuRadioItem';
 
+/** @deprecated Usa `DropdownMenu.Separator`. */
 export const DropdownMenuSeparator = forwardRef<
   HTMLHRElement,
   DropdownMenuSeparatorProps
@@ -561,6 +567,7 @@ export const DropdownMenuSeparator = forwardRef<
 
 DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
 
+/** @deprecated Usa `DropdownMenu.Label`. */
 export const DropdownMenuLabel = forwardRef<
   HTMLDivElement,
   DropdownMenuLabelProps
@@ -586,8 +593,8 @@ DropdownMenuLabel.displayName = 'DropdownMenuLabel';
 
 /**
  * API pública: `DropdownMenu` expone los sub-componentes como estáticos
- * (`DropdownMenu.Trigger`, `DropdownMenu.Content`, ...) y además se exportan
- * por nombre desde el barrel.
+ * (`DropdownMenu.Trigger`, `DropdownMenu.Content`, ...). Los exports por
+ * nombre desde el barrel están `@deprecated`.
  */
 const DropdownMenu = Object.assign(DropdownMenuRoot, {
   Trigger: DropdownMenuTrigger,

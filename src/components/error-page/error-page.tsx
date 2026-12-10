@@ -20,18 +20,16 @@ export interface ErrorPageProps extends HTMLAttributes<HTMLDivElement> {
   /** Mensaje personalizado */
   message?: string;
 
-  /** Acción principal */
+  /** Acción principal (botón; la navegación la resuelve `onClick`) */
   action?: {
     label: string;
     onClick: () => void;
-    href?: string;
   };
 
-  /** Acción secundaria */
+  /** Acción secundaria (botón; la navegación la resuelve `onClick`) */
   secondaryAction?: {
     label: string;
     onClick: () => void;
-    href?: string;
   };
 
   /** Mostrar botón "Volver" */

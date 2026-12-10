@@ -20,11 +20,6 @@ const meta: Meta<DropdownMenuProps> = {
       description: 'Contenido: Trigger + Content',
       table: { category: 'Contenido' },
     },
-    modal: {
-      control: 'boolean',
-      description: 'Modo modal (reserva de API; sin efecto hoy)',
-      table: { category: 'Estado' },
-    },
     onOpenChange: {
       action: 'openChange',
       description: 'Callback al abrir/cerrar el menú',
@@ -344,7 +339,7 @@ export const DarkMode: Story = {
 // --- Playground (controles interactivos) ---
 
 export const Playground: Story = {
-  args: { modal: false },
+  args: {},
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenu.Trigger aria-label='Playground menu'>
