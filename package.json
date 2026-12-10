@@ -1,6 +1,6 @@
 {
   "name": "@buildertechco/ui",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "BuilderTech Design System — Tokens, componentes, utilidades y validación",
   "repository": {
     "type": "git",
@@ -373,7 +373,7 @@
     "build:storybook": "NODE_OPTIONS=--disable-warning=DEP0205 storybook build",
     "build:watch": "tsc --watch",
     "check:component-files": "node scripts/check-component-files.mjs",
-    "check:contract": "node --import ./scripts/register.mjs ./scripts/check-component-contract.ts",
+    "check:contract": "pnpm run build && node --import ./scripts/register.mjs ./scripts/check-component-contract.ts",
     "check:cvd": "node scripts/check-cvd.mjs",
     "check:design": "node --import ./scripts/register.mjs ./scripts/check-design.ts",
     "check:suppressions": "node scripts/check-suppressions.mjs",

@@ -70,7 +70,7 @@ pnpm test:visual
 | `desktop` | 1440px | 1024px |
 
 - **8 proyectos**: 4 viewports × 2 temas (`light-*`, `dark-*`).
-- **54 specs** y **10008 snapshots** locales no versionados; no disponibles en un checkout limpio.
+- **54 specs** y **10208 snapshots** locales no versionados; no disponibles en un checkout limpio.
 - Configuración: `maxDiffPixels: 0`, `maxDiffPixelRatio: 0.001`, `threshold: 0.2`.
 - `webServer` arranca Storybook en `http://localhost:6006` en local; en CI se desactiva.
 - Todos los proyectos usan `devices["Desktop Chrome"]` con viewport propio: **la suite no valida Firefox, Safari ni dispositivos reales**.

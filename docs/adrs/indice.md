@@ -1,6 +1,6 @@
 # Índice de Decisiones Arquitectónicas (ADRs) — @buildertechco/ui
 
-> **Versión**: 0.4.6 (borrador, no publicado) | **Fecha**: 2026-12-01
+> **Versión**: 0.5.1 (borrador, no publicado) | **Fecha**: 2026-12-10
 
 ---
 
@@ -18,6 +18,8 @@
 | [ADR-008](./008-reorganizacion-estructura-base.md)     | Reorganización scaffold single-package root    | Aceptado            | 2026-11-07 |
 | [ADR-009](./009-storybook-validacion-visual.md)        | Storybook 8 + a11y + component tests           | Aceptado            | 2026-11-09 |
 | [ADR-012](./012-dependency-upgrades-2026.md)           | Actualización masiva de dependencias mayores   | Aceptado            | 2026-12-01 |
+| [ADR-010](./010-visual-regression-baselines.md)        | Estrategia de baselines de regresión visual    | Aceptado            | 2026-12-10 |
+| [ADR-011](./011-ci-cd-pipeline.md)                     | Arquitectura del pipeline CI/CD                | Aceptado            | 2026-12-10 |
 
 ---
 
@@ -47,7 +49,7 @@ Siete dependencias `@librerias-ui-externas/*` fueron reemplazadas por implementa
 
 ### ADR-004: Versionado independiente
 
-`0.1.0` está publicado; `0.3.2` está en preparación y aún no se publica. `1.0.0` es el objetivo de congelación de API. La publicación es manual en GitHub Packages; no hay CI ni Changesets instalados actualmente.
+`1.0.0` es el objetivo de congelación de API. La publicación es manual en GitHub Packages (sin Changesets); el pipeline CI/CD vigente está en ADR-011.
 
 ### ADR-005: Tests sin DOM (ampliado)
 
@@ -55,7 +57,7 @@ La estrategia original usaba `renderToStaticMarkup` sin DOM. Hoy convive con tes
 
 ### ADR-006: Playwright visual regression 4×2
 
-8 proyectos (4 viewports × 2 temas), 54 specs y 10008 snapshots locales no versionados. Un checkout limpio carece de baselines; `test:visual` queda fuera de `quality:verify`, pero es un gate obligatorio antes de cada commit según `AGENTS.md`. _Actualización 0.4.0: baselines regeneradas con aprobación del DS Owner (2026-11-27), sin diferencias de píxeles._
+8 proyectos (4 viewports × 2 temas), 54 specs y 10208 snapshots locales no versionados. Un checkout limpio carece de baselines; `test:visual` queda fuera de `quality:verify`, pero es un gate obligatorio antes de cada commit según `AGENTS.md`. _Actualización 0.4.0: baselines regeneradas con aprobación del DS Owner (2026-11-27), sin diferencias de píxeles._
 
 ### ADR-007: `check:design`
 
@@ -68,3 +70,15 @@ Validador de 12 reglas visuales + guardarraíl anti-lógica-de-negocio. Escanea 
 ### ADR-009: Storybook 8 + a11y + component tests
 
 Storybook 10.6.9 con links, a11y, docs y addon-vitest. Vitest browser mode con Chromium/Playwright. Catálogo de 53 archivos de stories; **658 tests pasaron el 2026-11-27** (255 en 21 archivos el 2026-11-10, con el catálogo anterior). La regresión visual Playwright mantiene una deuda independiente por falta de baselines versionadas; ver ADR-006.
+
+### ADR-010: Estrategia de baselines de regresión visual
+
+Las baselines Playwright (10208 PNGs) se mantienen **locales e ignoradas** (decisión del DS Owner), regenerables con `pnpm test:visual --update-snapshots`; CI solo hace smoke de arranque sin aserciones (`Visual Smoke`; ver ADR-010). Versionarlas con LFS queda como criterio de revisión futuro, con aprobación explícita.
+
+### ADR-011: Arquitectura del pipeline CI/CD
+
+GitHub Actions con 4 jobs (`Quality Gates`, `Storybook Tests`, `Visual Smoke`, `Security Audit`) en `ci.yml`, publicación manual en `release.yml` y Dependabot semanal. Sin job agregador ni runners self-hosted; la protección de rama se configura en Settings.
+
+### ADR-012: Actualización masiva de dependencias mayores 2026
+
+Actualización coordinada de dependencias mayores (Vite 8.4.0/Rolldown, Vitest 5, Playwright 1.65.1/Chromium 1255, lucide-react 1.82.0, ESLint 9.39.5, Prettier 3.10.1) con overrides de seguridad; TypeScript 7 evaluado y rechazado (se mantiene 5.9.3).
