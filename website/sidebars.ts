@@ -145,6 +145,8 @@ const sidebars: SidebarsConfig = {
         'accesibilidad',
         'seguridad',
         'guias/contribuir',
+        'guias/visual-regression',
+        'guias/ci-cd',
         'guias/convencion-nombres',
         'guias/contenido-y-voz',
         'guias/guia-migracion',
@@ -173,6 +175,9 @@ const sidebars: SidebarsConfig = {
         'adrs/check-design-multiples-directorios',
         'adrs/reorganizacion-estructura-base',
         'adrs/storybook-validacion-visual',
+        'adrs/visual-regression-baselines',
+        'adrs/ci-cd-pipeline',
+        'adrs/dependency-upgrades-2026',
       ],
     },
     {

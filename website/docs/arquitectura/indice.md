@@ -65,7 +65,7 @@ src/
 
 ```text
 src/test/                    # Setup de unit (Node) e integration (jsdom)
-e2e/visual/                  # 54 specs; 10008 snapshots locales no versionados
+e2e/visual/                  # 54 specs; 10208 snapshots locales no versionados
 e2e/support/                 # global setup/teardown y utilidades
 .storybook/                  # main.ts, preview.tsx, preview-head.html, vitest.setup.ts
 scripts/                     # check-design, contract, component-files, suppressions
@@ -135,7 +135,7 @@ playwright.config.ts         # 8 proyectos visuales
 | **Unit**        | Vitest + Node                         | Utilidades puras, classnames, iconos, tipos                   |
 | **Integration** | Vitest + jsdom + Testing Library      | Comportamiento, eventos, foco, teclado, ARIA                  |
 | **Stories**     | Storybook + Vitest browser + Chromium | Render de cada story y assertions de `play`                   |
-| **Visual**      | Playwright                            | 4 viewports × 2 temas; 10008 snapshots locales no versionados |
+| **Visual**      | Playwright                            | 4 viewports × 2 temas; 10208 snapshots locales no versionados |
 | **A11y**        | `@storybook/addon-a11y` (axe)         | Violaciones por story                                         |
 
 Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storybook`.
@@ -148,7 +148,7 @@ Comandos: `pnpm test`, `pnpm test:storybook`, `pnpm test:visual`, `pnpm storyboo
 - Calidad y distribución: pasaron `pnpm test:static`, `pnpm format:check`, `pnpm quality:verify`, `pnpm build`, `pnpm build-storybook`, `pnpm test:consumer`, `npm pack --dry-run` y `pnpm install --frozen-lockfile --offline`.
 - Consumo: `pnpm test:consumer` valida con Vite/Tailwind v4 el barrel raíz, 23 subrutas JavaScript no específicas de Next y las dos subrutas CSS. No valida Next.js ni el subpath de fuentes.
 - Node ESM nativo sigue sin soporte por imports relativos sin extensión y CSS.
-- Playwright: `pnpm test:visual` se ejecutó el 2026-11-27 con 54 specs y baselines regeneradas con aprobación del DS Owner, sin diferencias de píxeles. Los 10008 snapshots solo existen localmente y no están versionados, por lo que faltan en un checkout limpio (deuda de reproducibilidad).
+- Playwright: `pnpm test:visual` se ejecutó el 2026-11-27 con 54 specs y baselines regeneradas con aprobación del DS Owner, sin diferencias de píxeles. Los 10208 snapshots solo existen localmente y no están versionados, por lo que faltan en un checkout limpio (deuda de reproducibilidad).
 
 ---
 
