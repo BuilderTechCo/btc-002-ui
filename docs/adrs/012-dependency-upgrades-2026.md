@@ -111,3 +111,30 @@ Todos los gates pasan en local (2026-12-01):
 - PRs Dependabot supersedidos: #24, #25, #26, #27, #28, #29, #30, #31, #32, #33
 
 ---
+
+---
+
+## Actualización 2026-12-10 (issue #52, validación css-what + Dependabot #39-#48)
+
+**Estado**: Aceptado | **Fecha**: 2026-12-10 | **Versión**: 0.5.2
+
+Baseline al iniciar: `pnpm audit` con **3 moderate** de `css-what@6.2.2` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y tercera asociada; parche `>=8.1.0`), vía `@docusaurus/* > webpack > svgo/css-select > css-what`, solo devDependencies (no llega al paquete publicado). `high/critical: 0` — el gate `--audit-level=high` ya pasaba.
+
+Decisiones aplicadas PR a PR (validación: versión estable, `pnpm audit` limpio del grafo, gates completos):
+
+| PR  | Paquete                                           | Decisión                                                                                                                                                                           |
+| --- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #46 | `vite 8.4.0 → 8.4.1`                              | Aplicada (override + manifest); build/storybook en verde                                                                                                                           |
+| #48 | `prettier 3.10.1 → 3.10.2`                        | Aplicada; `format:check` en verde                                                                                                                                                  |
+| #42 | `playwright/@playwright/test 1.65.1 → 1.65.2`     | Aplicada (Chromium 1255); storybook tests en verde                                                                                                                                 |
+| #40 | `@vitejs/plugin-react 6.3.0 → 6.3.1`              | Aplicada                                                                                                                                                                           |
+| #44 | `@testing-library/user-event 14.5.2 → 14.6.14`    | Aplicada                                                                                                                                                                           |
+| #41 | `lucide-react 1.84.0 → 1.87.0`                    | Aplicada y **fijada exacta** en `1.87.0` (runtime; el rango `^` resolvía 1.89.0 — se fijó al objetivo validado del PR); `tsc` + visual afectados en verde                          |
+| #39 | `tailwind-merge 2.6.2 → 3.7.3` (mayor)            | Aplicada: `extendTailwindMerge` sin cambios de firma en nuestro uso; unit classnames 13/13 + visual de componentes 248/248                                                         |
+| #43 | `@testing-library/jest-dom 6.9.1 → 8.0.0` (mayor) | Aplicada: v8 exige Vitest ≥5 (vigente) y `@testing-library/dom` peer (presente vía Testing Library)                                                                                |
+| #45 | `eslint-plugin-storybook 10.6.9 → 11.0.2` (mayor) | Aplicada solo el plugin y **fijada exacta** en `11.0.2` (peer `eslint>=8`; el rango `^` resolvía 11.0.3). El core a Storybook 11 queda fuera de alcance (migración mayor separada) |
+| #47 | `next 16.4.6 → 16.5.0`                            | Sin cambio de manifiesto: `next` es peer `>=14` y ya cubre 16.5.0; validado por `test:consumer`                                                                                    |
+
+Parcheo transversal: override `css-what: 8.1.0` en `pnpm-workspace.yaml`. Tras aplicarlo, `pnpm audit` → **sin vulnerabilidades conocidas** (verificado además con `build:docs` y `build:storybook`, que ejercitan la cadena Docusaurus/webpack afectada).
+
+Verificación del grafo resultante (local, 2026-12-10): `quality:verify` 939 tests, `test:static` 7/7 + CVD, `test:coverage` 90.67% líneas, `test:consumer` 69 exports JS + 2 CSS, `build`, `build:storybook` (0 avisos de directiva), `test:storybook` 735, `build:docs` — todo en verde. Bump **patch** `0.5.1 → 0.5.2` (sin cambios de API pública ni de componentes aplicables a consumidores).
