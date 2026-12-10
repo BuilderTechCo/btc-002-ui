@@ -1,6 +1,6 @@
 {
   "name": "@buildertechco/ui",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "description": "BuilderTech Design System — Tokens, componentes, utilidades y validación",
   "repository": {
     "type": "git",
@@ -173,6 +173,11 @@
       "types": "./dist/lib/icon/index.d.ts",
       "import": "./dist/lib/icon/index.js",
       "default": "./dist/lib/icon/index.js"
+    },
+    "./lib/spinner": {
+      "types": "./dist/lib/spinner/index.d.ts",
+      "import": "./dist/lib/spinner/index.js",
+      "default": "./dist/lib/spinner/index.js"
     },
     "./lib/widgets": {
       "types": "./dist/lib/widgets/index.d.ts",

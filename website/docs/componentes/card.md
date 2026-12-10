@@ -84,7 +84,7 @@ Sub-componentes (todos `HTMLAttributes`):
 </Card>
 ```
 
-Los exports nombrados `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `CardActions` y sus tipos están disponibles en el barrel.
+Los exports nombrados `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `CardActions` y sus tipos están disponibles en el barrel pero marcados `@deprecated`: la API recomendada es la estática (`Card.Header`, `Card.Title`, …).
 
 ## Accesibilidad
 

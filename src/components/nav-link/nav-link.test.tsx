@@ -14,6 +14,33 @@ describe('navLink', () => {
     expect(link).toHaveAttribute('href', '/dashboard');
   });
 
+  test('ocupa el 100% del contenedor (flex w-full) y sin underline en hover', () => {
+    render(<NavLink href='/dashboard'>Dashboard</NavLink>);
+    const link = screen.getByRole('link', { name: /dashboard/i });
+    // Ancho completo del padre (p. ej. el nav del Sidebar), no solo del contenido
+    expect(link.className).toContain('w-full');
+    expect(link.className).not.toContain('inline-flex');
+    // Sin subrayado ni en reposo ni en hover (pisa el `a:hover` global de globals.css)
+    expect(link.className).toContain('no-underline');
+    expect(link.className).toContain('hover:no-underline');
+  });
+
+  test('badge numérico: cuadrado (h-btc-5 + min-w-btc-5) para verse redondo', () => {
+    render(
+      <NavLink href='/inbox' badge={5}>
+        Inbox
+      </NavLink>,
+    );
+    const badge = screen.getByLabelText('5 notificaciones');
+    // Alto fijo + ancho mínimo igual al alto ⇒ 1 dígito = círculo (20×20);
+    // con 2+ dígitos el ancho crece y queda pill, sin estrujarse (shrink-0)
+    expect(badge.className).toContain('h-btc-5');
+    expect(badge.className).toContain('min-w-btc-5');
+    expect(badge.className).toContain('shrink-0');
+    expect(badge.className).toContain('rounded-btc-full');
+    expect(badge.className).not.toContain('py-btc-0');
+  });
+
   test('active aplica aria-current y las clases del estado activo', () => {
     render(
       <NavLink href='/active' active>

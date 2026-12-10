@@ -26,7 +26,6 @@ import { DropdownMenu } from '@buildertechco/ui';
 ```tsx
 interface DropdownMenuProps {
   children: ReactNode;
-  modal?: boolean; // declarado; actualmente no se usa
   onOpenChange?: (open: boolean) => void;
 }
 

@@ -413,7 +413,7 @@ import {
 ```
 
 - `ErrorPage` admite `401`, `403`, `404`, `500`, `503`, `maintenance` y `offline`.
-- Las acciones de `ErrorPage` son `<Button>`; `href` está reservado y no se usa.
+- Las acciones de `ErrorPage` son `<Button>`; `href` (nunca implementado) se retiró del tipo: usa `onClick`.
 - `LoadingState` usa `label` para el texto accesible; `text` está deprecado.
 
 ### 4.10 CopyButton y BackButton
