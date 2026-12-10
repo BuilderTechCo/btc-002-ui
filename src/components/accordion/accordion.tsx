@@ -114,6 +114,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(
 
 AccordionRoot.displayName = 'Accordion';
 
+/** @deprecated Usa `Accordion.Item`. */
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
   ({ value, className = '', ...props }, ref) => {
     const { openValues } = useAccordion();
@@ -136,6 +137,7 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
 
 AccordionItem.displayName = 'AccordionItem';
 
+/** @deprecated Usa `Accordion.Trigger`. */
 export const AccordionTrigger = forwardRef<
   HTMLButtonElement,
   AccordionTriggerProps
@@ -174,6 +176,7 @@ export const AccordionTrigger = forwardRef<
 
 AccordionTrigger.displayName = 'AccordionTrigger';
 
+/** @deprecated Usa `Accordion.Content`. */
 export const AccordionContent = forwardRef<
   HTMLDivElement,
   AccordionContentProps
@@ -198,8 +201,8 @@ AccordionContent.displayName = 'AccordionContent';
 
 /**
  * API pública: `Accordion` expone los sub-componentes como estáticos
- * (`Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`)
- * y además se exportan por nombre desde el barrel.
+ * (`Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`).
+ * Los exports por nombre desde el barrel están `@deprecated`.
  */
 export const Accordion = Object.assign(AccordionRoot, {
   Item: AccordionItem,

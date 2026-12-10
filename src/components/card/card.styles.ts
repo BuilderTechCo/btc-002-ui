@@ -23,28 +23,8 @@ export const cardStyles = {
     lg: 'p-btc-6',
   },
 
-  /**
-   * Cuando el Card ya aporta padding, Header/Footer lo cancelan con márgenes
-   * negativos para que sus divisores lleguen a los bordes del contenedor.
-   */
-  sectionBleed: {
-    none: {
-      header: 'px-btc-4 pt-btc-4 pb-btc-3',
-      footer: 'px-btc-4 pt-btc-3 pb-btc-4',
-    },
-    sm: {
-      header: '-mx-btc-3 -mt-btc-3 px-btc-3 pt-btc-3 pb-btc-2',
-      footer: '-mx-btc-3 -mb-btc-3 px-btc-3 pt-btc-2 pb-btc-3',
-    },
-    md: {
-      header: '-mx-btc-4 -mt-btc-4 px-btc-4 pt-btc-4 pb-btc-3',
-      footer: '-mx-btc-4 -mb-btc-4 px-btc-4 pt-btc-3 pb-btc-4',
-    },
-    lg: {
-      header: '-mx-btc-6 -mt-btc-6 px-btc-6 pt-btc-6 pb-btc-4',
-      footer: '-mx-btc-6 -mb-btc-6 px-btc-6 pt-btc-4 pb-btc-6',
-    },
-  },
+  // El sangrado de Header/Footer por padding vive en getCardBleed()
+  // (card-bleed.ts): es lógica derivada, no un lookup más de esta tabla.
 
   header:
     'flex flex-col items-start gap-btc-1 border-b border-btc-border-subtle',

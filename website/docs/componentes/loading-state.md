@@ -38,7 +38,7 @@ interface LoadingStateProps extends HTMLAttributes<HTMLDivElement> {
 }
 ```
 
-- `spinner` / `inline` / `full` usan `Icon` con `animate-spin`.
+- `spinner` / `full` usan el `Spinner` único del DS; `inline` usa `Icon name='loader'` con `animate-spin`.
 - `skeleton` reutiliza `Skeleton` (con `bg-btc-border-strong` para contraste).
 - `label` es el texto accesible; `text` está deprecado.
 - Las variantes de carga exponen `role="status"` y muestran el texto accesible con `sr-only` cuando no hay texto visible.

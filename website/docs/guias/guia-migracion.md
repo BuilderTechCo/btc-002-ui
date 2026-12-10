@@ -162,7 +162,7 @@ import { Button, Card, Icon, clsx } from '@buildertechco/ui';
 | **TextField**    | Nombre público `TextField` (no `Textfield`)                                                               | `helperText` → `helpText`; `onChange(value, event)`                |
 | **Toast**        | `useToast` exportado por el barrel                                                                        | Usar `ToastProvider` + `useToast`; el provider monta su viewport   |
 | **NavLink**      | `active` explícito                                                                                        | La app debe calcular la ruta activa                                |
-| **ErrorPage**    | Acciones son `<Button>`; `href` no se usa                                                                 | Usar `onClick` con el router                                       |
+| **ErrorPage**    | Acciones son `<Button>` sin `href` (retirado del tipo)                                                    | Usar `onClick` con el router                                       |
 | **CopyButton**   | `successText` / `defaultText`                                                                             | `successMessage` no existe                                         |
 | **DropdownMenu** | Compound (`Trigger`, `Content`, `Item`, …)                                                                | Usar sub-componentes; `Trigger` renderiza un `<button>`            |
 
@@ -447,7 +447,7 @@ pnpm test:storybook
 - [ ] `useToast` se usa dentro del provider.
 - [ ] `Select` multiple usa `string[]` y single usa `string`.
 - [ ] `TextField` usa `helpText` (no `helperText`) y `leftIcon` string.
-- [ ] `ErrorPage` usa `onClick` (no `href`).
+- [x] `ErrorPage` usa `onClick` (no `href`; retirado del tipo).
 - [ ] `pnpm build` y `pnpm typecheck` pasan.
 - [ ] `pnpm quality:verify` pasa.
 - [ ] `pnpm test:storybook` pasa.

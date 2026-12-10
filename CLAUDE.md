@@ -42,6 +42,7 @@ src/
 ├── lib/
 │   ├── classnames/           # clsx + tailwind-merge
 │   ├── icon/                 # Wrapper semántico de Lucide
+│   ├── spinner/              # Spinner único (Button/Select/LoadingState)
 │   └── fonts/                # Helpers next/font
 ├── components/               # 64 directorios / 66 componentes públicos
 │   ├── <componente>/

@@ -24,8 +24,31 @@ const SPACING_VALUES = [
 ];
 
 // Extender tailwind-merge para reconocer prefijos btc-*
-// Config extendida tipada como any para permitir class groups personalizados
-const customTwMerge = extendTailwindMerge({
+// Los ids de grupo nuevos se declaran como genérico de `extendTailwindMerge`
+// (tipado de tailwind-merge): sin cast, la config queda verificada por TS.
+type BtcClassGroupId =
+  | 'p-btc'
+  | 'm-btc'
+  | 'px-btc'
+  | 'py-btc'
+  | 'gap-btc'
+  | 'space-btc'
+  | 'w-btc'
+  | 'h-btc'
+  | 'min-w-btc'
+  | 'max-w-btc'
+  | 'min-h-btc'
+  | 'max-h-btc'
+  | 'rounded-btc'
+  | 'shadow-btc'
+  | 'z-btc'
+  | 'top-btc'
+  | 'right-btc'
+  | 'bottom-btc'
+  | 'left-btc'
+  | 'inset-btc';
+
+const customTwMerge = extendTailwindMerge<BtcClassGroupId>({
   extend: {
     classGroups: {
       // Spacing - padding
@@ -111,8 +134,7 @@ const customTwMerge = extendTailwindMerge({
       'inset-btc': [{ inset: SPACING_VALUES }],
     },
   },
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-} as any);
+});
 
 /**
  * Combina clases con clsx y resuelve conflictos de Tailwind

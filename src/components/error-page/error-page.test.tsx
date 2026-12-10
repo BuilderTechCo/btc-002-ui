@@ -39,12 +39,11 @@ describe('errorPage', () => {
     render(
       <ErrorPage
         code={404}
-        action={{ label: 'Go Home', onClick: handleClick, href: '/' }}
+        action={{ label: 'Go Home', onClick: handleClick }}
         secondaryAction={{ label: 'Contact', onClick: handleClick }}
       />,
     );
     // Both action and secondaryAction render as Button components (role="button")
-    // The href prop is not used by the component
     expect(
       screen.getByRole('button', { name: /go home/i }),
     ).toBeInTheDocument();

@@ -2,27 +2,10 @@ import '@testing-library/jest-dom';
 import { vi, beforeAll } from 'vitest';
 import React from 'react';
 
-// Suppress specific React warnings at the earliest point
-const originalConsoleError = console.error;
-const originalConsoleWarn = console.warn;
-const suppressWarning = (msg: unknown) =>
-  typeof msg === 'string' &&
-  ((msg.includes('Warning: An update to') &&
-    msg.includes('was not wrapped in act')) ||
-    msg.includes(
-      'The `value` prop supplied to <select> must be an array if `multiple` is true',
-    ));
-
-console.error = (...args) => {
-  if (suppressWarning(args[0])) return;
-  originalConsoleError.apply(console, args);
-};
-
-console.warn = (...args) => {
-  if (suppressWarning(args[0])) return;
-  originalConsoleWarn.apply(console, args);
-};
-
+// Sin supresión global de warnings: los avisos de React (`act()`, props de
+// `<select>`) deben aflorar en el test que los provoca, no ocultarse aquí.
+// Si un test concreto necesita silenciar un warning conocido y ajeno, que use
+// `vi.spyOn(console, 'error')` acotado a ese caso (con `mockRestore`).
 beforeAll(() => {
   // Mock ResizeObserver (not available in jsdom)
   global.ResizeObserver = vi.fn().mockImplementation(() => ({

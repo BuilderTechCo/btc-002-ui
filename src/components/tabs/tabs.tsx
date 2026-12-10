@@ -120,6 +120,7 @@ const TabsRoot = forwardRef<HTMLDivElement, TabsProps>(
 
 TabsRoot.displayName = 'Tabs';
 
+/** @deprecated Usa `Tabs.List`. */
 export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
   ({ className = '', onKeyDown, children, ...props }, ref) => {
     const { orientation, selectedValue, setValue, tabsRef } = useTabs();
@@ -194,6 +195,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
 
 TabsList.displayName = 'TabsList';
 
+/** @deprecated Usa `Tabs.Tab`. */
 export const TabsTab = forwardRef<HTMLButtonElement, TabsTabProps>(
   (
     { value, disabled = false, className = '', onClick, children, ...props },
@@ -248,6 +250,7 @@ export const TabsTab = forwardRef<HTMLButtonElement, TabsTabProps>(
 
 TabsTab.displayName = 'TabsTab';
 
+/** @deprecated Usa `Tabs.Panel`. */
 export const TabsPanel = forwardRef<HTMLDivElement, TabsPanelProps>(
   ({ value, className = '', children, ...props }, ref) => {
     const { baseId, selectedValue } = useTabs();
@@ -274,8 +277,8 @@ TabsPanel.displayName = 'TabsPanel';
 
 /**
  * API pública: `Tabs` expone los sub-componentes como estáticos
- * (`Tabs.List`, `Tabs.Tab`, `Tabs.Panel`) y además se exportan por nombre
- * (`TabsList`, `TabsTab`, `TabsPanel`).
+ * (`Tabs.List`, `Tabs.Tab`, `Tabs.Panel`). Los exports por nombre
+ * (`TabsList`, `TabsTab`, `TabsPanel`) están `@deprecated`.
  */
 export const Tabs = Object.assign(TabsRoot, {
   List: TabsList,

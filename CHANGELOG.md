@@ -7,6 +7,34 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.0] — Borrador (sin publicar)
+
+> `0.4.7` → `0.5.0` (**minor**, según `docs/gobernanza/versionado.md`): limpieza de deuda técnica (issue #16). En fase `0.x` los cambios incompatibles van en `minor`. Esta versión **no está publicada**.
+
+### Agregado
+
+- **`Spinner`** (`@buildertechco/ui/lib/spinner` y barrel raíz): spinner único del DS con `size` (token xs–xl o píxeles), `color` y `aria-label` (sin etiqueta es decorativo). Sustituye a los SVG inline duplicados de `Button` (estado `loading`), `Select` (`SelectSpinner`) y `LoadingState` (`spinner`/`full`), que renderizan ahora el mismo componente.
+- **`CopyButton` — estado de error visible**: nuevas props `errorText` (default `'¡Error al copiar!'`), `errorIcon` (default `'close'`), `errorDuration` (default 3000 ms) y `onError(error)`. Si el portapapeles rechaza la copia, el botón muestra el texto/icono de error con estilos de error durante `errorDuration` y sigue operativo para reintentar; el nombre accesible permanece fijo y `onCopy(false)` se sigue emitiendo.
+
+### Cambiado
+
+- **`NavLink` al 100% del contenedor y sin subrayado**: la base pasa de `inline-flex` a `flex w-full` (ocupa todo el Sidebar o su padre; quien lo necesite contenido puede pasar `className='w-auto'`) y añade `no-underline`/`hover:no-underline`, pisando el `a:hover` global de `globals.css`. El badge numérico pasa a tener alto fijo `h-btc-5` con `min-w-btc-5` y `shrink-0`: con 1 dígito es un círculo exacto (20×20) y con 2+ dígitos crece en pill sin estrujarse (antes el alto lo mandaba el leading de caption y salía ovalado).
+- **`getCardBleed(padding)`** (`card/card-bleed.ts`): el sangrado de `Card.Header`/`Card.Footer`/`Card.Actions` se calcula con una función por padding en lugar del objeto `sectionBleed` hardcodeado en `card.styles.ts` (eliminado). La función devuelve las mismas clases `btc-*` literales —equivalentes a `calc(-1 * var(--btc-space-{3|4|6}))`— para que el escáner de Tailwind las genere.
+- **Presupuesto de supresiones**: `prod.as any` 1 → 0 y `prod.eslint-disable` 5 → 4 (`scripts/suppressions-budget.json`).
+
+### Corregido
+
+- **`lib/classnames`**: eliminado el cast `as any` de `extendTailwindMerge`; los grupos nuevos se tipan con el genérico `extendTailwindMerge<BtcClassGroupId>(…)` de tailwind-merge. `pnpm typecheck` pasa con 0 `any` en producción.
+- **`src/test/setup.ts`**: eliminada la supresión global de warnings de React (`act()` y `<select multiple>`). Verificado: la suite de integración pasa sin ningún warning de esa clase; si un test concreto los genera, debe acotar el silenciamiento con `vi.spyOn` en ese caso.
+
+### Eliminado (cambio incompatible en `0.x`)
+
+- **`DropdownMenu` — prop `modal`**: retirada de `DropdownMenuProps` (declarada y nunca consumida) y de sus stories/documentación.
+- **`ErrorPage` — `action.href` / `secondaryAction.href`**: retiradas del tipo (nunca renderizadas; las acciones son `<Button>` con `onClick`).
+- **Exports compuestos por nombre `@deprecated`**: `CardHeader`/`CardTitle`/`CardDescription`/`CardContent`/`CardFooter`/`CardActions`, `DialogHeader`/`DialogContent`/`DialogFooter`/`DialogClose`, `DropdownMenuTrigger`/`Content`/`Item`/`CheckboxItem`/`RadioItem`/`Separator`/`Label`, `TabsList`/`TabsTab`/`TabsPanel`, `AccordionItem`/`AccordionTrigger`/`AccordionContent`, `RadioGroup` y `RadioItem`. La API recomendada es la estática (`Card.Header`, `Dialog.Footer`, `DropdownMenu.Item`, `Tabs.List`, `Accordion.Item`, `Radio.Group`, `Radio`); los nombres se conservan por compatibilidad.
+
+---
+
 ## [0.4.7] — Borrador (sin publicar)
 
 > `0.4.6` → `0.4.7` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible del build Docker de Storybook, sin cambios de API pública. Esta versión **no está publicada**.
@@ -41,6 +69,7 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 - **Vulnerabilidad moderada GHSA-qxr8-q827-836c** (`glob@13`): resuelta forzando `glob@^13.0.0: 14.0.6` y `glob>minimatch: 11.0.1` en overrides.
 - **Aviso DEP0205** acotado a scripts de Storybook (`storybook`, `test:storybook`, `build:storybook`).
+- **Vulnerabilidades transitivas** (CI `security-audit`): overrides en `pnpm-workspace.yaml` para `websocket-driver@0.8.3` (GHSA-v36f-rjg3-3v46 y asociadas, vía Docusaurus/`webpack-dev-server`) y `minimatch@11.0.12` (GHSA-cf2h-pxjq-68xw y GHSA-3924-r96c-gp9w, vía ESLint/`typescript-estree`); `pnpm audit` queda sin vulnerabilidades conocidas.
 - **Visual tests**: puerto 6006 liberado antes de cada ejecución (`pkill -f storybook`); suite estable (712 snapshots).
 
 ### Verificación

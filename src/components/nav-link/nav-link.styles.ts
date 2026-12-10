@@ -2,7 +2,12 @@
 // Lookup tables as const, sin lógica ni condicionales.
 
 export const navLinkStyles = {
-  base: 'inline-flex items-center gap-btc-2 font-medium rounded-btc-md transition-btc-colors duration-btc-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-btc-app',
+  // `flex w-full`: el enlace ocupa el 100% del contenedor (p. ej. el nav del
+  // Sidebar), no solo su contenido. Quien lo necesite contenido puede pasar
+  // `className='w-auto'` (tailwind-merge resuelve el conflicto a su favor).
+  // `no-underline`/`hover:no-underline`: pisa el `a:hover` global de
+  // globals.css, que subraya todos los enlaces.
+  base: 'flex w-full items-center gap-btc-2 font-medium no-underline rounded-btc-md transition-btc-colors duration-btc-fast hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-btc-app',
 
   // Tamaño del padding
   padding: {
@@ -26,12 +31,17 @@ export const navLinkStyles = {
   // Estado deshabilitado
   disabled: 'pointer-events-none opacity-50 cursor-not-allowed',
 
-  // Texto truncado
-  label: 'truncate',
+  // Texto truncado (min-w-0: que pueda encoger dentro del enlace al 100%
+  // en vez de empujar al badge fuera del borde)
+  label: 'min-w-0 truncate',
 
-  // Badge de notificación
+  // Badge de notificación: alto fijo h-btc-5 (20px) y ancho mínimo igual
+  // (min-w-btc-5) ⇒ con 1 dígito es un círculo exacto; con 2+ dígitos el
+  // ancho crece (pill) y `shrink-0` evita que el flex del enlace lo estruje.
+  // Sin alto fijo, el alto lo manda el leading de caption (~1.5) y el badge
+  // sale ovalado. `leading-none`: el número se centra por flex, no por caja.
   badge:
-    'inline-flex items-center justify-center px-btc-1 py-btc-0 text-btc-caption font-medium rounded-btc-full',
+    'inline-flex h-btc-5 min-w-btc-5 shrink-0 items-center justify-center px-btc-1 text-btc-caption font-medium leading-none rounded-btc-full',
 
   // Tono del badge (glosario v1.0.0: brand/success/warning/danger/info)
   badgeTone: {

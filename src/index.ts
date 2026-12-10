@@ -10,6 +10,9 @@ export type { ClassValue } from './lib/classnames';
 export { Icon } from './lib/icon';
 export type { IconProps, IconName, IconCategory, IconSize } from './lib/icon';
 
+export { Spinner } from './lib/spinner';
+export type { SpinnerProps, SpinnerSize } from './lib/spinner';
+
 // ============================================
 // COMPONENTES BASE (16)
 // ============================================
