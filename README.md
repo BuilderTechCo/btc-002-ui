@@ -8,7 +8,7 @@
 >
 > Se versiona y publica de forma independiente en GitHub Packages. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada y el estado de cada versión.
 
-[![Version](https://img.shields.io/badge/version-0.5.1-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
+[![Version](https://img.shields.io/badge/version-0.5.2-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
 
 ## En cifras
 
