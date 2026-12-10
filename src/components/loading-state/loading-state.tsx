@@ -4,6 +4,7 @@
 import { type HTMLAttributes } from 'react';
 import { clsx } from '../../lib/classnames';
 import { Icon } from '../../lib/icon';
+import { Spinner } from '../../lib/spinner';
 import { Skeleton } from '../skeleton';
 
 export type LoadingStateKind = 'spinner' | 'skeleton' | 'inline' | 'full';
@@ -19,12 +20,6 @@ export interface LoadingStateProps extends HTMLAttributes<HTMLDivElement> {
   skeletonWidth?: string | string[];
   fullScreen?: boolean;
 }
-
-const spinnerSizes = {
-  sm: 'size-4',
-  md: 'size-6',
-  lg: 'size-8',
-};
 
 export function LoadingState({
   kind = 'spinner',
@@ -81,28 +76,10 @@ export function LoadingState({
       >
         <div className='flex flex-col items-center gap-btc-4 p-btc-8 rounded-btc-lg bg-btc-surface border border-btc-border-default shadow-btc-3'>
           <div className='relative'>
-            <svg
-              className='animate-spin text-btc-brand'
-              width={size === 'sm' ? 32 : size === 'md' ? 48 : 64}
-              height={size === 'sm' ? 32 : size === 'md' ? 48 : 64}
-              viewBox='0 0 24 24'
-              fill='none'
-              aria-hidden='true'
-            >
-              <circle
-                className='opacity-25'
-                cx='12'
-                cy='12'
-                r='10'
-                stroke='currentColor'
-                strokeWidth='3'
-              />
-              <path
-                className='opacity-75'
-                fill='currentColor'
-                d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z'
-              />
-            </svg>
+            <Spinner
+              size={size === 'sm' ? 32 : size === 'md' ? 48 : 64}
+              className='text-btc-brand'
+            />
           </div>
           {showScreenReaderOnly && (
             <span className='sr-only'>{screenReaderText}</span>
@@ -145,26 +122,10 @@ export function LoadingState({
       {...props}
     >
       <div className='relative'>
-        <svg
-          className={clsx('animate-spin text-btc-brand', spinnerSizes[size])}
-          viewBox='0 0 24 24'
-          fill='none'
-          aria-hidden='true'
-        >
-          <circle
-            className='opacity-25'
-            cx='12'
-            cy='12'
-            r='10'
-            stroke='currentColor'
-            strokeWidth='3'
-          />
-          <path
-            className='opacity-75'
-            fill='currentColor'
-            d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z'
-          />
-        </svg>
+        <Spinner
+          size={size === 'sm' ? 16 : size === 'md' ? 24 : 32}
+          className='text-btc-brand'
+        />
       </div>
       {showScreenReaderOnly && (
         <span className='sr-only'>{screenReaderText}</span>
