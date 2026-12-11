@@ -89,7 +89,11 @@ export default defineConfig({
         },
       },
       // Storybook tests - el plugin genera el include desde el índice de stories.
+      // `extends: false`: desde Vitest 5 el proyecto inline hereda la config
+      // raíz por defecto, lo que duplicaba los plugins de Tailwind (la raíz +
+      // el `viteFinal` de .storybook/main.ts). Explícito para silenciar el aviso.
       {
+        extends: false,
         plugins: [
           storybookTest({
             configDir: path.join(dirname, '.storybook'),

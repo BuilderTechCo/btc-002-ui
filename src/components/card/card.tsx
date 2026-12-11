@@ -2,6 +2,8 @@
 // Contenedor flexible: raised/bordered + padding (none, sm, md, lg)
 // Sub-componentes: Header, Title, Description, Content, Footer, Actions
 
+'use client';
+
 import { createContext, forwardRef, useContext } from 'react';
 import { clsx } from '@/lib/classnames';
 import { Slot } from '../slot';
