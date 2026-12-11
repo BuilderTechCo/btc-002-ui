@@ -12,6 +12,10 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawn, spawnSync } from 'node:child_process';
+// `fetch` global de Node ≥18 (sin import): el lint de scripts no lo conoce,
+// así que se referencia vía globalThis para no añadir dependencias.
+const fetchImpl = globalThis.fetch;
 import tailwindcss from '@tailwindcss/vite';
 import { build } from 'vite';
 
@@ -119,6 +123,135 @@ try {
   process.stdout.write(
     `Package consumer check passed: ${javascriptExports.length} JavaScript exports and both CSS exports resolved with Vite/Tailwind.\n`,
   );
+
+  // Fase 2 (issue #18): app Next.js 16.5.1 (App Router) consumiendo el
+  // paquete publicado vía `file:` + `transpilePackages`, compilada con
+  // Turbopack. Escenario canónico de librería cliente: página `'use client'`.
+  // Usa exports nombrados (`CardHeader`/`CardTitle`/`CardContent`) y no los
+  // estáticos (`Card.Header`): los proxies de cliente de Turbopack/RSC no
+  // exponen submódulos adjuntos con `Object.assign`, que llegan `undefined`
+  // al prerenderizar desde el servidor. Los componentes interactivos llevan
+  // `'use client'` en origen para que no se evalúen como código RSC.
+  const nextRoot = mkdtempSync(join(tmpdir(), 'buildertech-ui-next-consumer-'));
+  try {
+    mkdirSync(join(nextRoot, 'app'), { recursive: true });
+    writeFileSync(
+      join(nextRoot, 'package.json'),
+      JSON.stringify(
+        {
+          name: 'buildertech-ui-next-consumer',
+          private: true,
+          type: 'module',
+          scripts: {
+            dev: 'next dev --turbopack',
+            build: 'next build --turbopack',
+          },
+          dependencies: {
+            next: '16.5.1',
+            react: '19.3.1',
+            'react-dom': '19.3.1',
+            '@buildertechco/ui': `file:${packageRoot}`,
+          },
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+    writeFileSync(
+      join(nextRoot, 'next.config.mjs'),
+      "const nextConfig = { transpilePackages: ['@buildertechco/ui'] };\nexport default nextConfig;\n",
+    );
+    writeFileSync(
+      join(nextRoot, 'app', 'layout.js'),
+      'export default function RootLayout({ children }) {\n  return (\n    <html lang="es">\n      <body>{children}</body>\n    </html>\n  );\n}\n',
+    );
+    writeFileSync(
+      join(nextRoot, 'app', 'page.js'),
+      "'use client';\n" +
+        "import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@buildertechco/ui';\n" +
+        'export default function Page() {\n' +
+        '  return (\n' +
+        '    <main>\n' +
+        '      <Card padding="md">\n' +
+        '        <CardHeader>\n' +
+        '          <CardTitle>Probe</CardTitle>\n' +
+        '        </CardHeader>\n' +
+        '        <CardContent>\n' +
+        '          <Button>Hola</Button>\n' +
+        '          <Badge>OK</Badge>\n' +
+        '        </CardContent>\n' +
+        '      </Card>\n' +
+        '    </main>\n' +
+        '  );\n' +
+        '}\n',
+    );
+
+    const runNext = (args) =>
+      spawnSync('pnpm', args, {
+        cwd: nextRoot,
+        encoding: 'utf8',
+        timeout: 10 * 60 * 1000,
+      });
+
+    const install = runNext(['install']);
+    if (install.status !== 0) {
+      throw new Error(
+        `Next consumer install failed (${install.status}):\n${install.stdout}\n${install.stderr}`,
+      );
+    }
+
+    const buildResult = runNext(['exec', 'next', 'build', '--turbopack']);
+    if (buildResult.status !== 0) {
+      throw new Error(
+        `Next consumer build failed (${buildResult.status}):\n${buildResult.stdout}\n${buildResult.stderr}`,
+      );
+    }
+
+    // Smoke de dev con Turbopack: arranca el servidor, pide la home por HTTP
+    // y verifica que el markup contiene el contenido renderizado del DS.
+    // Polling acotado (90 s): el dev server no termina por sí solo, así que se
+    // mata al comprobar (o al agotar el plazo, con la salida completa).
+    const devServer = spawn(
+      'pnpm',
+      ['exec', 'next', 'dev', '--turbopack', '-p', '3100'],
+      { cwd: nextRoot, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    let devOutput = '';
+    const collect = (chunk) => {
+      devOutput += chunk;
+    };
+    devServer.stdout.on('data', collect);
+    devServer.stderr.on('data', collect);
+    try {
+      const deadline = Date.now() + 90_000;
+      let html = null;
+      while (Date.now() < deadline) {
+        try {
+          const response = await fetchImpl('http://localhost:3100/');
+          if (response.ok) {
+            html = await response.text();
+            break;
+          }
+        } catch {
+          // servidor aún arrancando; reintentar
+        }
+        await new Promise((resolvePromise) => setTimeout(resolvePromise, 1000));
+      }
+      if (!html || !html.includes('Probe') || !html.includes('Hola')) {
+        throw new Error(
+          `Next dev (Turbopack) smoke failed: home sin contenido del DS.\n${devOutput.slice(0, 4000)}`,
+        );
+      }
+    } finally {
+      devServer.kill('SIGTERM');
+    }
+
+    process.stdout.write(
+      'Next.js 16.5.1 consumer passed: build (Turbopack + transpilePackages) and dev smoke OK.\n',
+    );
+  } finally {
+    rmSync(nextRoot, { recursive: true, force: true });
+  }
 } finally {
   rmSync(consumerRoot, { recursive: true, force: true });
 }

@@ -23,9 +23,9 @@ Guía de trabajo para agentes y colaboradores del Design System `@buildertechco/
 | pnpm              | `12.23.0`                          |
 | React / React DOM | `19.3.1`                           |
 | TypeScript        | `5.9.3` (rango `^5.7.2`)           |
-| Vite              | `5.4.21`                           |
-| Vitest            | `4.1.12`                           |
-| Playwright        | `1.65.0` (Chromium 1254 instalado) |
+| Vite              | `8.4.1` (Rolldown)                 |
+| Vitest            | `5.1.2`                            |
+| Playwright        | `1.65.2` (Chromium 1255 instalado) |
 | Storybook         | `10.6.9`                           |
 | Tailwind CSS      | `4.3.5`                            |
 
@@ -83,6 +83,7 @@ docs/                         # Arquitectura, ADRs, componentes, tokens, guías
 
 ```bash
 pnpm build
+pnpm build:analyze            # build + dist/stats.html (treemap de bundle)
 pnpm build:storybook
 pnpm build:docs                # portal Docusaurus → website/build
 pnpm check:component-files
@@ -94,6 +95,7 @@ pnpm format                    # Prettier en todo el repositorio
 pnpm format:check              # verificar todo el repositorio sin modificar
 pnpm lint
 pnpm quality:verify            # typecheck + lint + check:design + test
+pnpm size-limit                # budgets de tamaño sobre dist/ (exige build previo)
 pnpm serve:docs                # servir website/build
 pnpm storybook                 # http://127.0.0.1:6006 (auto-open)
 pnpm test                      # unit + integration
@@ -123,7 +125,7 @@ pnpm typecheck
 - `preview-head.html` fuerza `#storybook-root { width: 100%; flex: 1 1 auto; }` para evitar el colapso de `layout: centered`.
 - El decorador global aplica `data-theme` en `<html>` y un contenedor de hasta 1280px: el contenido pequeño se centra y los componentes de ancho completo (tablas, formularios) ocupan el ancho disponible.
 - Addons: `@storybook/addon-links`, `@storybook/addon-a11y`, `@storybook/addon-docs` y `@storybook/addon-vitest`. Controls, Actions, Viewport, Backgrounds, Measure y Outline están en el core desde Storybook 9.
-- Tests de stories: Vitest browser mode con Chromium/Playwright. Requiere `~/.cache/ms-playwright/chromium-1254` (y `chromium_headless_shell-1254`).
+- Tests de stories: Vitest browser mode con Chromium/Playwright. Requiere `~/.cache/ms-playwright/chromium-1255` (y `chromium_headless_shell-1255`).
 
 ### Vitest
 
@@ -178,10 +180,10 @@ pnpm test:consumer
 pnpm build
 ```
 
-- **Estado verificado (2026-11-30)**: 919 tests unit/integration (68 archivos), 732 tests de Storybook en 64 archivos, 712 snapshots visuales, 0 violaciones `check:design`; cobertura 90.43% líneas / 82.95% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer`, `test:storybook` y `test:visual`.
+- **Estado verificado (2026-12-10)**: 939 tests unit/integration (70 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales, 0 violaciones `check:design`; cobertura 90.69% líneas / 83.44% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook` y `size-limit`. `test:visual` completo no re-ejecutado en la última ronda (sin cambios visuales).
 - **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
-- Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Visual Smoke, Security Audit) y release manual (`release.yml`); sin Husky. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md` y ADR-011. Los comandos completos están en `AGENTS.md`.
+- Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit) y release manual (`release.yml`); sin Husky. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md` y ADR-011. Los comandos completos están en `AGENTS.md`.
 
 ---
 

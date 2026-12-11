@@ -1,6 +1,6 @@
 # Arquitectura — @buildertechco/ui
 
-> **Versión**: 0.3.2 (borrador, no publicado) | **Fecha**: 2026-11-12 | **Estado**: Revisado contra el repositorio
+> **Versión**: 0.5.3 (borrador, no publicado) | **Fecha**: 2026-12-10 | **Estado**: Revisado contra el repositorio
 
 ---
 
@@ -15,7 +15,7 @@
 | **Versionado independiente**         | `0.1.0` publicado; `0.3.2` en preparación; `1.0.0` como objetivo de congelación. ADR-004                                                                             |
 | **Testing en capas**                 | Unit (Node), integration (jsdom), stories (Chromium) y regresión visual Playwright. ADR-005 / ADR-009                                                                |
 | **Regresión visual**                 | Playwright: 4 viewports × 2 temas = 8 proyectos; baselines locales ignoradas + smoke en CI. ADR-006 / ADR-010                                                        |
-| **Pipeline CI/CD**                   | GitHub Actions: 4 jobs (calidad, stories, smoke visual, auditoría) + release manual. ADR-011                                                                         |
+| **Pipeline CI/CD**                   | GitHub Actions: 5 jobs (calidad, stories, build & size, smoke visual, auditoría) + release manual. ADR-011                                                           |
 | **Validación visual**                | `check:design`: 12 reglas + guardarraíl anti-lógica-de-negocio. ADR-007                                                                                              |
 | **Catálogo vivo**                    | Storybook 10.6.9 con controles, a11y y component tests. ADR-009                                                                                                      |
 
@@ -64,7 +64,7 @@ src/test/                    # Setup de unit (Node) e integration (jsdom)
 e2e/visual/                  # 54 specs; baselines locales ignoradas (ADR-010)
 e2e/support/                 # global setup/teardown y utilidades
 .storybook/                  # main.ts, preview.tsx, preview-head.html, vitest.setup.ts
-scripts/                     # check-design, contract, component-files, suppressions
+scripts/                     # check-design, contract, component-files, suppressions, bundle-report (analyze)
 vitest.config.ts (test.projects)          # unit + integration + storybook
 playwright.config.ts         # 8 proyectos visuales
 ```

@@ -138,8 +138,10 @@ Decisiones aplicadas PR a PR (validación: versión estable, `pnpm audit` limpio
 | #39 | `tailwind-merge 2.6.2 → 3.7.3` (mayor)            | Aplicada: `extendTailwindMerge` sin cambios de firma en nuestro uso; unit classnames 13/13 + visual de componentes 248/248                                                         |
 | #43 | `@testing-library/jest-dom 6.9.1 → 8.0.0` (mayor) | Aplicada: v8 exige Vitest ≥5 (vigente) y `@testing-library/dom` peer (presente vía Testing Library)                                                                                |
 | #45 | `eslint-plugin-storybook 10.6.9 → 11.0.2` (mayor) | Aplicada solo el plugin y **fijada exacta** en `11.0.2` (peer `eslint>=8`; el rango `^` resolvía 11.0.3). El core a Storybook 11 queda fuera de alcance (migración mayor separada) |
-| #47 | `next 16.4.6 → 16.5.0`                            | Sin cambio de manifiesto: `next` es peer `>=14` y ya cubre 16.5.0; validado por `test:consumer`                                                                                    |
+| #47 | `next 16.4.6 → 16.5.0`                            | Sin cambio de manifiesto: `next` es peer `>=14` (piso histórico) y ya cubre 16.5.x (16.5.1 estable vigente); validado por `test:consumer`                                          |
 
 Parcheo transversal: override `css-what: 8.1.0` en `pnpm-workspace.yaml`. Tras aplicarlo, `pnpm audit` → **sin vulnerabilidades conocidas** (verificado además con `build:docs` y `build:storybook`, que ejercitan la cadena Docusaurus/webpack afectada).
 
 Verificación del grafo resultante (local, 2026-12-10): `quality:verify` 939 tests, `test:static` 7/7 + CVD, `test:coverage` 90.67% líneas, `test:consumer` 69 exports JS + 2 CSS, `build`, `build:storybook` (0 avisos de directiva), `test:storybook` 735, `build:docs` — todo en verde. Bump **patch** `0.5.1 → 0.5.2` (sin cambios de API pública ni de componentes aplicables a consumidores).
+
+> **Alineación Next (2026-12-10)**: el objetivo de validación de la issue #18 es Next.js **16.x** (objetivo `16.5.1`, última estable 16.x); el «14+» original es el piso del peer (`>=14`), no el objetivo. Catálogo `next` corregido a `16.5.1` (última estable 16.x del registro; `next` no está en el manifiesto de este repo, solo como referencia del catálogo).

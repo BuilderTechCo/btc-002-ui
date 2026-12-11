@@ -1,6 +1,6 @@
 {
   "name": "@buildertechco/ui",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "BuilderTech Design System — Tokens, componentes, utilidades y validación",
   "repository": {
     "type": "git",
@@ -369,6 +369,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:analyze": "ANALYZE=true pnpm run build",
     "build:docs": "docusaurus build website",
     "build:storybook": "NODE_OPTIONS=--disable-warning=DEP0205 storybook build",
     "build:watch": "tsc --watch",
@@ -386,9 +387,10 @@
     "lint:fix": "eslint src --ext .ts,.tsx --fix && eslint e2e --ext .ts,.tsx --fix && eslint scripts --ext .ts,.tsx,.mjs --fix",
     "lint:scripts": "eslint scripts --ext .ts,.tsx,.mjs --max-warnings 0 --report-unused-disable-directives",
     "lint:src": "eslint src --ext .ts,.tsx --max-warnings 0 --report-unused-disable-directives",
-    "prepublishOnly": "pnpm run quality:verify && pnpm run build && pnpm run check:component-files && pnpm run check:contract && pnpm run check:suppressions && pnpm run test:docs-contract && pnpm run test:consumer",
+    "prepublishOnly": "pnpm run quality:verify && pnpm run build && pnpm run check:component-files && pnpm run check:contract && pnpm run check:suppressions && pnpm run test:docs-contract && pnpm run size-limit && pnpm run test:consumer",
     "quality:verify": "pnpm run typecheck && pnpm run lint && pnpm run check:design && pnpm run test",
     "serve:docs": "docusaurus serve website",
+    "size-limit": "size-limit",
     "storybook": "NODE_OPTIONS=--disable-warning=DEP0205 storybook dev -p 6006 --no-open",
     "test": "vitest run --project=unit --project=integration",
     "test:consumer": "node scripts/test-package-consumer.mjs",
@@ -426,6 +428,7 @@
     "@eslint/js": "^9.13.0",
     "@playwright/test": "^1.65.2",
     "@radix-ui/react-slot": "^1.5.0",
+    "@size-limit/file": "14.3.0",
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-docs": "10.6.9",
     "@storybook/addon-links": "10.6.9",
@@ -461,6 +464,8 @@
     "prettier": "^3.10.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "rollup-plugin-visualizer": "7.3.0",
+    "size-limit": "14.3.0",
     "storybook": "10.6.9",
     "tsx": "^4.19.1",
     "typescript": "5",
@@ -475,5 +480,41 @@
   "publishConfig": {
     "access": "restricted",
     "registry": "https://npm.pkg.github.com"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "barrel raíz (dist/index.js)",
+      "path": "dist/index.js",
+      "limit": "8 KB",
+      "gzip": true,
+      "brotli": false
+    },
+    {
+      "name": "componentes (dist/components/**/*.js)",
+      "path": "dist/components/**/*.js",
+      "limit": "130 KB",
+      "gzip": true,
+      "brotli": false
+    },
+    {
+      "name": "lib (dist/lib/**/*.js)",
+      "path": "dist/lib/**/*.js",
+      "limit": "12 KB",
+      "gzip": true,
+      "brotli": false
+    },
+    {
+      "name": "CSS (dist/styles/*.css)",
+      "path": "dist/styles/*.css",
+      "limit": "100 KB",
+      "brotli": false
+    },
+    {
+      "name": "JS total (dist/**/*.js)",
+      "path": "dist/**/*.js",
+      "limit": "150 KB",
+      "gzip": true,
+      "brotli": false
+    }
+  ]
 }
