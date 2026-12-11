@@ -15,7 +15,7 @@ ver ADR-010).
 
 ## Decisión
 
-**GitHub Actions con cuatro jobs independientes** en
+**GitHub Actions con cinco jobs independientes** en
 `.github/workflows/ci.yml` (PRs y pushes a `main`/`develop`), publicación
 manual separada en `.github/workflows/release.yml` y Dependabot semanal.
 
@@ -24,6 +24,7 @@ manual separada en `.github/workflows/release.yml` y Dependabot semanal.
 | Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`    | PR + push  |
 | Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                            | PR + push  |
 | Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots) | PR + push  |
+| Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18) | PR + push  |
 | Security Audit   | `pnpm audit --audit-level=high`                                                                          | PR + push  |
 | Publish (manual) | Gates + `pnpm publish` a GitHub Packages (`workflow_dispatch`, sin bump/tag)                             | Manual     |
 
@@ -38,7 +39,7 @@ Principios aplicados:
 - **`check:contract` construye `dist/` internamente** (`build` embebido en el
   script), así que es autosuficiente tanto suelto como dentro de
   `test:static`/`prepublishOnly` sin depender del orden del job.
-- **Sin job agregador ni matriz de 11 jobs**: cuatro jobs independientes,
+- **Sin job agregador ni matriz de 11 jobs**: cinco jobs independientes,
   cada uno con su propio timeout (10–20 min). La protección de rama
   (checks obligatorios, aprobaciones) es configuración de GitHub Settings,
   no versionable en el repositorio.
@@ -62,7 +63,7 @@ Principios aplicados:
 - **Pros**: fallos aislados por gate y `needs` explícitos.
 - **Cons**: once instalaciones de dependencias por run; más superficie de
   configuración para el mismo resultado.
-- **Por qué no**: cuatro jobs cubren los mismos gates con menos coste; la
+- **Por qué no**: cinco jobs cubren los mismos gates con menos coste; la
   agregación la hace la protección de rama de GitHub.
 
 ### Runner propio o plataforma externa (GitLab, runners self-hosted)
