@@ -6,11 +6,11 @@ reproducir un fallo en local. La decisión de fondo está en
 
 ## Workflows versionados
 
-| Archivo                         | Disparador                   | Qué hace                                                                           |
-| :------------------------------ | :--------------------------- | :--------------------------------------------------------------------------------- |
-| `.github/workflows/ci.yml`      | PR y push a `main`/`develop` | 5 jobs: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit |
-| `.github/workflows/release.yml` | Manual (`workflow_dispatch`) | Gates previos + `pnpm publish` a GitHub Packages (sin bump/tag)                    |
-| `.github/dependabot.yml`        | Semanal (lunes 06:00)        | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                        |
+| Archivo                         | Disparador                                | Qué hace                                                                           |
+| :------------------------------ | :---------------------------------------- | :--------------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`      | PR y push a `main`/`develop`              | 5 jobs: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit |
+| `.github/workflows/release.yml` | Manual (`workflow_dispatch`, solo `main`) | 8 gates previos + `pnpm publish` a GitHub Packages (sin bump automático)           |
+| `.github/dependabot.yml`        | Semanal (lunes 06:00)                     | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                        |
 
 No hay Husky, commitlint, CodeQL ni workflow de baselines en este pipeline:
 la validación local obligatoria sigue siendo la fuente pre-commit y CI la
@@ -47,10 +47,14 @@ Notas que explican el orden:
 
 - Solo manual desde Actions → _Release_ → _Run workflow_.
 - Permisos: `contents: read` + `packages: write` (solo este job publica).
-- Ejecuta `quality:verify`, `test:static`, `test:consumer` y `build` antes
-  de `pnpm publish` contra `https://npm.pkg.github.com`.
-- **No** hace bump, commit ni tag: la versión y el CHANGELOG se resuelven en
-  la PR según `docs/gobernanza/versionado.md` y ADR-004.
+- Ejecuta, en orden, `format:check`, `quality:verify`, `test:static`,
+  `test:storybook`, smoke visual (`iframe.visual.spec.ts`), `test:consumer`,
+  `build` y `size-limit` antes de `pnpm publish` contra
+  `https://npm.pkg.github.com`; con `dry-run: true` valida sin publicar.
+- Solo desde `main` (guard por ref); el tag `vX.Y.Z` y la GitHub Release son
+  pasos humanos manuales posteriores a un publish exitoso, no del workflow.
+- **No** hace bump ni commit: la versión y el CHANGELOG se resuelven en la PR
+  de cada issue según `docs/gobernanza/versionado.md` y ADR-004.
 
 ## Reproducir un fallo de CI en local
 
