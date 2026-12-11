@@ -11,11 +11,11 @@ reproducir un fallo en local. La decisión de fondo está en
 
 ## Workflows versionados
 
-| Archivo                         | Disparador                   | Qué hace                                                             |
-| :------------------------------ | :--------------------------- | :------------------------------------------------------------------- |
-| `.github/workflows/ci.yml`      | PR y push a `main`/`develop` | 4 jobs: Quality Gates, Storybook Tests, Visual Smoke, Security Audit |
-| `.github/workflows/release.yml` | Manual (`workflow_dispatch`) | Gates previos + `pnpm publish` a GitHub Packages (sin bump/tag)      |
-| `.github/dependabot.yml`        | Semanal (lunes 06:00)        | PRs de actualización npm (límite 10, prefijo `chore(deps)`)          |
+| Archivo                         | Disparador                   | Qué hace                                                                           |
+| :------------------------------ | :--------------------------- | :--------------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`      | PR y push a `main`/`develop` | 5 jobs: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit |
+| `.github/workflows/release.yml` | Manual (`workflow_dispatch`) | Gates previos + `pnpm publish` a GitHub Packages (sin bump/tag)                    |
+| `.github/dependabot.yml`        | Semanal (lunes 06:00)        | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                        |
 
 No hay Husky, commitlint, CodeQL ni workflow de baselines en este pipeline:
 la validación local obligatoria sigue siendo la fuente pre-commit y CI la
@@ -26,12 +26,13 @@ refuerza (issue #19 pendiente de hooks; CodeQL/SBOM/provenance en #20).
 Permisos mínimos (`contents: read`), concurrencia por rama con cancelación
 de la corrida anterior e instalación siempre con `--frozen-lockfile`.
 
-| Job             | Pasos (en orden)                                                                                           | Timeout |
-| :-------------- | :--------------------------------------------------------------------------------------------------------- | :------ |
-| Quality Gates   | `pnpm build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer` | 20 min  |
-| Storybook Tests | Instala Chromium → `pnpm test:storybook` (Vitest browser)                                                  | 20 min  |
-| Visual Smoke    | `pnpm build:storybook` → spec `iframe` en `light-laptop`/`dark-desktop`; artifact si falla                 | 20 min  |
-| Security Audit  | `pnpm audit --audit-level=high`                                                                            | 10 min  |
+| Job             | Pasos (en orden)                                                                                                 | Timeout |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------- | :------ |
+| Quality Gates   | `pnpm build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`       | 20 min  |
+| Storybook Tests | Instala Chromium → `pnpm test:storybook` (Vitest browser)                                                        | 20 min  |
+| Build & Size    | `pnpm build:analyze` → `pnpm size-limit` (budgets de `performance-budgets.md`); sube `dist/stats.html` (30 días) | 20 min  |
+| Visual Smoke    | `pnpm build:storybook` → spec `iframe` en `light-laptop`/`dark-desktop`; artifact si falla                       | 20 min  |
+| Security Audit  | `pnpm audit --audit-level=high`                                                                                  | 10 min  |
 
 Notas que explican el orden:
 

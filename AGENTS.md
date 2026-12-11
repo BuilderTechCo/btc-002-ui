@@ -90,6 +90,7 @@ BuilderTech.
   - Regresión visual: `pnpm test:visual`.
   - Prueba de consumo del paquete: `pnpm test:consumer`.
   - Build: `pnpm build`.
+  - Budgets de tamaño: `pnpm size-limit` (exige `build` previo; también en `prepublishOnly`).
 - Si una verificación falla o no puede ejecutarse, no se considera aprobada:
   informa el resultado y bloquea el commit hasta resolverlo. No omitas pruebas,
   no reduzcas su alcance ni afirmes que pasaron sin haberlas ejecutado.

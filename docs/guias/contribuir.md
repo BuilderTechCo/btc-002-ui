@@ -108,7 +108,7 @@ pnpm test:visual --update-snapshots
 pnpm exec playwright install chromium
 ```
 
-`test:storybook` y `test:visual` usan Chromium de Playwright (versión resuelta actual: 1.65.0 → Chromium 1254).
+`test:storybook` y `test:visual` usan Chromium de Playwright (versión resuelta actual: 1.65.2 → Chromium 1255).
 
 ---
 

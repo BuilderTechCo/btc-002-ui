@@ -2,6 +2,8 @@
 // Input accesible con label, invalid, help, iconos, clearable y password toggle.
 // Apariencia: default, filled, outline | Tamaños: sm, md, lg
 
+'use client';
+
 import {
   forwardRef,
   useEffect,

@@ -2,6 +2,8 @@
 // Select nativo accesible + combobox/listbox propio para búsqueda y múltiple.
 // Apariencia: default, filled, outline | Tamaños: sm, md, lg | Estados: invalid, disabled, loading
 
+'use client';
+
 import {
   forwardRef,
   useEffect,

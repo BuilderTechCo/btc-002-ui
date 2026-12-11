@@ -159,6 +159,7 @@ const sidebars: SidebarsConfig = {
         'arquitectura/indice',
         'gobernanza/cumplimiento',
         'gobernanza/versionado',
+        'gobernanza/performance-budgets',
       ],
     },
     {

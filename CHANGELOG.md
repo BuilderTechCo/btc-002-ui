@@ -7,6 +7,29 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.3] — Borrador (sin publicar)
+
+> `0.5.2` → `0.5.3` (**patch**, según `docs/gobernanza/versionado.md`): observabilidad de bundle size y budgets automáticos (issue #18). Incluye corrección de compatibilidad RSC detectada al validar con Next.js. Esta versión **no está publicada**.
+
+### Agregado
+
+- **Bundle analyzer**: `pnpm build:analyze` genera `dist/stats.html` (treemap de `rollup-plugin-visualizer` con gzip/brotli) desde un bundle efímero del barrel; el build normal (`pnpm build`) no se ve afectado.
+- **Size budgets**: campo `size-limit` en `package.json` (barrel 8 KB gzip, componentes 130 KB, lib 12 KB, CSS 100 KB, JS total 150 KB gzip) medidos con `@size-limit/file` sobre el artefacto `dist/`; `pnpm size-limit` falla si se exceden.
+- **CI**: job `build-and-size` en `.github/workflows/ci.yml` (`build:analyze` → `size-limit`) con el reporte subido como artifact `bundle-report` (retención 30 días).
+- **Consumer Next.js**: `pnpm test:consumer` suma una fase real de app Next.js **16.5.1** (App Router, `transpilePackages`) con build Turbopack y smoke de dev verificando el markup renderizado.
+- **Gobernanza**: `docs/gobernanza/performance-budgets.md` (+ espejo en el portal) con tabla de budgets, baseline medida el 2026-12-10, proceso de excepción y registro de cambios.
+
+### Corregido
+
+- **Compatibilidad RSC (Next.js)**: `Card`, `CopyButton`, `Select` y `TextField` usaban hooks/contexto sin la directiva `'use client'`, por lo que Turbopack los evaluaba como código de servidor RSC (`createContext is not a function` al prerenderizar). Quedan marcados como client components (directiva tras el bloque de comentarios inicial, mismo patrón que los otros 18 componentes interactivos del DS).
+
+### Verificación
+
+- `pnpm size-limit` en verde sobre la baseline (JS total 118.9 KB gzip, CSS 71.47 KB); `pnpm build:analyze` genera el treemap.
+- `quality:verify` (939 tests), `test:static` (7/7), `test:coverage`, `test:consumer` (69 exports JS + 2 CSS + fase Next 16.5.1 Turbopack), `build:storybook` (0 avisos), `test:storybook` (735) y `build:docs` — todo en verde tras el grafo resultante.
+
+---
+
 ## [0.5.2] — Borrador (sin publicar)
 
 > `0.5.1` → `0.5.2` (**patch**, según `docs/gobernanza/versionado.md`): validación de seguridad de dependencias (issue #52). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.

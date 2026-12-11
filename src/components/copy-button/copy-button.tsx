@@ -2,6 +2,8 @@
 // Botón para copiar al portapapeles con feedback visual.
 // Glosario v1.0.0: `emphasis` (variant), `icon` (leftIcon), `label` (aria-label).
 
+'use client';
+
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { clsx } from '@/lib/classnames';
 import { Button } from '../button';
