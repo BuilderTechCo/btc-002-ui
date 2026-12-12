@@ -7,6 +7,32 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.4] — Borrador (sin publicar)
+
+> `0.5.3` → `0.5.4` (**patch**, según `docs/gobernanza/versionado.md`): pipeline CI/CD completo en GitHub Actions (issue #19). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.
+
+### Cambiado
+
+- **Setup compartido en CI**: acción compuesta local `.github/actions/setup` (pnpm + Node 26 + caché pnpm + `--frozen-lockfile`; Chromium y `registry-url` opcionales por input), con `actions/checkout` previo en cada job (las acciones locales se resuelven desde el workspace).
+- **Release manual endurecido**: `release.yml` ejecuta los 8 gates previos (`format:check` → `quality:verify` → `test:static` → `test:storybook` → smoke visual → `test:consumer` → `build` → `size-limit`), instala Chromium, configura el registry de GitHub Packages, exige la rama `main` y acepta `dry-run` para validar sin publicar. Sin bump automático.
+- **Dependencias fijadas actualizadas**: `lucide-react 1.87.0 → 1.88.0` (runtime; manifiesto + catálogo) y `eslint-plugin-storybook 11.0.2 → 11.0.3` (dev), ambas exactas. `next` se mantiene como peer `>=14` validado en 16.5.1 vía `test:consumer`, sin cambio de manifiesto.
+- **Sin `paths-ignore` en CI**: los cambios solo de documentación también ejecutan el pipeline (`test:static`/`test:docs-contract` validan la documentación), alineado con los gates obligatorios de `AGENTS.md`/`CLAUDE.md`.
+
+### Agregado
+
+- **Guía de release**: `docs/guias/release.md` (+ espejo en el portal) con el flujo manual completo (bump por issue en su PR, dispatch en `main`, publish, y tag `vX.Y.Z` + GitHub Release como pasos humanos posteriores).
+- **Badges** de CI y Release en `README.md`.
+
+### Corregido
+
+- **Flujo de release documentado**: corregida la descripción del mecanismo (no genera releases GitHub Packages de forma automática); tag y Release quedan como pasos manuales, como en el historial `v0.5.x` (ADR-004).
+
+### Verificación
+
+- YAML de workflows y acción compuesta válidos; `pnpm format:check`, `pnpm test:docs-contract` (7/7), `pnpm test:static`, `pnpm quality:verify` (939 tests), `pnpm test:storybook` (735), `pnpm test:consumer` (69 exports JS + 2 CSS + Next.js 16.5.1), smoke visual (`iframe.visual.spec.ts`, 2 proyectos) y `pnpm build:docs` (ruta `/docs/guias/release` generada) — todo en verde. El upgrade de dependencias se validó además con `pnpm audit` sin vulnerabilidades, `size-limit` sin cambios de tamaño y regresión visual completa `pnpm test:visual` **712/712** contra las baselines locales.
+
+---
+
 ## [0.5.3] — Borrador (sin publicar)
 
 > `0.5.2` → `0.5.3` (**patch**, según `docs/gobernanza/versionado.md`): observabilidad de bundle size y budgets automáticos (issue #18). Incluye corrección de compatibilidad RSC detectada al validar con Next.js. Esta versión **no está publicada**.

@@ -24,14 +24,14 @@ ver ADR-010).
 `.github/workflows/ci.yml` (PRs y pushes a `main`/`develop`), publicación
 manual separada en `.github/workflows/release.yml` y Dependabot semanal.
 
-| Job              | Qué ejecuta                                                                                              | Disparador |
-| :--------------- | :------------------------------------------------------------------------------------------------------- | :--------- |
-| Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`    | PR + push  |
-| Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                            | PR + push  |
-| Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots) | PR + push  |
-| Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18) | PR + push  |
-| Security Audit   | `pnpm audit --audit-level=high`                                                                          | PR + push  |
-| Publish (manual) | Gates + `pnpm publish` a GitHub Packages (`workflow_dispatch`, sin bump/tag)                             | Manual     |
+| Job              | Qué ejecuta                                                                                                                                              | Disparador |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`                                                    | PR + push  |
+| Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                                                                            | PR + push  |
+| Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots)                                                 | PR + push  |
+| Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18)                                                 | PR + push  |
+| Security Audit   | `pnpm audit --audit-level=high`                                                                                                                          | PR + push  |
+| Publish (manual) | 8 gates (`format:check` → … → `size-limit`) + `pnpm publish` a GitHub Packages (`workflow_dispatch` solo en `main`, `dry-run` opcional, sin bump/commit) | Manual     |
 
 Principios aplicados:
 
@@ -41,6 +41,12 @@ Principios aplicados:
   una corrida nueva cancela la anterior de la misma ref.
 - **Cache de pnpm** (`actions/setup-node` con `cache: pnpm`); instalación
   siempre con `--frozen-lockfile`.
+- **Setup compartido**: acción compuesta local `.github/actions/setup`
+  (pnpm + Node 26 + caché pnpm; Chromium y `registry-url` opcionales por
+  input). Cada job hace `actions/checkout` antes de usarla: las acciones
+  locales se resuelven desde el workspace.
+- **Sin `paths-ignore`**: los cambios solo de documentación también ejecutan
+  CI (`test:static`/`test:docs-contract` validan la documentación).
 - **`check:contract` construye `dist/` internamente** (`build` embebido en el
   script), así que es autosuficiente tanto suelto como dentro de
   `test:static`/`prepublishOnly` sin depender del orden del job.

@@ -5,7 +5,7 @@ sidebar_label: 'Arquitectura — @buildertechco/ui'
 
 # Arquitectura — @buildertechco/ui
 
-> **Versión**: 0.5.3 (borrador, no publicado) | **Fecha**: 2026-12-10 | **Estado**: Revisado contra el repositorio
+> **Versión**: 0.5.4 (borrador, no publicado) | **Fecha**: 2026-12-11 | **Estado**: Revisado contra el repositorio
 
 ---
 
