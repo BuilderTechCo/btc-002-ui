@@ -1,0 +1,22 @@
+# Fast checks sobre lo staged (objetivo < 30 s; los gates completos de
+# AGENTS.md siguen siendo obligatorios antes de PR y los corre CI).
+
+set -e
+
+staged_files=$(git diff --cached --name-only --diff-filter=ACM)
+
+if [ -z "$staged_files" ]; then
+  exit 0
+fi
+
+# shellcheck disable=SC2086 -- las rutas del repo no contienen espacios
+pnpm exec prettier --check --ignore-unknown $staged_files
+
+lint_files=$(printf '%s\n' "$staged_files" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
+
+if [ -n "$lint_files" ]; then
+  printf '%s\n' "$lint_files" | xargs pnpm exec eslint
+fi
+
+pnpm check:design
+pnpm typecheck

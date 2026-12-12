@@ -15,6 +15,8 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 - **Setup compartido en CI**: acción compuesta local `.github/actions/setup` (pnpm + Node 26 + caché pnpm + `--frozen-lockfile`; Chromium y `registry-url` opcionales por input), con `actions/checkout` previo en cada job (las acciones locales se resuelven desde el workspace).
 - **Release manual endurecido**: `release.yml` ejecuta los 8 gates previos (`format:check` → `quality:verify` → `test:static` → `test:storybook` → smoke visual → `test:consumer` → `build` → `size-limit`), instala Chromium, configura el registry de GitHub Packages, exige la rama `main` y acepta `dry-run` para validar sin publicar. Sin bump automático.
+- **Hooks locales Husky + commitlint**: `prepare` activa `pre-commit` (fast checks staged: formato, lint, `check:design`, `typecheck`; ~18 s) y `commit-msg` (Conventional Commits con tipo `security`), fijados exactos (husky 9.1.7, commitlint 21.3.0).
+- **CI**: caché de navegadores Playwright por lockfile, permisos mínimos por job, artifacts JUnit (`test-results`, 30 días) y `dist` (7 días), y groups de Dependabot (development + peer).
 - **Dependencias fijadas actualizadas**: `lucide-react 1.87.0 → 1.88.0` (runtime; manifiesto + catálogo) y `eslint-plugin-storybook 11.0.2 → 11.0.3` (dev), ambas exactas. `next` se mantiene como peer `>=14` validado en 16.5.1 vía `test:consumer`, sin cambio de manifiesto.
 - **Sin `paths-ignore` en CI**: los cambios solo de documentación también ejecutan el pipeline (`test:static`/`test:docs-contract` validan la documentación), alineado con los gates obligatorios de `AGENTS.md`/`CLAUDE.md`.
 

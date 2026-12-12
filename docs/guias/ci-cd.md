@@ -12,9 +12,11 @@ reproducir un fallo en local. La decisión de fondo está en
 | `.github/workflows/release.yml` | Manual (`workflow_dispatch`, solo `main`) | 8 gates previos + `pnpm publish` a GitHub Packages (sin bump automático)           |
 | `.github/dependabot.yml`        | Semanal (lunes 06:00)                     | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                        |
 
-No hay Husky, commitlint, CodeQL ni workflow de baselines en este pipeline:
-la validación local obligatoria sigue siendo la fuente pre-commit y CI la
-refuerza (issue #19 pendiente de hooks; CodeQL/SBOM/provenance en #20).
+Husky + commitlint corren solo en local (`.husky/pre-commit` sobre lo staged
+—formato, lint, `check:design`, `typecheck`— y `.husky/commit-msg`); la
+validación local obligatoria completa y CI siguen siendo la fuente de verdad.
+No hay CodeQL ni workflow de baselines en este pipeline (CodeQL/SBOM/
+provenance en #20; baselines según ADR-010).
 
 ## Jobs de `ci.yml`
 
