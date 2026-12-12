@@ -15,14 +15,13 @@ on:
         default: false
         required: false
 
-permissions:
-  contents: read
-  packages: write
-
 jobs:
   publish:
     name: Publish to GitHub Packages
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

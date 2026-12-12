@@ -6,9 +6,6 @@ on:
   push:
     branches: [main, develop]
 
-permissions:
-  contents: read
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -17,6 +14,8 @@ jobs:
   quality:
     name: Quality Gates
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -29,14 +28,27 @@ jobs:
         run: pnpm quality:verify
       - name: Contratos y verificaciones estáticas
         run: pnpm test:static
-      - name: Cobertura (umbral 80%)
-        run: pnpm test:coverage
+      - name: Cobertura (umbral 80%) y reporte JUnit
+        run: pnpm exec vitest run --project=unit --project=integration --coverage --reporter=default --reporter=junit --outputFile.junit=./test-results/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 30
       - name: Consumo del paquete
         run: pnpm test:consumer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
 
   storybook:
     name: Storybook Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +61,8 @@ jobs:
   build-and-size:
     name: Build & Size Budgets
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -67,6 +81,8 @@ jobs:
   visual-smoke:
     name: Visual Smoke
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -89,6 +105,8 @@ jobs:
   security:
     name: Security Audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

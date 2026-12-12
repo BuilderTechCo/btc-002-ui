@@ -311,7 +311,7 @@ manualmente en Settings → Branches**; no puede versionarse en el repositorio.
 
 ## 8. Release
 
-No hay Husky ni Changesets instalados; CI existe (`.github/workflows/ci.yml`). El release es manual.
+Husky + commitlint están instalados y se activan con `prepare` al instalar: `pre-commit` corre fast checks sobre lo staged (< 30 s; no sustituyen los gates completos) y `commit-msg` valida Conventional Commits. No hay Changesets; CI existe (`.github/workflows/ci.yml`) y el release es manual.
 
 Los comandos de commit, tag y publicación siguientes son para responsables
 humanos autorizados. Los agentes no hacen commit, push, merge ni PR; tampoco

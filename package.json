@@ -387,6 +387,7 @@
     "lint:fix": "eslint src --ext .ts,.tsx --fix && eslint e2e --ext .ts,.tsx --fix && eslint scripts --ext .ts,.tsx,.mjs --fix",
     "lint:scripts": "eslint scripts --ext .ts,.tsx,.mjs --max-warnings 0 --report-unused-disable-directives",
     "lint:src": "eslint src --ext .ts,.tsx --max-warnings 0 --report-unused-disable-directives",
+    "prepare": "husky",
     "prepublishOnly": "pnpm run quality:verify && pnpm run build && pnpm run check:component-files && pnpm run check:contract && pnpm run check:suppressions && pnpm run test:docs-contract && pnpm run size-limit && pnpm run test:consumer",
     "quality:verify": "pnpm run typecheck && pnpm run lint && pnpm run check:design && pnpm run test",
     "serve:docs": "docusaurus serve website",
@@ -420,6 +421,8 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
@@ -459,6 +462,7 @@
     "eslint-plugin-storybook": "11.0.3",
     "eslint-plugin-testing-library": "^7.16.2",
     "glob": "^13.0.7",
+    "husky": "9.1.7",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",

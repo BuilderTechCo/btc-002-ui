@@ -12,3 +12,11 @@ updates:
     labels:
       - dependencies
       - automated
+    groups:
+      dev-dependencies:
+        dependency-type: 'development'
+      peer-dependencies:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - 'next'
