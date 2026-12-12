@@ -8,7 +8,10 @@
 >
 > Se versiona y publica de forma independiente en GitHub Packages. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada y el estado de cada versión.
 
-[![Version](https://img.shields.io/badge/version-0.5.3-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
+[![Version](https://img.shields.io/badge/version-0.5.4-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
+[![CI](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/ci.yml)
+[![Release](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/release.yml/badge.svg)](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/release.yml)
+[![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-restricted-blue)](https://github.com/BuilderTechCo/btc-002-ui/packages)
 
 ## En cifras
 
@@ -39,7 +42,7 @@ npm config set --location=user //npm.pkg.github.com/:_authToken "$NODE_AUTH_TOKE
 pnpm --filter @buildertech/web add @buildertechco/ui@0.1.0
 ```
 
-El ejemplo usa `0.1.0` como referencia mínima estable. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada vigente antes de instalar (en preparación: `0.5.3`).
+El ejemplo usa `0.1.0` como referencia mínima estable. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada vigente antes de instalar (en preparación: `0.5.4`).
 La raíz del monorepo configura `@buildertechco:registry=https://npm.pkg.github.com` en `.npmrc`; las credenciales se configuran a nivel de usuario porque pnpm 12 no expande variables de entorno para tokens en un `.npmrc` versionado. En GitHub Actions, configura `GITHUB_TOKEN` con permiso `packages: read` y proporciona el token al registry mediante un `.npmrc` temporal de usuario. El repositorio del paquete y el monorepo son repositorios Git separados; no se instala con `workspace:*`. Antes de instalar, confirma que la versión solicitada está publicada en GitHub Packages.
 
 ### Configuración CSS (Tailwind v4, CSS-first)
@@ -157,7 +160,7 @@ flowchart LR
 | **Distribución por CSS**             | El consumidor importa una sola línea de `globals.css`                                                 |
 | **Cero dependencias de UI externas** | Dialog, Select, DropdownMenu, Toast, Label, Separator y Slot son nativos                              |
 | **Cero lógica de negocio**           | Componentes presentacionales: reciben props, renderizan UI y emiten eventos                           |
-| **Versionado independiente**         | Publicación en GitHub Packages; borrador `0.5.3` en preparación; `1.0.0` como objetivo de congelación |
+| **Versionado independiente**         | Publicación en GitHub Packages; borrador `0.5.4` en preparación; `1.0.0` como objetivo de congelación |
 | **Paquete publicado `dist`-only**    | `files: ["dist"]`; el repositorio sí incluye tests, e2e, Storybook y scripts                          |
 | **Testing en capas**                 | Unit (Node), integration (jsdom), stories (Chromium) y regresión visual (Playwright)                  |
 

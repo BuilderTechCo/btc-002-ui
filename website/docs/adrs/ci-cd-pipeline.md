@@ -24,23 +24,33 @@ ver ADR-010).
 `.github/workflows/ci.yml` (PRs y pushes a `main`/`develop`), publicación
 manual separada en `.github/workflows/release.yml` y Dependabot semanal.
 
-| Job              | Qué ejecuta                                                                                              | Disparador |
-| :--------------- | :------------------------------------------------------------------------------------------------------- | :--------- |
-| Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`    | PR + push  |
-| Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                            | PR + push  |
-| Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots) | PR + push  |
-| Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18) | PR + push  |
-| Security Audit   | `pnpm audit --audit-level=high`                                                                          | PR + push  |
-| Publish (manual) | Gates + `pnpm publish` a GitHub Packages (`workflow_dispatch`, sin bump/tag)                             | Manual     |
+| Job              | Qué ejecuta                                                                                                                                              | Disparador |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| Quality Gates    | `build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`                                                    | PR + push  |
+| Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                                                                            | PR + push  |
+| Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots)                                                 | PR + push  |
+| Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18)                                                 | PR + push  |
+| Security Audit   | `pnpm audit --audit-level=high`                                                                                                                          | PR + push  |
+| Publish (manual) | 8 gates (`format:check` → … → `size-limit`) + `pnpm publish` a GitHub Packages (`workflow_dispatch` solo en `main`, `dry-run` opcional, sin bump/commit) | Manual     |
 
 Principios aplicados:
 
-- **Permisos mínimos**: `contents: read` en CI; `packages: write` solo en el
-  job de publicación.
+- **Permisos mínimos por job**: `contents: read` declarado en cada job de CI;
+  `packages: write` solo en el job de publicación de `release.yml`.
 - **Concurrencia por rama** (`ci-${{ github.ref }}`, `cancel-in-progress: true`):
   una corrida nueva cancela la anterior de la misma ref.
 - **Cache de pnpm** (`actions/setup-node` con `cache: pnpm`); instalación
   siempre con `--frozen-lockfile`.
+- **Caché de navegadores Playwright** (`~/.cache/ms-playwright`, clave por hash
+  de `pnpm-lock.yaml`) solo en los jobs que instalan Chromium; si hay hit se
+  omite la descarga. Artifacts: JUnit y `dist` en Quality Gates, `stats.html`
+  en Build & Size y reporte Playwright si Visual Smoke falla.
+- **Setup compartido**: acción compuesta local `.github/actions/setup`
+  (pnpm + Node 26 + caché pnpm; Chromium y `registry-url` opcionales por
+  input). Cada job hace `actions/checkout` antes de usarla: las acciones
+  locales se resuelven desde el workspace.
+- **Sin `paths-ignore`**: los cambios solo de documentación también ejecutan
+  CI (`test:static`/`test:docs-contract` validan la documentación).
 - **`check:contract` construye `dist/` internamente** (`build` embebido en el
   script), así que es autosuficiente tanto suelto como dentro de
   `test:static`/`prepublishOnly` sin depender del orden del job.
@@ -48,8 +58,11 @@ Principios aplicados:
   cada uno con su propio timeout (10–20 min). La protección de rama
   (checks obligatorios, aprobaciones) es configuración de GitHub Settings,
   no versionable en el repositorio.
-- **Sin Husky ni commitlint**: la validación local obligatoria sigue siendo
-  la fuente de verdad pre-commit; CI la refuerza, no la sustituye.
+- **Husky + commitlint en local**: `pre-commit` corre fast checks sobre lo
+  staged (formato `--ignore-unknown`, lint de archivos staged, `check:design`
+  y `typecheck`; ~18 s medidos frente a ~90 s de los comandos completos) y
+  `commit-msg` valida Conventional Commits (incluido el tipo `security`). Son
+  complemento veloz: los gates completos siguen obligatorios y CI los refuerza.
 
 ### Seguridad y dependencias
 
@@ -83,7 +96,8 @@ Principios aplicados:
 - **Pros**: feedback pre-commit inmediato.
 - **Cons**: no sustituye la validación en PR ni el historial de CI.
 - **Por qué no**: se priorizó el enforcement en servidor; los hooks locales
-  quedan como mejora futura (issue #19).
+  se implementaron después como complemento (2026-12-11, issue #19),
+  nunca como único enforcement.
 
 ## Consecuencias
 

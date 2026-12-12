@@ -48,6 +48,33 @@ BuilderTech.
 - Para incrementar la versión, sigue [`docs/gobernanza/versionado.md`](docs/gobernanza/versionado.md)
   y ADR-004; no determines el tipo de incremento fuera de esa política.
 
+## Flujo de Release — ORDEN INMUTABLE (ORDEN EXPLÍCITA DEL OWNER)
+
+**Todos los agentes DEBEN respetar este orden sin excepción. No hay automatización que lo sustituya.**
+
+```text
+1. PR de cada issue mergeada a main (CI verde + aprobación DS Owner;
+   incluye bump de version + CHANGELOG de esa issue, segun docs/gobernanza/versionado.md)
+2. HUMANO: verifica version + CHANGELOG consolidados en main (si falta algo,
+   resolverlo en PR de release ANTES de mergear a main; sin segundo bump)
+3. PR de release mergeada a main (con version + CHANGELOG ya actualizados)
+4. HUMANO: Actions → Release → Run workflow (manual dispatch, solo en main)
+5. release.yml ejecuta 8 gates obligatorios secuenciales:
+     format:check → quality:verify → test:static → test:storybook → visual smoke → test:consumer → build → size-limit
+6. Si todos pasan + dry-run=false: pnpm publish → GitHub Packages (registry de publishConfig)
+7. Tag vX.Y.Z + GitHub Release: tarea HUMANA manual posterior al publish
+   (no los genera GitHub Packages ni release.yml; ver ADR-004)
+```
+
+**PROHIBIDO para agentes:**
+
+- Bump de versión, commit, tag, push, merge, PR sin aprobación humana explícita
+- Disparar release.yml sin orden humana
+- Publicar sin gates completos
+- Crear tag `vX.Y.Z` o GitHub Release automáticamente o sin orden humana (son manuales y posteriores a un publish OK)
+
+Detalle completo en [`docs/guias/release.md`](docs/guias/release.md).
+
 ## Código y documentación
 
 - Mantén los componentes presentacionales; no agregues lógica de negocio ni

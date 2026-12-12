@@ -6,9 +6,6 @@ on:
   push:
     branches: [main, develop]
 
-permissions:
-  contents: read
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -17,15 +14,12 @@ jobs:
   quality:
     name: Quality Gates
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - name: Build (genera dist/ requerido por check:contract)
         run: pnpm build
       - name: Format
@@ -34,39 +28,45 @@ jobs:
         run: pnpm quality:verify
       - name: Contratos y verificaciones estáticas
         run: pnpm test:static
-      - name: Cobertura (umbral 80%)
-        run: pnpm test:coverage
+      - name: Cobertura (umbral 80%) y reporte JUnit
+        run: pnpm exec vitest run --project=unit --project=integration --coverage --reporter=default --reporter=junit --outputFile.junit=./test-results/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 30
       - name: Consumo del paquete
         run: pnpm test:consumer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
 
   storybook:
     name: Storybook Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version: '26'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+          install-playwright: 'true'
       - name: Storybook component tests
         run: pnpm test:storybook
 
   build-and-size:
     name: Build & Size Budgets
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - name: Build con reporte de bundle (stats.html)
         run: pnpm build:analyze
       - name: Size budgets
@@ -81,16 +81,14 @@ jobs:
   visual-smoke:
     name: Visual Smoke
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version: '26'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+          install-playwright: 'true'
       - name: Build Storybook
         run: pnpm build:storybook
       # Las baselines se ignoran por decisión del DS Owner, así que CI no puede
@@ -107,14 +105,11 @@ jobs:
   security:
     name: Security Audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - name: Auditoría de dependencias
         run: pnpm audit --audit-level=high

@@ -147,6 +147,7 @@ const sidebars: SidebarsConfig = {
         'guias/contribuir',
         'guias/visual-regression',
         'guias/ci-cd',
+        'guias/release',
         'guias/convencion-nombres',
         'guias/contenido-y-voz',
         'guias/guia-migracion',

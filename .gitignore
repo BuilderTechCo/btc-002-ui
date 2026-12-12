@@ -8,6 +8,8 @@ website/.docusaurus/
 coverage/
 playwright-report/
 test-results/
+# Husky: directorio generado por los hooks (no versionar)
+.husky/_/
 # Baselines visuales: contrato local regenerable con `pnpm test:visual --update-snapshots`.
 # No se versionan por decisión del DS Owner; un checkout limpio debe regenerarlas.
 e2e/visual/snapshots/
