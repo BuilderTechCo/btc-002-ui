@@ -15,7 +15,7 @@ pnpm exec prettier --check --ignore-unknown $staged_files
 lint_files=$(printf '%s\n' "$staged_files" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
 
 if [ -n "$lint_files" ]; then
-  printf '%s\n' "$lint_files" | xargs pnpm exec eslint
+  printf '%s\n' "$lint_files" | xargs pnpm exec eslint --no-warn-ignored
 fi
 
 pnpm check:design
