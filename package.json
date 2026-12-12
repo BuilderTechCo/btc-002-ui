@@ -454,7 +454,7 @@
     "@vitest/runner": "4.1.11",
     "@vitest/ui": "5.1.2",
     "eslint": "^9.13.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-playwright": "^2.1.0",
     "eslint-plugin-react": "^7.37.2",
