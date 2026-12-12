@@ -461,7 +461,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-storybook": "11.0.3",
     "eslint-plugin-testing-library": "^7.16.2",
-    "glob": "^13.0.7",
+    "glob": "^15.0.3",
     "husky": "9.1.7",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
