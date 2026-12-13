@@ -102,6 +102,7 @@ pnpm test                      # unit + integration
 pnpm test:consumer             # Vite/Tailwind package-consumer smoke test
 pnpm test:coverage             # cobertura unit + integration
 pnpm test:docs-contract        # consistencia de docs, registry y checklist del PR
+pnpm test:security-hardening   # contrato de hardening de supply chain (issue #20)
 pnpm test:static               # typecheck + lint + component/export/docs contracts
 pnpm test:storybook            # stories en Chromium
 pnpm test:visual               # Playwright (8 proyectos)
@@ -183,7 +184,7 @@ pnpm build
 - **Estado verificado (2026-12-10)**: 939 tests unit/integration (70 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales, 0 violaciones `check:design`; cobertura 90.69% líneas / 83.44% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook` y `size-limit`. `test:visual` completo no re-ejecutado en la última ronda (sin cambios visuales).
 - **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
-- Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit) y release manual (`release.yml`); Husky + commitlint corren en local como fast checks (`pre-commit` sobre lo staged y `commit-msg`, < 30 s medidos), sin sustituir los gates completos ni a CI. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md` y ADR-011. Los comandos completos están en `AGENTS.md`.
+- Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit, OSV Vulnerability Scan; workflow `codeql.yml` de SAST semanal/PR) y release manual (`release.yml`, con atestación de procedencia del tarball); Husky + commitlint corren en local como fast checks (`pre-commit` sobre lo staged y `commit-msg`, < 30 s medidos), sin sustituir los gates completos ni a CI. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md`, `docs/gobernanza/security.md` y ADR-011/013. Los comandos completos están en `AGENTS.md`.
 
 ---
 

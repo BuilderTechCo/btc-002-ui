@@ -161,6 +161,7 @@ const sidebars: SidebarsConfig = {
         'gobernanza/cumplimiento',
         'gobernanza/versionado',
         'gobernanza/performance-budgets',
+        'gobernanza/security',
       ],
     },
     {
@@ -180,6 +181,7 @@ const sidebars: SidebarsConfig = {
         'adrs/visual-regression-baselines',
         'adrs/ci-cd-pipeline',
         'adrs/dependency-upgrades-2026',
+        'adrs/supply-chain-hardening',
       ],
     },
     {

@@ -6,30 +6,32 @@ reproducir un fallo en local. La decisión de fondo está en
 
 ## Workflows versionados
 
-| Archivo                         | Disparador                                | Qué hace                                                                           |
-| :------------------------------ | :---------------------------------------- | :--------------------------------------------------------------------------------- |
-| `.github/workflows/ci.yml`      | PR y push a `main`/`develop`              | 5 jobs: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit |
-| `.github/workflows/release.yml` | Manual (`workflow_dispatch`, solo `main`) | 8 gates previos + `pnpm publish` a GitHub Packages (sin bump automático)           |
-| `.github/dependabot.yml`        | Semanal (lunes 06:00)                     | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                        |
+| Archivo                         | Disparador                                | Qué hace                                                                                                   |
+| :------------------------------ | :---------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`      | PR y push a `main`/`develop`              | 6 jobs: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit, OSV Vulnerability Scan |
+| `.github/workflows/release.yml` | Manual (`workflow_dispatch`, solo `main`) | 8 gates previos + `pnpm publish` a GitHub Packages (sin bump automático)                                   |
+| `.github/dependabot.yml`        | Semanal (lunes 06:00)                     | PRs de actualización npm (límite 10, prefijo `chore(deps)`)                                                |
+| `.github/workflows/codeql.yml`  | PR/push + semanal (lun 06:30 UTC)         | SAST CodeQL `javascript-typescript` (ver `gobernanza/security`)                                            |
 
 Husky + commitlint corren solo en local (`.husky/pre-commit` sobre lo staged
 —formato, lint, `check:design`, `typecheck`— y `.husky/commit-msg`); la
 validación local obligatoria completa y CI siguen siendo la fuente de verdad.
-No hay CodeQL ni workflow de baselines en este pipeline (CodeQL/SBOM/
-provenance en #20; baselines según ADR-010).
+CodeQL, OSV, SBOM y atestación de procedencia viven en este pipeline
+desde la issue #20 ([ADR-013](../adrs/013-supply-chain-hardening.md); las baselines visuales siguen locales (ADR-010).
 
 ## Jobs de `ci.yml`
 
 Permisos mínimos (`contents: read`), concurrencia por rama con cancelación
 de la corrida anterior e instalación siempre con `--frozen-lockfile`.
 
-| Job             | Pasos (en orden)                                                                                                 | Timeout |
-| :-------------- | :--------------------------------------------------------------------------------------------------------------- | :------ |
-| Quality Gates   | `pnpm build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`       | 20 min  |
-| Storybook Tests | Instala Chromium → `pnpm test:storybook` (Vitest browser)                                                        | 20 min  |
-| Build & Size    | `pnpm build:analyze` → `pnpm size-limit` (budgets de `performance-budgets.md`); sube `dist/stats.html` (30 días) | 20 min  |
-| Visual Smoke    | `pnpm build:storybook` → spec `iframe` en `light-laptop`/`dark-desktop`; artifact si falla                       | 20 min  |
-| Security Audit  | `pnpm audit --audit-level=high`                                                                                  | 10 min  |
+| Job             | Pasos (en orden)                                                                                                                                               | Timeout      |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------- |
+| Quality Gates   | `pnpm build` → `format:check` → `quality:verify` → `test:static` → `test:coverage` (80%) → `test:consumer`                                                     | 20 min       |
+| Storybook Tests | Instala Chromium → `pnpm test:storybook` (Vitest browser)                                                                                                      | 20 min       |
+| Build & Size    | `pnpm build:analyze` → `pnpm size-limit` (budgets de `performance-budgets.md`); sube `dist/stats.html` (30 días)                                               | 20 min       |
+| Visual Smoke    | `pnpm build:storybook` → spec `iframe` en `light-laptop`/`dark-desktop`; artifact si falla                                                                     | 20 min       |
+| Security Audit  | `pnpm audit --audit-level=high --json` → artifact `audit-report.json` (30 días) + summary → `pnpm audit signatures` → SBOM CycloneDX `sbom.cdx.json` (90 días) | 10 min       |
+| OSV Scan        | Reusable workflow `google/osv-scanner-action@v2.7.1` sobre `pnpm-lock.yaml` (SARIF a Code Scanning); permisos `security-events: write`                         | — (reusable) |
 
 Notas que explican el orden:
 
@@ -53,6 +55,9 @@ Notas que explican el orden:
   `test:storybook`, smoke visual (`iframe.visual.spec.ts`), `test:consumer`,
   `build` y `size-limit` antes de `pnpm publish` contra
   `https://npm.pkg.github.com`; con `dry-run: true` valida sin publicar.
+- Con `dry-run=false`, atesta la procedencia del tarball
+  (`pnpm pack` + `actions/attest@v4`) antes de publicar;
+  `npm publish --provenance` no aplica a GitHub Packages `restricted` (ADR-013).
 - Solo desde `main` (guard por ref); el tag `vX.Y.Z` y la GitHub Release son
   pasos humanos manuales posteriores a un publish exitoso, no del workflow.
 - **No** hace bump ni commit: la versión y el CHANGELOG se resuelven en la PR
@@ -82,8 +87,12 @@ pnpm build:storybook
 pnpm exec playwright test e2e/visual/iframe.visual.spec.ts \
   --project=light-laptop --project=dark-desktop
 
-# Security Audit
+# Security Audit (el job añade artifact JSON, summary y SBOM CycloneDX)
 pnpm audit --audit-level=high
+pnpm audit --audit-level=high --json > audit-report.json
+
+# OSV Scan y CodeQL corren solo en CI (jobs de ci.yml / codeql.yml); en local
+# se reproducen revisando `pnpm-lock.yaml` con `pnpm audit` tras cada cambio de deps.
 ```
 
 > `test:static` y `prepublishOnly` ya incluyen el `build` interno, así que

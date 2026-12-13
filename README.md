@@ -8,7 +8,7 @@
 >
 > Se versiona y publica de forma independiente en GitHub Packages. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada y el estado de cada versión.
 
-[![Version](https://img.shields.io/badge/version-0.5.4-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
+[![Version](https://img.shields.io/badge/version-0.5.5-blue)](CHANGELOG.md) [![Node](https://img.shields.io/badge/node-%3E%3D26-green)](https://nodejs.org/) [![pnpm](https://img.shields.io/badge/pnpm-12.23.0-orange)](https://pnpm.io/) [![React](https://img.shields.io/badge/react-19.3.1-61dafb)](https://react.dev/) [![Tailwind](https://img.shields.io/badge/tailwind-4.3.5-38bdf8)](https://tailwindcss.com/) [![Storybook](https://img.shields.io/badge/storybook-10.6.9-ff4785)](https://storybook.js.org/)
 [![CI](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/ci.yml)
 [![Release](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/release.yml/badge.svg)](https://github.com/BuilderTechCo/btc-002-ui/actions/workflows/release.yml)
 [![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-restricted-blue)](https://github.com/BuilderTechCo/btc-002-ui/packages)
@@ -42,7 +42,7 @@ npm config set --location=user //npm.pkg.github.com/:_authToken "$NODE_AUTH_TOKE
 pnpm --filter @buildertech/web add @buildertechco/ui@0.1.0
 ```
 
-El ejemplo usa `0.1.0` como referencia mínima estable. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada vigente antes de instalar (en preparación: `0.5.4`).
+El ejemplo usa `0.1.0` como referencia mínima estable. Consulta el [CHANGELOG](CHANGELOG.md) para la versión publicada vigente antes de instalar (en preparación: `0.5.5`).
 La raíz del monorepo configura `@buildertechco:registry=https://npm.pkg.github.com` en `.npmrc`; las credenciales se configuran a nivel de usuario porque pnpm 12 no expande variables de entorno para tokens en un `.npmrc` versionado. En GitHub Actions, configura `GITHUB_TOKEN` con permiso `packages: read` y proporciona el token al registry mediante un `.npmrc` temporal de usuario. El repositorio del paquete y el monorepo son repositorios Git separados; no se instala con `workspace:*`. Antes de instalar, confirma que la versión solicitada está publicada en GitHub Packages.
 
 ### Configuración CSS (Tailwind v4, CSS-first)
@@ -160,7 +160,7 @@ flowchart LR
 | **Distribución por CSS**             | El consumidor importa una sola línea de `globals.css`                                                 |
 | **Cero dependencias de UI externas** | Dialog, Select, DropdownMenu, Toast, Label, Separator y Slot son nativos                              |
 | **Cero lógica de negocio**           | Componentes presentacionales: reciben props, renderizan UI y emiten eventos                           |
-| **Versionado independiente**         | Publicación en GitHub Packages; borrador `0.5.4` en preparación; `1.0.0` como objetivo de congelación |
+| **Versionado independiente**         | Publicación en GitHub Packages; borrador `0.5.5` en preparación; `1.0.0` como objetivo de congelación |
 | **Paquete publicado `dist`-only**    | `files: ["dist"]`; el repositorio sí incluye tests, e2e, Storybook y scripts                          |
 | **Testing en capas**                 | Unit (Node), integration (jsdom), stories (Chromium) y regresión visual (Playwright)                  |
 
@@ -219,32 +219,33 @@ btc-002-ui/
 
 Todos los comandos se ejecutan desde la raíz del repositorio.
 
-| Comando                      | Descripción                                                        |
-| :--------------------------- | :----------------------------------------------------------------- |
-| `pnpm build`                 | Build a `dist/` (JS + `.d.ts` + CSS)                               |
-| `pnpm build:analyze`         | Build + `dist/stats.html` (treemap de bundle, `ANALYZE=true`)      |
-| `pnpm build:storybook`       | Build estático de Storybook                                        |
-| `pnpm build:docs`            | Build del portal Docusaurus (`website/build`)                      |
-| `pnpm check:component-files` | Verifica la estructura de archivos de componentes                  |
-| `pnpm check:contract`        | Exports de `package.json` ↔ `src/` y todos los targets de `dist/`  |
-| `pnpm check:design`          | Reglas visuales + guardarraíl de lógica de negocio                 |
-| `pnpm check:suppressions`    | Comprueba supresiones de lint y TypeScript                         |
-| `pnpm dev:docs`              | Servidor de desarrollo de Docusaurus                               |
-| `pnpm format`                | Aplica Prettier a los archivos del repositorio                     |
-| `pnpm format:check`          | Comprueba el formato del repositorio sin modificar archivos        |
-| `pnpm lint`                  | ESLint 9 flat config                                               |
-| `pnpm quality:verify`        | `typecheck` + `lint` + `check:design` + `test`                     |
-| `pnpm serve:docs`            | Sirve el build de Docusaurus                                       |
-| `pnpm size-limit`            | Budgets de tamaño sobre `dist/` (exige `build` previo)             |
-| `pnpm storybook`             | Storybook en `http://127.0.0.1:6006` (abre el navegador)           |
-| `pnpm test`                  | Tests unit (Node) + integration (jsdom)                            |
-| `pnpm test:consumer`         | Vite/Tailwind (69 exports JS + CSS) + app Next.js 16.5.1 Turbopack |
-| `pnpm test:coverage`         | Cobertura de unit + integration                                    |
-| `pnpm test:docs-contract`    | Verifica identidad, instalación y comandos del PR                  |
-| `pnpm test:static`           | Typecheck + lint + contratos de exports/docs + component files     |
-| `pnpm test:storybook`        | Tests de stories en Chromium con Vitest + Playwright               |
-| `pnpm test:visual`           | Regresión visual Playwright (8 proyectos)                          |
-| `pnpm typecheck`             | TypeScript estricto (`tsc --noEmit`)                               |
+| Comando                        | Descripción                                                          |
+| :----------------------------- | :------------------------------------------------------------------- |
+| `pnpm build`                   | Build a `dist/` (JS + `.d.ts` + CSS)                                 |
+| `pnpm build:analyze`           | Build + `dist/stats.html` (treemap de bundle, `ANALYZE=true`)        |
+| `pnpm build:storybook`         | Build estático de Storybook                                          |
+| `pnpm build:docs`              | Build del portal Docusaurus (`website/build`)                        |
+| `pnpm check:component-files`   | Verifica la estructura de archivos de componentes                    |
+| `pnpm check:contract`          | Exports de `package.json` ↔ `src/` y todos los targets de `dist/`    |
+| `pnpm check:design`            | Reglas visuales + guardarraíl de lógica de negocio                   |
+| `pnpm check:suppressions`      | Comprueba supresiones de lint y TypeScript                           |
+| `pnpm dev:docs`                | Servidor de desarrollo de Docusaurus                                 |
+| `pnpm format`                  | Aplica Prettier a los archivos del repositorio                       |
+| `pnpm format:check`            | Comprueba el formato del repositorio sin modificar archivos          |
+| `pnpm lint`                    | ESLint 9 flat config                                                 |
+| `pnpm quality:verify`          | `typecheck` + `lint` + `check:design` + `test`                       |
+| `pnpm serve:docs`              | Sirve el build de Docusaurus                                         |
+| `pnpm size-limit`              | Budgets de tamaño sobre `dist/` (exige `build` previo)               |
+| `pnpm storybook`               | Storybook en `http://127.0.0.1:6006` (abre el navegador)             |
+| `pnpm test`                    | Tests unit (Node) + integration (jsdom)                              |
+| `pnpm test:consumer`           | Vite/Tailwind (69 exports JS + CSS) + app Next.js 16.5.1 Turbopack   |
+| `pnpm test:coverage`           | Cobertura de unit + integration                                      |
+| `pnpm test:docs-contract`      | Verifica identidad, instalación y comandos del PR                    |
+| `pnpm test:security-hardening` | Contrato de hardening: CodeQL, OSV, SBOM, atestación, CSP y licencia |
+| `pnpm test:static`             | Typecheck + lint + contratos de exports/docs + component files       |
+| `pnpm test:storybook`          | Tests de stories en Chromium con Vitest + Playwright                 |
+| `pnpm test:visual`             | Regresión visual Playwright (8 proyectos)                            |
+| `pnpm typecheck`               | TypeScript estricto (`tsc --noEmit`)                                 |
 
 > `quality:verify` no incluye `test:storybook` ni `test:visual` porque requieren Chromium/Storybook. Son gates obligatorios por separado antes de cualquier commit; consulta [la guía de contribución](docs/guias/contribuir.md).
 >
