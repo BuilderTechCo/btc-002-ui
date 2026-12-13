@@ -1,0 +1,16 @@
+# Configuración CodeQL del Design System (issue #20, ADR-013).
+# Sin `queries` ni `paths` explícitos: corre la suite por defecto
+# (queries + security) sobre todo el repo salvo lo ignorado abajo.
+name: BuilderTech DS CodeQL config
+
+disable-default-queries: false
+
+paths-ignore:
+  - 'dist/**'
+  - 'node_modules/**'
+  - 'storybook-static/**'
+  - 'coverage/**'
+  - 'playwright-report/**'
+  - 'test-results/**'
+  - 'website/build/**'
+  - 'e2e/**'

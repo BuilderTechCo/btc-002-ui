@@ -111,5 +111,58 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - name: Auditoría de dependencias
-        run: pnpm audit --audit-level=high
+      - name: Auditoría de dependencias (JSON)
+        run: pnpm audit --audit-level=high --json > audit-report.json
+      - name: Firmas de registro de los paquetes instalados
+        run: pnpm audit signatures
+      - name: Resumen de auditoría en el job summary
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+          if (!existsSync('audit-report.json')) process.exit(0);
+          if (!process.env.GITHUB_STEP_SUMMARY) process.exit(0);
+          let report;
+          try {
+            report = JSON.parse(readFileSync('audit-report.json', 'utf8'));
+          } catch {
+            process.exit(0);
+          }
+          const vulnerabilities = report.metadata?.vulnerabilities ?? {};
+          appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            [
+              '## Auditoría de dependencias',
+              '',
+              `- high: ${vulnerabilities.high ?? 0}`,
+              `- critical: ${vulnerabilities.critical ?? 0}`,
+              '',
+            ].join('\n'),
+          );
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-report
+          path: audit-report.json
+          retention-days: 30
+      - name: SBOM (CycloneDX JSON, retención 90 días)
+        if: ${{ !cancelled() }}
+        uses: anchore/sbom-action@v0
+        with:
+          format: cyclonedx-json
+          artifact-name: sbom.cdx.json
+          output-file: sbom.cdx.json
+          upload-artifact-retention: '90'
+          upload-release-assets: 'false'
+
+  osv-scan:
+    name: OSV Vulnerability Scan
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    with:
+      scan-args: |-
+        --lockfile=pnpm-lock.yaml

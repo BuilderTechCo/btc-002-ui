@@ -299,12 +299,16 @@ export const Primary: Story = {
 
 Los PRs se validan automáticamente con `.github/workflows/ci.yml`:
 
-| Job             | Verificación                                                                                     |
-| :-------------- | :----------------------------------------------------------------------------------------------- |
-| Quality Gates   | `format:check`, `quality:verify`, `test:static`, `test:coverage` (80%), `build`, `test:consumer` |
-| Storybook Tests | `test:storybook` en Chromium                                                                     |
-| Visual Smoke    | build de Storybook y spec `iframe` (sin snapshots, porque las baselines son locales)             |
-| Security Audit  | `pnpm audit --audit-level=high`                                                                  |
+| Job             | Verificación                                                                                                    |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------- |
+| Quality Gates   | `format:check`, `quality:verify`, `test:static`, `test:coverage` (80%), `build`, `test:consumer`                |
+| Storybook Tests | `test:storybook` en Chromium                                                                                    |
+| Build & Size    | `build:analyze` (reporte de bundle) + `size-limit`                                                              |
+| Visual Smoke    | build de Storybook y spec `iframe` (sin snapshots, porque las baselines son locales)                            |
+| Security Audit  | `pnpm audit --audit-level=high --json` (artifact + summary), `pnpm audit signatures` y SBOM CycloneDX (90 días) |
+| OSV Scan        | OSV-Scanner sobre `pnpm-lock.yaml` (SARIF a Code Scanning)                                                      |
+
+El SAST de CodeQL corre en `.github/workflows/codeql.yml` (semanal + PR/push); ver `gobernanza/security`.
 
 `.github/dependabot.yml` propone actualizaciones semanales de npm. La publicación
 solo se dispara de forma manual con `.github/workflows/release.yml`; no hace bump,

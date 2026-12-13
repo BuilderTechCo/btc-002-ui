@@ -25,7 +25,8 @@ manual separada en `.github/workflows/release.yml` y Dependabot semanal.
 | Storybook Tests  | `test:storybook` en Chromium (Vitest browser)                                                                                                            | PR + push  |
 | Visual Smoke     | `build:storybook` + spec `iframe` en `light-laptop`/`dark-desktop` (sonda sin aserciones, sin snapshots)                                                 | PR + push  |
 | Build & Size     | `build:analyze` (`dist/stats.html`) → `pnpm size-limit` (budgets de `performance-budgets.md`, issue #18)                                                 | PR + push  |
-| Security Audit   | `pnpm audit --audit-level=high`                                                                                                                          | PR + push  |
+| Security Audit   | `pnpm audit --audit-level=high --json` (artifact + summary) → SBOM CycloneDX (90 días)                                                                   | PR + push  |
+| OSV Scan         | Reusable workflow `google/osv-scanner-action@v2.7.1` sobre `pnpm-lock.yaml` (SARIF)                                                                      | PR + push  |
 | Publish (manual) | 8 gates (`format:check` → … → `size-limit`) + `pnpm publish` a GitHub Packages (`workflow_dispatch` solo en `main`, `dry-run` opcional, sin bump/commit) | Manual     |
 
 Principios aplicados:
@@ -66,8 +67,9 @@ Principios aplicados:
   `pnpm-workspace.yaml` (nunca `latest`).
 - Dependabot (`/.github/dependabot.yml`): semanal, límite de 10 PRs,
   labels `dependencies`/`automated`, prefijo `chore(deps)`.
-- CodeQL/SAST, SBOM y provenance quedan **fuera de este ADR**: son alcance
-  de la issue de seguridad (#20), no de este pipeline base.
+- CodeQL/SAST, OSV, SBOM y provenance se implementaron después en la
+  issue de seguridad (#20) bajo [ADR-013](./013-supply-chain-hardening.md),
+  que amplía este pipeline con el job `osv-scan` y el workflow `codeql.yml`.
 
 ## Alternativas consideradas
 
