@@ -1,7 +1,8 @@
 {
   "name": "@buildertechco/ui",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "BuilderTech Design System — Tokens, componentes, utilidades y validación",
+  "license": "Unlicense",
   "repository": {
     "type": "git",
     "url": "https://github.com/BuilderTechCo/btc-002-ui.git"
@@ -397,7 +398,8 @@
     "test:consumer": "node scripts/test-package-consumer.mjs",
     "test:coverage": "vitest run --project=unit --project=integration --coverage",
     "test:docs-contract": "node --test scripts/package-docs.test.mjs",
-    "test:static": "pnpm run typecheck && pnpm run lint && pnpm run build && pnpm run check:component-files && pnpm run check:contract && pnpm run check:cvd && node --test scripts/check-cvd.test.mjs && pnpm run check:suppressions && pnpm run test:docs-contract",
+    "test:security-hardening": "node --test scripts/security-hardening.test.mjs",
+    "test:static": "pnpm run typecheck && pnpm run lint && pnpm run build && pnpm run check:component-files && pnpm run check:contract && pnpm run check:cvd && node --test scripts/check-cvd.test.mjs && pnpm run check:suppressions && pnpm run test:docs-contract && pnpm run test:security-hardening",
     "test:storybook": "NODE_OPTIONS=--disable-warning=DEP0205 vitest run --project=storybook",
     "test:ui": "vitest --ui",
     "test:visual": "playwright test",
@@ -454,7 +456,7 @@
     "@vitest/runner": "4.1.11",
     "@vitest/ui": "5.1.2",
     "eslint": "^9.13.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-playwright": "^2.1.0",
     "eslint-plugin-react": "^7.37.2",
@@ -473,7 +475,7 @@
     "storybook": "10.6.9",
     "tsx": "^4.19.1",
     "typescript": "5",
-    "typescript-eslint": "^8.72.1",
+    "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",
     "vitest": "5.1.2"
   },

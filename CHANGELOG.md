@@ -7,6 +7,28 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.5] — Borrador (sin publicar)
+
+> `0.5.4` → `0.5.5` (**patch**, según `docs/gobernanza/versionado.md`): hardening de supply chain (issue #20, ADR-013). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**; la `0.5.4` (issue #19) sigue también sin publicar en `main`, así que el próximo publish será la `0.5.5` con ambas entradas.
+
+### Agregado
+
+- **SAST CodeQL**: workflow `.github/workflows/codeql.yml` (setup avanzado, `github/codeql-action@v4`, `javascript-typescript`, `build-mode: none`) con config `.github/codeql/codeql-config.yml` (ignora artefactos y `e2e/`); corre en PR/push a `main`/`develop` y semanal (lunes 06:30 UTC), con permisos mínimos (`security-events: write` solo para SARIF). Requiere el conmutador default→advanced en Settings (documentado en la guía de seguridad).
+- **OSV-Scanner en CI**: job `osv-scan` con el reusable workflow oficial `google/osv-scanner-action@v2.7.1` sobre `pnpm-lock.yaml`, con SARIF a Code Scanning y fallo ante vulnerabilidades conocidas.
+- **SBOM CycloneDX**: el job `Security Audit` genera `sbom.cdx.json` vía `anchore/sbom-action@v0` (Syft), artifact con retención de 90 días por corrida.
+- **Procedencia del paquete**: `release.yml` empaqueta el tarball (`pnpm pack`) y lo atesta con `actions/attest@v4` antes de `pnpm publish` (solo con `dry-run=false`; permisos `id-token`/`attestations: write` acotados a ese job). `npm publish --provenance` no aplica a GitHub Packages `restricted` (solo npmjs público).
+- **Auditoría con evidencia**: `pnpm audit --audit-level=high --json` guarda `audit-report.json` como artifact en CI y resume high/critical en el job summary; `pnpm audit signatures` verifica las firmas de registro de los paquetes instalados.
+- **Licencia declarada**: campo `"license": "Unlicense"` en `package.json`, alineado con el texto `LICENSE` raíz (verificado por `scripts/security-hardening.test.mjs`, incluido en `test:static`).
+- **Consumer CSP**: `pnpm test:consumer` amplía la app Next.js de ejemplo con header CSP estricto (`default-src 'self'` …) y verifica su llegada junto al markup del DS.
+- **Gobernanza**: `docs/gobernanza/security.md` (+ espejo en el portal y sidebar) con SAST/SCA/SBOM/procedencia, 2FA de publishers, política de tokens y pasos manuales en Settings; ADR-013 y sincronización de ADR-011, guías CI/CD e índice de arquitectura.
+
+### Verificación
+
+- `scripts/security-hardening.test.mjs` 8/8 (rojo previo 0/8 al introducirlo); YAML de `ci.yml`/`codeql.yml`/`release.yml` válido; `pnpm format:check`, `pnpm quality:verify` (939 tests), `pnpm test:static` (incl. el contrato nuevo), `pnpm test:storybook` (735), `pnpm test:consumer` (69 exports JS + 2 CSS + Next.js 16.5.1 con header CSP estricto asertado), `pnpm build`, `pnpm size-limit` sin cambios, `pnpm build:docs` (rutas nuevas generadas) y smoke visual `iframe` (2 proyectos) en verde; `pnpm test:visual` completo no reejecutado (sin cambios en `src/`).
+- Escáneres validados en local con binarios oficiales: OSV-Scanner 2.7.1 sobre `pnpm-lock.yaml` (1713 paquetes, 0 hallazgos, SARIF válido), Syft 1.57.2 (SBOM CycloneDX 1.7, 1781 componentes) y `pnpm audit signatures` (1713 paquetes con firma verificada); `pnpm pack` determinista (mismo SHA-256 en pasadas repetidas) y `license=Unlicense` en el `package.json` del tarball.
+
+---
+
 ## [0.5.4] — Borrador (sin publicar)
 
 > `0.5.3` → `0.5.4` (**patch**, según `docs/gobernanza/versionado.md`): pipeline CI/CD completo en GitHub Actions (issue #19). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**.

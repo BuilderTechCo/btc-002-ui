@@ -25,6 +25,7 @@ sidebar_label: 'Índice de Decisiones Arquitectónicas (ADRs) — @buildertechco
 | [ADR-010](./visual-regression-baselines.md)            | Estrategia de baselines de regresión visual    | Aceptado            | 2026-12-10 |
 | [ADR-011](./ci-cd-pipeline.md)                         | Arquitectura del pipeline CI/CD                | Aceptado            | 2026-12-10 |
 | [ADR-012](./dependency-upgrades-2026.md)               | Actualización masiva de dependencias mayores   | Aceptado            | 2026-12-01 |
+| [ADR-013](./supply-chain-hardening.md)                 | Hardening de supply chain (SAST/SCA/SBOM)      | Aceptado            | 2026-12-12 |
 
 ---
 
@@ -82,8 +83,12 @@ Las baselines Playwright (10208 PNGs) se mantienen **locales e ignoradas** (deci
 
 ### ADR-011: Arquitectura del pipeline CI/CD
 
-GitHub Actions con 4 jobs (`Quality Gates`, `Storybook Tests`, `Visual Smoke`, `Security Audit`) en `ci.yml`, publicación manual en `release.yml` y Dependabot semanal. Sin job agregador ni runners self-hosted; la protección de rama se configura en Settings.
+GitHub Actions con 6 jobs (`Quality Gates`, `Storybook Tests`, `Build & Size`, `Visual Smoke`, `Security Audit`, `OSV Vulnerability Scan`) en `ci.yml`, workflow `codeql.yml` (SAST semanal + PR/push), publicación manual atestada en `release.yml` y Dependabot semanal. Sin job agregador ni runners self-hosted; la protección de rama se configura en Settings.
 
 ### ADR-012: Actualización masiva de dependencias mayores 2026
 
 Actualización coordinada de dependencias mayores (Vite 8.4.0/Rolldown, Vitest 5, Playwright 1.65.1/Chromium 1255, lucide-react 1.82.0, ESLint 9.39.5, Prettier 3.10.1) con overrides de seguridad; TypeScript 7 evaluado y rechazado (se mantiene 5.9.3).
+
+### ADR-013: Hardening de supply chain
+
+CodeQL avanzado (`@v4`, semanal + PR/push), OSV-Scanner reusable workflow `v2.7.1` sobre `pnpm-lock.yaml`, `pnpm audit` con artifact JSON, SBOM CycloneDX (90 días) y atestación de procedencia del tarball en `release.yml` — sin binarios de escaneo como devDependencies. `npm publish --provenance` no aplica a GitHub Packages `restricted`.

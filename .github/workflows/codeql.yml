@@ -1,0 +1,36 @@
+name: CodeQL
+
+# SAST (issue #20, ADR-013): setup avanzado versionado. Si en Settings >
+# Security and quality > Advanced Security el CodeQL analysis está en
+# modo default, hay que cambiarlo a advanced (o desactivar el default)
+# antes de mergear este workflow a la rama por defecto; ambos modos no
+# pueden coexistir. Ver docs/gobernanza/security.md.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    # Lunes 06:30 UTC (tras el ciclo de Dependabot de las 06:00).
+    - cron: '30 6 * * 1'
+
+jobs:
+  analyze:
+    name: Analyze (javascript-typescript)
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: '/language:javascript-typescript'

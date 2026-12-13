@@ -283,4 +283,9 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+# Artefactos locales de seguridad (issue #20; en CI son artifacts efímeros)
+audit-report.json
+sbom.cdx.json
+attestation/
+
 # End of https://www.toptal.com/developers/gitignore/api/windows,macos,linux,archlinuxpackages,node,react,visualstudiocode

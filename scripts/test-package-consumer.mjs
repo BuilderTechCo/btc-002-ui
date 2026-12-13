@@ -157,9 +157,30 @@ try {
         2,
       ) + '\n',
     );
+    // CSP estricta de consumidor (issue #20): la app declara el header y el
+    // smoke de dev verifica que llega intacto junto al markup del DS. El DS
+    // no inyecta scripts inline (JS/CSS externos en dist/); `unsafe-inline`
+    // en estilos cubre los `style=` de componentes y el runtime de Next.
     writeFileSync(
       join(nextRoot, 'next.config.mjs'),
-      "const nextConfig = { transpilePackages: ['@buildertechco/ui'] };\nexport default nextConfig;\n",
+      'const nextConfig = {\n' +
+        "  transpilePackages: ['@buildertechco/ui'],\n" +
+        '  async headers() {\n' +
+        '    return [\n' +
+        '      {\n' +
+        "        source: '/',\n" +
+        '        headers: [\n' +
+        '          {\n' +
+        "            key: 'Content-Security-Policy',\n" +
+        '            value:\n' +
+        "              \"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'\",\n" +
+        '          },\n' +
+        '        ],\n' +
+        '      },\n' +
+        '    ];\n' +
+        '  },\n' +
+        '};\n' +
+        'export default nextConfig;\n',
     );
     writeFileSync(
       join(nextRoot, 'app', 'layout.js'),
@@ -225,11 +246,13 @@ try {
     try {
       const deadline = Date.now() + 90_000;
       let html = null;
+      let cspHeader = null;
       while (Date.now() < deadline) {
         try {
           const response = await fetchImpl('http://localhost:3100/');
           if (response.ok) {
             html = await response.text();
+            cspHeader = response.headers.get('content-security-policy');
             break;
           }
         } catch {
@@ -242,12 +265,21 @@ try {
           `Next dev (Turbopack) smoke failed: home sin contenido del DS.\n${devOutput.slice(0, 4000)}`,
         );
       }
+      if (
+        !cspHeader ||
+        !cspHeader.includes("default-src 'self'") ||
+        !cspHeader.includes("script-src 'self'")
+      ) {
+        throw new Error(
+          `Next dev (Turbopack) CSP smoke failed: header inesperado: ${cspHeader}\n${devOutput.slice(0, 4000)}`,
+        );
+      }
     } finally {
       devServer.kill('SIGTERM');
     }
 
     process.stdout.write(
-      'Next.js 16.5.1 consumer passed: build (Turbopack + transpilePackages) and dev smoke OK.\n',
+      'Next.js 16.5.1 consumer passed: build (Turbopack + transpilePackages), dev smoke and strict CSP header OK.\n',
     );
   } finally {
     rmSync(nextRoot, { recursive: true, force: true });

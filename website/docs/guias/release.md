@@ -81,6 +81,7 @@ Verificación previa COMPLETA (8 gates, en orden):
 
 ### Paso 6 — Publicación (solo si dry-run=false)
 
+- Si `dry-run=false`: `pnpm pack --pack-destination attestation` y atestación de procedencia del tarball con `actions/attest@v4` (ADR-013), antes de publicar
 - `pnpm publish` con `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`
 - Permisos job: `contents: read` + `packages: write`
 - **`release.yml` no crea tag ni GitHub Release**: tras un publish OK, una persona crea el tag `v<version>` y la GitHub Release (plantilla `.github/ISSUE_TEMPLATE/release.md`), como en el historial `v0.5.x`
