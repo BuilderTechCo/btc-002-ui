@@ -6,6 +6,9 @@ name: Release
 # docs/gobernanza/versionado.md y deben resolverse en la PR de cada issue
 # antes de mergear. El tag vX.Y.Z y la GitHub Release son pasos humanos
 # manuales posteriores a un publish exitoso (ADR-004), no de este workflow.
+# Procedencia (issue #20, ADR-013): `npm publish --provenance` solo aplica
+# a paquetes públicos de npmjs; contra GitHub Packages (restricted) se
+# atesta el tarball con actions/attest antes de publicar.
 on:
   workflow_dispatch:
     inputs:
@@ -22,6 +25,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
+      attestations: write
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +59,14 @@ jobs:
           else
             echo "Publicando @buildertechco/ui@$(node -p "require('./package.json').version")"
           fi
+      - name: Empaquetar para atestación de procedencia
+        if: ${{ !inputs.dry-run }}
+        run: pnpm pack --pack-destination attestation
+      - name: Atestar procedencia del tarball
+        if: ${{ !inputs.dry-run }}
+        uses: actions/attest@v4
+        with:
+          subject-path: 'attestation/*.tgz'
       - name: Publicar
         if: ${{ !inputs.dry-run }}
         run: pnpm publish
