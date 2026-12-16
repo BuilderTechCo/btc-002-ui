@@ -35,6 +35,7 @@
   --color-btc-text-muted: var(--btc-text-muted);
   --color-btc-text-brand: var(--btc-text-brand);
   --color-btc-text-on-brand: var(--btc-text-on-brand);
+  --color-btc-text-on-strong: var(--btc-text-on-strong);
 
   /* Bordes */
   --color-btc-border: var(--btc-border-default);
@@ -344,6 +345,7 @@
   --color-btc-text-muted: var(--btc-text-muted);
   --color-btc-text-brand: var(--btc-text-brand);
   --color-btc-text-on-brand: var(--btc-text-on-brand);
+  --color-btc-text-on-strong: var(--btc-text-on-strong);
 
   --color-btc-border: var(--btc-border-default);
   --color-btc-border-subtle: var(--btc-border-subtle);

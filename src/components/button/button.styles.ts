@@ -25,7 +25,7 @@ export const buttonStyles = {
         'bg-transparent text-btc-text-secondary hover:text-btc-text-primary hover:bg-btc-surface',
     },
     success: {
-      strong: 'bg-btc-success text-btc-text-on-brand hover:bg-btc-success/90',
+      strong: 'bg-btc-success text-btc-text-on-strong hover:bg-btc-success/90',
       soft: 'bg-btc-success-bg text-btc-success hover:bg-btc-success/20',
       outline:
         'border border-btc-success text-btc-success bg-transparent hover:bg-btc-success/10',
@@ -33,21 +33,21 @@ export const buttonStyles = {
     },
     warning: {
       strong:
-        'bg-btc-warning text-btc-text-on-brand hover:bg-btc-warning/90 active:bg-btc-warning/80',
+        'bg-btc-warning text-btc-text-on-strong hover:brightness-95 active:brightness-90',
       soft: 'bg-btc-warning-bg text-btc-warning hover:bg-btc-warning/20',
       outline:
         'border border-btc-warning text-btc-warning bg-transparent hover:bg-btc-warning/10',
       quiet: 'bg-transparent text-btc-warning hover:bg-btc-warning/10',
     },
     danger: {
-      strong: 'bg-btc-error text-btc-text-on-brand hover:bg-btc-error/90',
+      strong: 'bg-btc-error text-btc-text-on-strong hover:bg-btc-error/90',
       soft: 'bg-btc-error-bg text-btc-error hover:bg-btc-error/20',
       outline:
         'border border-btc-error text-btc-error bg-transparent hover:bg-btc-error/10',
       quiet: 'bg-transparent text-btc-error hover:bg-btc-error/10',
     },
     info: {
-      strong: 'bg-btc-info text-btc-text-on-brand hover:bg-btc-info/90',
+      strong: 'bg-btc-info text-btc-text-on-strong hover:bg-btc-info/90',
       soft: 'bg-btc-info-bg text-btc-info hover:bg-btc-info/20',
       outline:
         'border border-btc-info text-btc-info bg-transparent hover:bg-btc-info/10',
