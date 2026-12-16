@@ -433,6 +433,7 @@
     ); /* #3C4540 — WCAG AA ≥4.5:1 on surface-200 */
     --btc-text-brand: var(--btc-color-coral-600); /* #C24229 */
     --btc-text-on-brand: #ffffff;
+    --btc-text-on-strong: #ffffff;
 
     /* Bordes - 3 niveles + brand + focus (Light) */
     --btc-border-subtle: var(
@@ -499,6 +500,7 @@
     ); /* #3C4540 — WCAG AA ≥4.5:1 on surface-200 */
     --btc-text-brand: var(--btc-color-coral-600); /* #C24229 */
     --btc-text-on-brand: #ffffff;
+    --btc-text-on-strong: #ffffff;
 
     /* Bordes - 3 niveles + brand + focus (Light) */
     --btc-border-subtle: var(
@@ -560,6 +562,9 @@
     ); /* #B7BEB6 — WCAG AA ≥4.5:1 on forest-950/800 (same as secondary in dark) */
     --btc-text-brand: var(--btc-color-coral-400); /* #FF8364 */
     --btc-text-on-brand: #ffffff;
+    --btc-text-on-strong: var(
+      --btc-color-forest-950
+    ); /* #11241F — issue #73: texto oscuro sobre fondos strong brillantes en oscuro */
 
     /* Bordes - 3 niveles + brand + focus (Dark - Forest) */
     --btc-border-subtle: var(

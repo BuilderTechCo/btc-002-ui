@@ -19,22 +19,22 @@ export const badgeStyles = {
         'border border-btc-border-default text-btc-text-secondary bg-transparent',
     },
     success: {
-      strong: 'bg-btc-success text-btc-text-on-brand',
+      strong: 'bg-btc-success text-btc-text-on-strong',
       soft: 'bg-btc-success-bg text-btc-success',
       outline: 'border border-btc-success text-btc-success bg-transparent',
     },
     warning: {
-      strong: 'bg-btc-warning text-btc-text-on-brand',
+      strong: 'bg-btc-warning text-btc-text-on-strong',
       soft: 'bg-btc-warning-bg text-btc-warning',
       outline: 'border border-btc-warning text-btc-warning bg-transparent',
     },
     danger: {
-      strong: 'bg-btc-error text-btc-text-on-brand',
+      strong: 'bg-btc-error text-btc-text-on-strong',
       soft: 'bg-btc-error-bg text-btc-error',
       outline: 'border border-btc-error text-btc-error bg-transparent',
     },
     info: {
-      strong: 'bg-btc-info text-btc-text-on-brand',
+      strong: 'bg-btc-info text-btc-text-on-strong',
       soft: 'bg-btc-info-bg text-btc-info',
       outline: 'border border-btc-info text-btc-info bg-transparent',
     },

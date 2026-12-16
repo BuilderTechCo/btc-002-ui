@@ -194,6 +194,7 @@ Each family has 11 steps (50–950). Higher = darker.
 | `--btc-text-muted`     | `var(--btc-color-warm-700)`  | `#3C4540` |
 | `--btc-text-brand`     | `var(--btc-color-coral-600)` | `#C24229` |
 | `--btc-text-on-brand`  | `#FFFFFF`                    | `#FFFFFF` |
+| `--btc-text-on-strong` | `#FFFFFF`                    | `#FFFFFF` |
 
 ### Borders
 
@@ -260,6 +261,7 @@ Each family has 11 steps (50–950). Higher = darker.
 | `--btc-text-muted`     | `var(--btc-color-warm-300)`   | `#B7BEB6` |
 | `--btc-text-brand`     | `var(--btc-color-coral-400)`  | `#FF8364` |
 | `--btc-text-on-brand`  | `#FFFFFF`                     | `#FFFFFF` |
+| `--btc-text-on-strong` | `var(--btc-color-forest-950)` | `#11241F` |
 
 > **WCAG Note:** `text-secondary` lightened from `warm-400` → `warm-300` to pass 4.5:1 on forest-800/700.
 

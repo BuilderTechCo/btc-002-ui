@@ -15,10 +15,10 @@
 
 ## En cifras
 
-| Métrica         | Estado verificado (2026-12-10 · v0.5.3)                                                          |
+| Métrica         | Estado verificado (2026-12-16 · v0.5.6 borrador)                                                 |
 | :-------------- | :----------------------------------------------------------------------------------------------- |
 | **Componentes** | 66 públicos (16 base + 7 primitivas + 32 de la ampliación 0.4.x)                                 |
-| **Tests**       | 939 unit/integration (70 archivos) + 735 tests de stories en 65 archivos; 712 snapshots visuales |
+| **Tests**       | 946 unit/integration (71 archivos) + 735 tests de stories en 65 archivos; 712 snapshots visuales |
 | **Diseño**      | `check:design`: 0 violaciones (12 reglas + guardarraíl)                                          |
 | **Temas**       | Light y dark con roles semánticos y ratios WCAG documentados                                     |
 | **UI externa**  | 0 dependencias: Dialog, Select, DropdownMenu, Toast… son nativos                                 |

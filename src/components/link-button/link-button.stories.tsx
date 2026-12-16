@@ -208,7 +208,7 @@ export const DarkMode: Story = {
           key={tone}
           href='/'
           tone={tone}
-          emphasis='soft'
+          emphasis='strong'
           label={tone}
         />
       ))}
