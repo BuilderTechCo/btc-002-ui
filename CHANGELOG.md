@@ -7,6 +7,20 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.6] — Borrador (sin publicar)
+
+> `0.5.5` → `0.5.6` (**patch**, según `docs/gobernanza/versionado.md`): corrección de contraste de las variantes `strong` semánticas en tema oscuro (issue #73). `0.5.5` y anteriores siguen sin publicar; el próximo publish será la `0.5.6` e incluirá esas entradas.
+
+### Corregido
+
+- **Contraste AA en variantes `strong` (tema oscuro)**: Button, Badge y LinkButton en `strong` success/warning/danger/info usaban texto blanco (`--btc-text-on-brand`) sobre los tonos 400 brillantes del tema oscuro (1.67–2.77:1). Se añade el rol `--btc-text-on-strong` (blanco en tema claro, `forest-950` en oscuro), aplicado solo a esos `strong`; los roles de estado no cambian (siguen siendo el texto de `soft`/`outline`/`quiet` en ambos temas). Ratios resultantes en oscuro: 5.86–9.71:1 por tono en reposo y ≥4.96:1 en hover/active (fondo compuesto al 90%/80% sobre `--btc-bg-app`); en claro se mantienen 5.02–7.13:1 en reposo. Contrato nuevo en `src/lib/strong-contrast.test.ts` (7 tests: pares por tema, hover compuesto, cableado de estilos y `@theme`) y ratios documentados en `docs/tokens/paleta-visual.md` (+ espejo), con el rol también inventariado en `docs/TOKENS.md` y `fundamentos/color.md` (+ espejo). De paso, el hover/active de `warning` en tema claro —que con opacidad sobre el lienzo bajaba a 4.24/3.56:1— pasa a `brightness-95/90` (≥5.45:1 en claro, ≥7.84:1 en oscuro), y las stories `DarkMode` de Badge/LinkButton rinden `strong` como la de Button.
+
+### Verificación
+
+- `pnpm format:check`, `pnpm quality:verify` (946 tests unit/integration, incl. el contrato nuevo; typecheck, lint y `check:design` en verde), `pnpm test:static` (contratos, build, docs y seguridad en verde), `pnpm test:storybook` (735 tests), `pnpm test:consumer` (69 exports JS + 2 CSS con Vite/Tailwind y Next.js 16.5.1 con CSP estricta), `pnpm build` y `pnpm size-limit` (barrel 1.21/8 kB, componentes 109.91/130 kB, lib 7.82/12 kB, CSS 71.8/100 kB, JS total 118.94/150 kB gzip). `pnpm test:visual` completo (712): primera pasada con 704 en verde y los 8 fallos concentrados en `button-danger-dark` en los 8 proyectos —el cambio visual deliberado—; regeneradas las baselines locales ignoradas de ese spec y re-ejecutado en verde (8/8; el fichero completo `button.visual.spec.ts`, 216/216).
+
+---
+
 ## [0.5.5] — Borrador (sin publicar)
 
 > `0.5.4` → `0.5.5` (**patch**, según `docs/gobernanza/versionado.md`): hardening de supply chain (issue #20, ADR-013). Sin cambios de API pública ni de componentes. Esta versión **no está publicada**; la `0.5.4` (issue #19) sigue también sin publicar en `main`, así que el próximo publish será la `0.5.5` con ambas entradas.

@@ -176,7 +176,7 @@ export const DarkMode: Story = {
   render: () => (
     <div className='flex flex-wrap gap-btc-2'>
       {tones.map((tone) => (
-        <Badge key={tone} tone={tone} emphasis='soft'>
+        <Badge key={tone} tone={tone} emphasis='strong'>
           {tone}
         </Badge>
       ))}

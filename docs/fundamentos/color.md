@@ -38,6 +38,7 @@ La paleta se organiza en **siete familias funcionales** + neutrales cálidos pue
     --btc-text-muted:    var(--btc-color-warm-500);
     --btc-text-brand:    var(--btc-color-coral-600);
     --btc-text-on-brand: #FFFFFF;
+    --btc-text-on-strong: #FFFFFF;
     --btc-border-subtle: var(--btc-color-warm-200);
     --btc-border-default:var(--btc-color-warm-300);
     --btc-border-strong: var(--btc-color-warm-400);
@@ -66,6 +67,7 @@ La paleta se organiza en **siete familias funcionales** + neutrales cálidos pue
     --btc-text-muted:    var(--btc-color-warm-500);
     --btc-text-brand:    var(--btc-color-coral-400);
     --btc-text-on-brand: #FFFFFF;
+    --btc-text-on-strong: var(--btc-color-forest-950);
     --btc-border-subtle: var(--btc-color-forest-700);
     --btc-border-default:var(--btc-color-forest-600);
     --btc-border-strong: var(--btc-color-warm-700);
@@ -235,6 +237,8 @@ La paleta se organiza en **siete familias funcionales** + neutrales cálidos pue
 | `--btc-text-muted`     | `var(--btc-color-warm-700)` / `var(--btc-color-warm-300)` | `#3C4540` / `#B7BEB6` |
 | `--btc-text-brand`     | `var(--btc-color-coral-600)`                              | `#C24229`             |
 | `--btc-text-on-brand`  | `#FFFFFF`                                                 | `#FFFFFF`             |
+| `--btc-text-on-strong` | `var(--btc-color-forest-950)`                             | `#11241F`             |
+| `--btc-text-on-strong` | `#FFFFFF`                                                 | `#FFFFFF`             |
 
 ### Bordes
 

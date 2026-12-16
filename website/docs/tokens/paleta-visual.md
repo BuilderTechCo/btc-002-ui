@@ -168,6 +168,7 @@ Todos los ratios se miden contra `--btc-bg-app` (`canvas-100`, `#FBFCFA`) salvo 
 | `--btc-text-muted`     | `warm-700`      | `#3C4540` |           **9.64:1** | Placeholders, disabled        | ✅ AA       |
 | `--btc-text-brand`     | `coral-600`     | `#C24229` |           **4.97:1** | Enlaces de marca              | ✅ AA       |
 | `--btc-text-on-brand`  | `white`         | `#FFFFFF` | **5.12:1** vs acción | Texto sobre acción primaria   | ✅ AA       |
+| `--btc-text-on-strong` | `white`         | `#FFFFFF` |  **5.02:1** vs ámbar | Texto sobre fondos strong     | ✅ AA       |
 | `--btc-border-subtle`  | `warm-300`      | `#B7BEB6` |           **1.85:1** | Divisores internos            | ❌          |
 | `--btc-border-default` | `warm-400`      | `#8E9890` |           **2.90:1** | Bordes estándar               | ❌          |
 | `--btc-border-strong`  | `warm-600`      | `#515B55` |           **6.85:1** | Énfasis, Card outlined        | ✅ AA       |
@@ -203,6 +204,7 @@ Todos los ratios se miden contra `--btc-bg-app` (`forest-950`, `#11241F`) salvo 
 | `--btc-text-muted`     | `warm-300`      | `#B7BEB6` |           **8.53:1** | Placeholders, disabled        | ✅ AA                     |
 | `--btc-text-brand`     | `coral-400`     | `#FF8364` |           **6.70:1** | Enlaces de marca              | ✅ AA                     |
 | `--btc-text-on-brand`  | `white`         | `#FFFFFF` | **5.12:1** vs acción | Texto sobre acción primaria   | ✅ AA                     |
+| `--btc-text-on-strong` | `forest-950`    | `#11241F` | **5.86:1** vs strong | Texto sobre fondos strong     | ✅ AA                     |
 | `--btc-border-subtle`  | `forest-700`    | `#29493F` |           **1.64:1** | Divisores internos            | ❌                        |
 | `--btc-border-default` | `warm-400`      | `#8E9890` |           **5.44:1** | Bordes estándar               | ✅ AA                     |
 | `--btc-border-strong`  | `warm-300`      | `#B7BEB6` |           **8.53:1** | Énfasis, Card outlined        | ✅ AA                     |
@@ -239,6 +241,10 @@ Estos pares son los que usan `Badge`, `Alert`, `StatusNetwork` y los mensajes de
 | `warning dark` `#FBBF24` / `warning-bg dark` `#78350F` | 5.43:1 | ✅ AA  |
 | `error dark` `#FB7185` / `error-bg dark` `#450A0A`     | 6.00:1 | ✅ AA  |
 | `info dark` `#60A5FA` / `info-bg dark` `#172554`       | 5.78:1 | ✅ AA  |
+| `success dark strong` `#4ADE80` / texto `#11241F`      | 9.30:1 | ✅ AA  |
+| `warning dark strong` `#FBBF24` / texto `#11241F`      | 9.71:1 | ✅ AA  |
+| `error dark strong` `#F87171` / texto `#11241F`        | 5.86:1 | ✅ AA  |
+| `info dark strong` `#60A5FA` / texto `#11241F`         | 6.37:1 | ✅ AA  |
 
 ### 5.2 Texto sobre acción primaria
 
