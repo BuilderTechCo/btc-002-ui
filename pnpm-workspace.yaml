@@ -51,8 +51,8 @@ catalog:
   tailwind-merge: '3.7.3'
 
   # Testing
-  playwright: '1.65.2'
-  '@playwright/test': '1.65.2'
+  playwright: '1.66.0'
+  '@playwright/test': '1.66.0'
   tsx: '4.23.15'
 
   # Code quality
@@ -65,7 +65,7 @@ catalog:
 
   # Utilities
   clsx: '2.1.1'
-  lucide-react: '1.88.0'
+  lucide-react: '1.90.0'
   glob: '14.0.6'
   changesets: '2.27.9'
 
