@@ -92,6 +92,26 @@ describe('backButton', () => {
     expect(onNavigate).toHaveBeenCalledOnce();
   });
 
+  test('con href y disabled declara el estado y previene la navegación', () => {
+    const onNavigate = vi.fn();
+    render(
+      <BackButton href='/disabled' disabled onNavigate={onNavigate}>
+        Volver deshabilitado
+      </BackButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Volver deshabilitado' });
+    const clickEvent = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+    });
+
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAttribute('tabindex', '-1');
+    link.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
   test('con href renderiza un enlace real y onNavigate no previene la navegación', () => {
     const onNavigate = vi.fn();
     render(

@@ -157,7 +157,7 @@ const TONES = [
   { tone: 'info', bgToken: '--btc-info', bgClass: 'bg-btc-info' },
 ] as const;
 
-describe('contraste de variantes strong (issue #73)', () => {
+describe('contraste y roles accesibles (issues #73 y #74)', () => {
   test.each(Object.entries(themes))(
     'tema %s: --btc-text-on-strong sobre fondos strong ≥ 4.5:1',
     (_name, vars) => {
@@ -224,6 +224,20 @@ describe('contraste de variantes strong (issue #73)', () => {
       'active:brightness-90',
     );
   });
+
+  test.each([themes['light (:root)'], themes['light explícito']])(
+    'light: --btc-border-default contrasta ≥ 3:1 sobre surface y raised',
+    (vars) => {
+      const border = hexToRgb(resolveHex(vars, '--btc-border-default'));
+      for (const surfaceToken of ['--btc-bg-surface', '--btc-bg-raised']) {
+        const surface = hexToRgb(resolveHex(vars, surfaceToken));
+        expect(
+          contrastRgb(border, surface),
+          `${surfaceToken} con border default`,
+        ).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
 
   test('@theme mapea --color-btc-text-on-strong en static e inline', () => {
     const mapping = '--color-btc-text-on-strong: var(--btc-text-on-strong)';
