@@ -10,6 +10,13 @@ const pkg = JSON.parse(read('package.json'));
 const ci = read('.github/workflows/ci.yml');
 const release = read('.github/workflows/release.yml');
 
+test('development and CI pin the Node.js security release 26.15.1', () => {
+  const setup = read('.github/actions/setup/action.yml');
+  assert.equal(read('.nvmrc').trim(), '26.15.1');
+  assert.match(setup, /node-version: '26\.15\.1'/);
+  assert.equal(pkg.engines.node, '>=26');
+});
+
 test('package license field matches the Unlicense text in LICENSE', () => {
   assert.equal(pkg.license, 'Unlicense');
   assert.match(read('LICENSE'), /unlicense\.org/);
