@@ -22,6 +22,10 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
       external = false,
       fullWidth = false,
       disabled,
+      href,
+      tabIndex,
+      'aria-disabled': ariaDisabled,
+      onClick,
       children,
       className = '',
       ...props
@@ -33,8 +37,18 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
     return (
       <a
         ref={ref}
+        href={href}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        aria-disabled={disabled || undefined}
+        {...props}
+        aria-disabled={disabled || ariaDisabled}
+        tabIndex={disabled ? -1 : tabIndex}
+        onClick={(event) => {
+          if (disabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event);
+        }}
         className={clsx(
           linkButtonStyles.base,
           linkButtonStyles.tone[tone][emphasis],
@@ -43,7 +57,6 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
           linkButtonStyles.state(disabled),
           className,
         )}
-        {...props}
       >
         {iconStart && (
           <Icon

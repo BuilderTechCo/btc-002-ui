@@ -1,6 +1,8 @@
 // ÚNICA responsabilidad: mapear props → strings de clases Tailwind btc-*
 // Lookup tables as const, sin lógica ni condicionales.
 
+import { disabledLinkClasses } from '@/lib/disabled-link-classes';
+
 export const navLinkStyles = {
   // `flex w-full`: el enlace ocupa el 100% del contenedor (p. ej. el nav del
   // Sidebar), no solo su contenido. Quien lo necesite contenido puede pasar
@@ -29,7 +31,7 @@ export const navLinkStyles = {
     'text-btc-text-secondary hover:bg-btc-raised hover:text-btc-text-primary',
 
   // Estado deshabilitado
-  disabled: 'pointer-events-none opacity-50 cursor-not-allowed',
+  disabled: disabledLinkClasses,
 
   // Texto truncado (min-w-0: que pueda encoger dentro del enlace al 100%
   // en vez de empujar al badge fuera del borde)

@@ -440,8 +440,8 @@
       --btc-color-warm-300
     ); /* #B7BEB6 - contenedores pasivos, divisores */
     --btc-border-default: var(
-      --btc-color-warm-400
-    ); /* #8E9890 - inputs, cards, interactivos reposo */
+      --btc-color-warm-500
+    ); /* #66736C — 4.44:1 sobre surface-200, 3.93:1 sobre surface-300 */
     --btc-border-brand: var(
       --btc-color-coral-200
     ); /* #FFC6B5 - componentes de marca, CTAs sutiles */
@@ -507,8 +507,8 @@
       --btc-color-warm-300
     ); /* #B7BEB6 - contenedores pasivos, divisores */
     --btc-border-default: var(
-      --btc-color-warm-400
-    ); /* #8E9890 - inputs, cards, interactivos reposo */
+      --btc-color-warm-500
+    ); /* #66736C — 4.44:1 sobre surface-200, 3.93:1 sobre surface-300 */
     --btc-border-brand: var(
       --btc-color-coral-200
     ); /* #FFC6B5 - componentes de marca, CTAs sutiles */

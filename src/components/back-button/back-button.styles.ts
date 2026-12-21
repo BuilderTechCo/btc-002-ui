@@ -2,6 +2,8 @@
 // ÚNICA responsabilidad: mapear props → clases Tailwind btc-*
 // Lookup tables `as const`; el tamaño de icono viaja como dato.
 
+import { disabledLinkClasses } from '@/lib/disabled-link-classes';
+
 export const backButtonStyles = {
   base: 'inline-flex items-center gap-btc-2 font-medium rounded-btc-md transition-btc-colors duration-btc-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-btc-app',
 
@@ -11,6 +13,8 @@ export const backButtonStyles = {
     outline:
       'bg-btc-action-primary-outline-bg border border-btc-action-primary-outline-border text-btc-action-primary-outline-text hover:bg-btc-action-primary-outline-hover-bg',
   },
+
+  disabled: disabledLinkClasses,
 
   size: {
     sm: 'px-btc-2 py-btc-1 text-btc-caption',
