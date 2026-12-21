@@ -69,7 +69,7 @@ interface FileUploadProps {
 
 - Dropzone con `role="button"`, `tabIndex={0}`, `aria-label` (usa `label` si viene) y `aria-describedby` hacia la ayuda.
 - Teclado: `Tab` enfoca la dropzone; `Enter` y `Space` abren el selector de archivos.
-- La lista se anuncia con `aria-live="polite"`; cada botón quitar tiene nombre accesible con el nombre del archivo.
+- La lista se anuncia con `aria-live="polite"`; cada botón quitar tiene nombre accesible con el nombre del archivo y target mínimo de 24×24 CSS px (WCAG 2.5.8 AA).
 - Mensajes de validación y error con `role="alert"` y borde `border-btc-error` en la dropzone.
 
 ## Comportamiento responsive

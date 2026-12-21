@@ -300,7 +300,7 @@ Permite al usuario **seleccionar y subir uno o varios archivos**. Combina input 
 ```
 
 - **Mobile-first:** Padding dropzone `md` (16px) en ≤ 480px
-- **Touch target:** Dropzone y botón examinar ≥ 44×44px
+- **Touch target AA:** Dropzone, botón examinar y botón eliminar ≥ 24×24 CSS px (WCAG 2.5.8); 44×44 px queda como mejora de confort/criterio AAA fuera de esta HU.
 - **Gallery:** Grid 1 col ≤ 480px, 2 col ≤ 768px, 4 col >
 
 ---
@@ -313,7 +313,7 @@ Permite al usuario **seleccionar y subir uno o varios archivos**. Combina input 
 
 - [ ] **Contraste:** Border dropzone ≥ 3:1; texto ≥ 4.5:1; item border ≥ 3:1
 - [ ] **Focus visible:** Anillo tokenizado en dropzone y botones
-- [ ] **Touch target:** Dropzone, botón examinar, botón eliminar ≥ 44×44px
+- [ ] **Touch target AA:** Dropzone, botón examinar y botón eliminar ≥ 24×24 CSS px (WCAG 2.5.8); 44×44 px queda como mejora de confort/criterio AAA fuera de esta HU.
 - [ ] **ARIA:** `role="button"` + `tabindex="0"` en dropzone; `aria-live="polite"` en preview/progreso; `aria-label` en botón eliminar
 - [ ] **Teclado:** `Tab` a dropzone, `Enter`/`Space` abre selector, `Tab` a items, `Delete`/`Backspace` elimina (con confirmación)
 - [ ] **Reduced motion:** Animaciones de progress/spinner respetan `prefers-reduced-motion`

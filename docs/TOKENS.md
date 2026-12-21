@@ -201,7 +201,7 @@ Each family has 11 steps (50–950). Higher = darker.
 | Token                  | Value                        | Resolved  |
 | ---------------------- | ---------------------------- | --------- |
 | `--btc-border-subtle`  | `var(--btc-color-warm-200)`  | `#E3E6DE` |
-| `--btc-border-default` | `var(--btc-color-warm-300)`  | `#B7BEB6` |
+| `--btc-border-default` | `var(--btc-color-warm-500)`  | `#66736C` |
 | `--btc-border-strong`  | `var(--btc-color-warm-400)`  | `#8E9890` |
 | `--btc-border-focus`   | `var(--btc-color-coral-600)` | `#C24229` |
 
@@ -270,7 +270,7 @@ Each family has 11 steps (50–950). Higher = darker.
 | Token                  | Value                         | Resolved  |
 | ---------------------- | ----------------------------- | --------- |
 | `--btc-border-subtle`  | `var(--btc-color-forest-700)` | `#29493F` |
-| `--btc-border-default` | `var(--btc-color-forest-600)` | `#365A4E` |
+| `--btc-border-default` | `var(--btc-color-warm-400)`   | `#8E9890` |
 | `--btc-border-strong`  | `var(--btc-color-warm-700)`   | `#3C4540` |
 | `--btc-border-focus`   | `var(--btc-color-coral-400)`  | `#FF8364` |
 

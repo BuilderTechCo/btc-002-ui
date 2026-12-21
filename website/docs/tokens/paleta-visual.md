@@ -170,7 +170,7 @@ Todos los ratios se miden contra `--btc-bg-app` (`canvas-100`, `#FBFCFA`) salvo 
 | `--btc-text-on-brand`  | `white`         | `#FFFFFF` | **5.12:1** vs acción | Texto sobre acción primaria   | ✅ AA       |
 | `--btc-text-on-strong` | `white`         | `#FFFFFF` |  **5.02:1** vs ámbar | Texto sobre fondos strong     | ✅ AA       |
 | `--btc-border-subtle`  | `warm-300`      | `#B7BEB6` |           **1.85:1** | Divisores internos            | ❌          |
-| `--btc-border-default` | `warm-400`      | `#8E9890` |           **2.90:1** | Bordes estándar               | ❌          |
+| `--btc-border-default` | `warm-500`      | `#66736C` |           **4.82:1** | Bordes estándar               | ✅ AA       |
 | `--btc-border-strong`  | `warm-600`      | `#515B55` |           **6.85:1** | Énfasis, Card outlined        | ✅ AA       |
 | `--btc-border-focus`   | `coral-600`     | `#C24229` |           **4.97:1** | Focus visible                 | ✅ AA       |
 | `--btc-action-primary` | `coral-600`     | `#C24229` |           **4.97:1** | Botón primario                | ✅ AA       |
@@ -291,7 +291,7 @@ Los controles deshabilitados están exentos de 1.4.3, pero los placeholders no. 
 ### 6.3 Bordes y contraste no textual
 
 - `--btc-border-focus` pasa 3:1 tanto en light (4.97:1 sobre app) como en dark (6.70:1 sobre app). El focus visible es correcto.
-- `--btc-border-default` (2.90:1 light) y `--btc-border-strong` (6.85:1 light) **no alcanzan 3:1**. Los divisores y Cards son decorativos; el borde de un `TextField`/`Select` sí identifica el control y requiere revisión manual de **WCAG 1.4.11**. axe no evalúa bordes.
+- `--btc-border-default` en light alcanza 4.82:1 sobre `--btc-bg-app`, 4.44:1 sobre `surface-200` y 3.93:1 sobre `surface-300`: supera 3:1 para identificar el límite de `TextField`/`Select` según **WCAG 1.4.11**. `--btc-border-strong` también supera 3:1; `--btc-border-subtle` se reserva para divisores decorativos. axe no evalúa bordes.
 - No se declara cumplimiento AA completo de componentes: la suite automatizada cubre las stories (658 tests el 2026-11-27).
 
 ---
@@ -301,7 +301,7 @@ Los controles deshabilitados están exentos de 1.4.3, pero los placeholders no. 
 | Token                  | Light                 | Dark                   | Uso real                                  |
 | :--------------------- | :-------------------- | :--------------------- | :---------------------------------------- |
 | `--btc-border-subtle`  | `warm-300` `#B7BEB6`  | `forest-700` `#29493F` | Divisores internos de Card, Table, Select |
-| `--btc-border-default` | `warm-400` `#8E9890`  | `warm-400` `#8E9890`   | Bordes estándar de Card, inputs y menús   |
+| `--btc-border-default` | `warm-500` `#66736C`  | `warm-400` `#8E9890`   | Bordes estándar de Card, inputs y menús   |
 | `--btc-border-strong`  | `warm-600` `#515B55`  | `warm-300` `#B7BEB6`   | Card outlined, énfasis                    |
 | `--btc-border-focus`   | `coral-600` `#C24229` | `coral-400` `#FF8364`  | Anillo de focus (`ring-2`)                |
 

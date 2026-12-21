@@ -40,7 +40,7 @@ export interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement>
   /** Categoría del icono final */
   iconEndCategory?: IconCategory;
 
-  /** Deshabilita la interacción (aria-disabled + estilos) */
+  /** Deshabilita la interacción: aria-disabled, fuera del orden de Tab y activación bloqueada */
   disabled?: boolean;
 
   /** Abre en pestaña nueva (`target="_blank"` + `rel="noopener noreferrer"`) */
