@@ -57,6 +57,7 @@ vi.mock('lucide-react', () => ({
   CreditCard: 'CreditCard',
   File: 'File',
   SearchX: 'SearchX',
+  ArrowLeft: () => null,
   Nonexistent: undefined,
 }));
 
@@ -92,6 +93,10 @@ describe('lib/icon/icon (component logic)', () => {
     test('defaults to nav category when not specified', () => {
       expect(resolveIcon('dashboard')).toBe('LayoutDashboard');
       expect(resolveIcon('user')).toBe('User');
+    });
+
+    test('normalizes repeated separators for Lucide fallback names', () => {
+      expect(resolveIcon('arrow-_ left' as never, 'nav')).toBeTypeOf('function');
     });
 
     test('returns null for unknown icon', () => {
