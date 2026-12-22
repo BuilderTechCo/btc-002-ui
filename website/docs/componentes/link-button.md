@@ -65,6 +65,7 @@ interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 ## Accesibilidad
 
 - Renderiza un `<a>` nativo: el foco, `Enter` y los lectores de pantalla lo tratan como un enlace, no como un botón. Etiqueta el destino con claridad ("Ver informe", no "Continuar").
+- Con `disabled`, conserva el rol de enlace, declara `aria-disabled`, sale del orden de Tab y bloquea la activación por teclado o puntero.
 - El foco visible usa el patrón de `Button` (`--btc-focus-ring-*`); no lo elimines sin alternativa equivalente.
 - Los iconos son decorativos (`aria-hidden="true"`); el nombre accesible viene del texto.
 - El panel de axe de la story correspondiente permite comprobar contraste, nombres accesibles y estado de foco.

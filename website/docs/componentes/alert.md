@@ -44,7 +44,7 @@ interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
 
 - `tone="danger"` y `tone="warning"` usan `role="alert"`; el resto usa `role="status"`.
 - La paleta es coherente con `Toast`: fondo `bg-btc-{info|success|warning|error}-bg`, texto del icono `text-btc-{...}` y borde `border-btc-{...}/20`; el tono `neutral` usa `bg-btc-surface`.
-- `dismissible` muestra el botón de cierre (`aria-label={dismissLabel}`, por defecto `"Cerrar alerta"`); el componente no se oculta solo: `onDismiss` deja que la app desmonte la alerta.
+- `dismissible` muestra el botón de cierre (`aria-label={dismissLabel}`, por defecto `"Cerrar alerta"`) con target mínimo de 24×24 CSS px (WCAG 2.5.8 AA); el componente no se oculta solo: `onDismiss` deja que la app desmonte la alerta.
 - `action` se renderiza como botón subrayado, igual que la acción de `Toast`.
 - El icono por tono usa los nombres válidos de `icon.types.ts` (`info`, `checkCircle`, `alertTriangle`, `alertCircle`) y es decorativo.
 

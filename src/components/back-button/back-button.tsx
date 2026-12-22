@@ -96,6 +96,11 @@ export const BackButton = forwardRef<BackButtonRef, BackButtonProps>(
     }, [isLink]);
 
     function handleNavigate(event: MouseEvent<BackButtonRef>) {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
+
       if (isLink) {
         onNavigate?.(event);
         onClick?.(event);
@@ -125,8 +130,10 @@ export const BackButton = forwardRef<BackButtonRef, BackButtonProps>(
           ref={anchorRef}
           href={href}
           onClick={handleNavigate}
-          className={baseClassName}
+          className={clsx(baseClassName, disabled && backButtonStyles.disabled)}
           {...safeProps}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : tabIndex}
         >
           <Icon
             name={icon}

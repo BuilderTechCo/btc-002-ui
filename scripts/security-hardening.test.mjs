@@ -10,6 +10,22 @@ const pkg = JSON.parse(read('package.json'));
 const ci = read('.github/workflows/ci.yml');
 const release = read('.github/workflows/release.yml');
 
+test('development and CI pin the Node.js security release 26.15.1', () => {
+  const setup = read('.github/actions/setup/action.yml');
+  assert.equal(read('.nvmrc').trim(), '26.15.1');
+  assert.match(setup, /node-version: '26\.15\.1'/);
+  assert.equal(pkg.engines.node, '>=26');
+});
+
+test('Docusaurus Cheerio chain uses patched parse5 8.1.1 and adapter 8', () => {
+  const workspace = read('pnpm-workspace.yaml');
+  assert.match(workspace, /'cheerio@1\.0\.0-rc\.12>parse5': 8\.1\.1/);
+  assert.match(
+    workspace,
+    /'cheerio@1\.0\.0-rc\.12>parse5-htmlparser2-tree-adapter': 8\.0\.0/,
+  );
+});
+
 test('package license field matches the Unlicense text in LICENSE', () => {
   assert.equal(pkg.license, 'Unlicense');
   assert.match(read('LICENSE'), /unlicense\.org/);

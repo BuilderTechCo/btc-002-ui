@@ -44,6 +44,7 @@ interface BackButtonProps {
 
 - Con `href` renderiza un `<a>`; sin `href`, un `<button>`.
 - Con `useHistoryBack` llama a `history.back()` y usa `fallbackHref` cuando no hay historial.
+- Si `disabled` se combina con `href`, el enlace declara `aria-disabled`, sale del orden de Tab y no navega por teclado ni puntero.
 
 ## Accesibilidad
 

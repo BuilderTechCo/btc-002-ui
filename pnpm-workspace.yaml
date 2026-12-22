@@ -25,6 +25,9 @@ overrides:
   websocket-driver: 0.8.3
   # css-what <8.1.0 vulnerable (GHSA-4x64-245j-54h4 y asociadas) vía Docusaurus/webpack/svgo; parcheado en >=8.1.0 (issue #52)
   css-what: 8.1.0
+  # parse5 <8.1.1 vulnerable (GHSA-wp8c-jm64-5g84) vía Cheerio; fijar versión y adaptador ESM compatible con domhandler 5.
+  'cheerio@1.0.0-rc.12>parse5': 8.1.1
+  'cheerio@1.0.0-rc.12>parse5-htmlparser2-tree-adapter': 8.0.0
   # @eslint/plugin-kit <0.3.4 vulnerable via eslint; forzar >=0.3.4
   'eslint>@eslint/plugin-kit': 0.3.4
   # Mantener versiones probadas para evitar romper Storybook y lint

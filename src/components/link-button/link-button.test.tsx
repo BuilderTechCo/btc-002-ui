@@ -106,7 +106,39 @@ describe('linkButton', () => {
     render(<LinkButton href='/' disabled label='Enlace' />);
     const link = screen.getByRole('link', { name: 'Enlace' });
     expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAttribute('tabindex', '-1');
     expect(link.className).toContain('pointer-events-none');
+  });
+
+  test('preserva aria-disabled pasado como prop nativa cuando disabled es false', () => {
+    render(
+      <LinkButton href='/' aria-disabled>
+        Enlace
+      </LinkButton>,
+    );
+    expect(screen.getByRole('link', { name: 'Enlace' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  test('disabled previene la activación del enlace y el callback del consumidor', () => {
+    const onClick = vi.fn();
+    render(
+      <LinkButton href='/disabled' disabled onClick={onClick}>
+        Deshabilitado
+      </LinkButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Deshabilitado' });
+    const clickEvent = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+    });
+
+    link.dispatchEvent(clickEvent);
+
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
   });
 
   test('forwardRef: expone la ref al elemento ancla', () => {
