@@ -6,7 +6,6 @@
 
 import {
   forwardRef,
-  useEffect,
   useId,
   useRef,
   type HTMLAttributes,
@@ -14,6 +13,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { clsx } from '../../lib/classnames';
+import { useModalFocus } from '../../lib/focus-trap';
 import { Icon } from '../../lib/icon';
 
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -75,9 +75,6 @@ const placementClasses: Record<DialogPlacement, string> = {
   bottom: 'items-end justify-center pb-btc-16',
 };
 
-const focusableSelector =
-  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
 const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
   (
     {
@@ -96,60 +93,16 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
     ref,
   ) => {
     const dialogRef = useRef<HTMLDivElement | null>(null);
-    const previousActiveElement = useRef<HTMLElement | null>(null);
-    const previousBodyOverflow = useRef<string>('');
     const titleId = useId();
     const descriptionId = useId();
     const hasHeader = Boolean(title || description);
 
-    useEffect(() => {
-      if (!open) return;
-
-      previousActiveElement.current = document.activeElement as HTMLElement;
-      previousBodyOverflow.current = document.body.style.overflow;
-
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && closeOnEscape) {
-          onClose();
-          return;
-        }
-
-        if (e.key === 'Tab') {
-          const focusableElements =
-            dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector);
-          if (!focusableElements?.length) return;
-
-          const firstElement = focusableElements[0];
-          const lastElement = focusableElements[focusableElements.length - 1];
-
-          if (firstElement && lastElement) {
-            if (e.shiftKey && document.activeElement === firstElement) {
-              e.preventDefault();
-              lastElement.focus();
-            } else if (!e.shiftKey && document.activeElement === lastElement) {
-              e.preventDefault();
-              firstElement.focus();
-            }
-          }
-        }
-      };
-
-      document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-
-      const focusTimer = window.setTimeout(() => {
-        const firstFocusable =
-          dialogRef.current?.querySelector<HTMLElement>(focusableSelector);
-        firstFocusable?.focus();
-      }, 0);
-
-      return () => {
-        window.clearTimeout(focusTimer);
-        document.removeEventListener('keydown', handleKeyDown);
-        document.body.style.overflow = previousBodyOverflow.current;
-        previousActiveElement.current?.focus();
-      };
-    }, [open, closeOnEscape, onClose]);
+    useModalFocus({
+      open,
+      containerRef: dialogRef,
+      onClose,
+      closeOnEscape,
+    });
 
     if (!open) return null;
 
@@ -178,6 +131,7 @@ const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(
         <div
           ref={setDialogNode}
           role='dialog'
+          tabIndex={-1}
           aria-modal='true'
           aria-labelledby={title ? titleId : undefined}
           aria-describedby={description ? descriptionId : undefined}

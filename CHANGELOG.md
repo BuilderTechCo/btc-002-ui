@@ -7,6 +7,31 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.8] — Borrador (sin publicar)
+
+> `0.5.7` → `0.5.8` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible de accesibilidad en Dialog/Drawer y actualización compatible del grupo de dependencias de desarrollo.
+
+### Corregido
+
+- **Focus trap y modalidad en Dialog/Drawer**: lifecycle compartido, foco inicial en el primer control disponible (o en el diálogo vacío), `Tab`/`Shift+Tab` permanecen dentro; se omiten controles deshabilitados u ocultos, el exterior se marca `inert` y el foco previo se restaura al cerrar.
+- **Normalización de nombres Icon**: sustituye la regex global con cuantificador por un recorrido lineal, evitando backtracking polinómico con cadenas largas de separadores.
+
+### Cambiado
+
+- **Dependencias de desarrollo**: Playwright y `@playwright/test` 1.65.2 → 1.66.1, Vite 8.4.1 → 8.4.4, jsdom 31.0.1 → 31.3.0, `eslint-plugin-playwright` 2.12.2 → 2.12.3, `eslint-plugin-storybook` 11.0.3 → 11.0.7, `@testing-library/user-event` 14.6.14 → 14.6.15, `@types/node` 26.6.11 → 26.6.12, glob 15.0.8 → 15.0.9 y Prettier 3.10.2 → 3.10.3. Se mantiene la línea de major aprobada para TypeScript, ESLint y Storybook.
+
+### Eliminado
+
+- **`@radix-ui/react-slot`**: no tenía imports en el código; `Slot` tiene implementación local.
+
+### Verificación
+
+- `pnpm format:check` ✅; `pnpm install --frozen-lockfile` ✅; `pnpm audit --audit-level=high --json` ✅ (0 vulnerabilidades); `pnpm audit signatures` ✅ (1.713 paquetes); `pnpm quality:verify` ✅ (960 tests unit/integration, typecheck, lint y `check:design`); `pnpm test:coverage` ✅ (91.32% líneas, 84.24% ramas); `pnpm test:static` ✅ (build, contratos, CVD 4/4, docs 7/7 y security-hardening 10/10; `check:suppressions` pasa con aviso informativo 57/58).
+- `pnpm test:storybook` ✅ (735 tests); `pnpm test:consumer` ✅ (69 exports JS + 2 CSS y Next.js 16.5.1); `pnpm build:storybook` ✅; `pnpm build:docs` ✅; `pnpm size-limit` ✅ (componentes 109.56/130 kB, lib 9.49/12 kB, JS total 120.26/150 kB gzip).
+- `pnpm test:visual` ✅ (728/728 en 8 proyectos con Playwright 1.66.1/Chromium 1260; sin cambios de snapshots). axe-core CLI 4.13.0: 0 violaciones en cada story abierto; Pa11y 9.1.1 WCAG2AA: sin incidencias dentro de `[role="dialog"]`. Verificación manual en Chromium: Tab/Shift+Tab contenidos y fondo exterior `inert`.
+
+---
+
 ## [0.5.7] — Borrador (sin publicar)
 
 > `0.5.6` → `0.5.7` (**patch**, según `docs/gobernanza/versionado.md`): correcciones de accesibilidad de la issue #74 y actualizaciones de seguridad en Node.js 26.15.1 y la cadena transitiva de `parse5`.

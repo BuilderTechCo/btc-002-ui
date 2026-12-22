@@ -1,5 +1,12 @@
+import { useState } from 'react';
 import { describe, expect, vi, beforeEach, afterEach, test } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import {
   Dialog,
   DialogHeader,
@@ -178,6 +185,112 @@ describe('dialog', () => {
     const { unmount } = render(<Dialog {...defaultProps} />);
     unmount();
     expect(document.body.style.overflow).toBe('');
+  });
+
+  test('inertiza el contenido externo mientras está abierto y lo restaura al cerrar', () => {
+    const { rerender, container } = render(
+      <>
+        <button type='button'>Contenido de fondo</button>
+        <Dialog open={true} onClose={vi.fn()}>
+          Contenido
+        </Dialog>
+      </>,
+    );
+    expect(screen.getByText('Contenido de fondo')).toBeInTheDocument();
+    expect(container).toHaveAttribute('inert');
+
+    rerender(
+      <>
+        <button type='button'>Contenido de fondo</button>
+        <Dialog open={false} onClose={vi.fn()}>
+          Contenido
+        </Dialog>
+      </>,
+    );
+
+    expect(container).not.toHaveAttribute('inert');
+  });
+
+  test('mantiene Tab dentro del dialog e ignora controles deshabilitados u ocultos', async () => {
+    render(
+      <>
+        <button type='button'>Fuera</button>
+        <Dialog open={true} onClose={vi.fn()}>
+          <button type='button'>Acción disponible</button>
+          <button type='button' disabled>
+            Acción deshabilitada
+          </button>
+          <button type='button' style={{ display: 'none' }}>
+            Acción oculta
+          </button>
+        </Dialog>
+      </>,
+    );
+    const closeButton = screen.getByRole('button', { name: 'Cerrar' });
+    const actionButton = screen.getByRole('button', {
+      name: 'Acción disponible',
+    });
+
+    await waitFor(() => expect(closeButton).toHaveFocus());
+
+    actionButton.focus();
+    fireEvent.keyDown(actionButton, { key: 'Tab' });
+    expect(closeButton).toHaveFocus();
+
+    screen.getByRole('button', { name: 'Fuera' }).focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(closeButton).toHaveFocus();
+  });
+
+  test('mantiene el foco cuando cambia onClose mientras sigue abierto', async () => {
+    const { rerender } = render(
+      <Dialog open={true} onClose={vi.fn()}>
+        <button type='button'>Acción</button>
+      </Dialog>,
+    );
+    const action = screen.getByRole('button', { name: 'Acción' });
+    const closeButton = screen.getByRole('button', { name: 'Cerrar' });
+    await waitFor(() => expect(closeButton).toHaveFocus());
+    action.focus();
+
+    rerender(
+      <Dialog open={true} onClose={() => undefined}>
+        <button type='button'>Acción</button>
+      </Dialog>,
+    );
+
+    expect(action).toHaveFocus();
+  });
+
+  test('restaura el foco al elemento previo cuando se cierra', async () => {
+    const onClose = vi.fn();
+    function DialogWithTrigger() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type='button' onClick={() => setOpen(true)}>
+            Abrir dialog
+          </button>
+          <Dialog
+            open={open}
+            onClose={() => {
+              onClose();
+              setOpen(false);
+            }}
+          >
+            Contenido
+          </Dialog>
+        </>
+      );
+    }
+
+    render(<DialogWithTrigger />);
+    const trigger = screen.getByRole('button', { name: 'Abrir dialog' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    fireEvent.click(await screen.findByRole('button', { name: 'Cerrar' }));
+
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   test('renders without portal when portal=false', () => {

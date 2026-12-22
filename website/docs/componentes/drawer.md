@@ -68,11 +68,11 @@ interface DrawerProps {
 
 ## Accesibilidad
 
-- `role="dialog"`, `aria-modal="true"`, `aria-labelledby` con el título y `aria-describedby` con la descripción.
+- `role="dialog"`, `aria-modal="true"`, `aria-labelledby` con el título y `aria-describedby` con la descripción; el contenido exterior se marca `inert` mientras está abierto.
 - `Escape` cierra el drawer cuando `closeOnEscape` está activo (listener en `document` solo mientras está abierto).
-- Al abrir, el foco se mueve al panel (`tabIndex={-1}`); al cerrar, se devuelve al elemento que tenía el foco.
+- Al abrir, el foco va al primer control disponible (o al panel si no hay ninguno); `Tab` y `Shift+Tab` ciclan entre controles habilitados; si el foco queda fuera, vuelve al diálogo.
+- Al cerrar, se devuelve el foco al elemento que lo tenía antes de abrir; el bloqueo de scroll también se restaura.
 - El botón de cierre tiene `aria-label="Cerrar panel"` y el cuerpo usa `role="region"`.
-- **Restricción documentada**: no implementa focus trap completo — hereda el enfoque simple de `Dialog`; el bloqueo de scroll y la restauración de foco sí están cubiertos.
 
 ## Comportamiento responsive
 

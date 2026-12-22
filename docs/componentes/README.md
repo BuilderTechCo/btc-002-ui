@@ -140,7 +140,7 @@
 - Header: `p-4` (16px/20px), `border-b border-subtle`, title `H3`, close button ghost top-right
 - Body: Scrollable, `max-h-[calc(85vh-120px)]`
 - Footer: `p-4`, `border-t border-subtle`, `flex justify-end gap-3`, primary action rightmost
-- Focus Trap: Primer elemento enfocable al abrir, último al cerrar (return focus)
+- Focus Trap: `Tab` / `Shift+Tab` ciclan dentro; el fondo queda `inert` y el foco vuelve al trigger al cerrar
 
 ---
 

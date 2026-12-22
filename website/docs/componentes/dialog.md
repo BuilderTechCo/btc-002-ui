@@ -45,7 +45,7 @@ interface DialogProps {
 Comportamiento:
 
 - `role="dialog"`, `aria-modal="true"`, `aria-labelledby` y `aria-describedby` cuando hay `title`/`description`.
-- Focus trap, cierre con `Escape`, cierre al hacer click en el overlay y restauración del foco previo.
+- Al abrir, enfoca el primer control disponible (o el diálogo si no hay ninguno); `Tab`/`Shift+Tab` quedan dentro, el exterior se marca `inert`, y al cerrar se restaura el foco previo.
 - Bloquea el scroll del `body` mientras está abierto.
 - Si hay `title` o `description`, renderiza un header con el botón de cierre. Si no, el cierre es absoluto en la esquina.
 

@@ -108,7 +108,7 @@ pnpm test:visual --update-snapshots
 pnpm exec playwright install chromium
 ```
 
-`test:storybook` y `test:visual` usan Chromium de Playwright (versión resuelta actual: 1.65.2 → Chromium 1255).
+`test:storybook` y `test:visual` usan Chromium de Playwright (versión resuelta actual: 1.66.1 → Chromium 1260).
 
 ---
 
@@ -236,7 +236,7 @@ export const Primary: Story = {
 - Nombre accesible en todos los controles.
 - Foco visible: `focus-visible:ring-2 focus-visible:ring-btc-border-focus`.
 - Estados ARIA cuando corresponda (`aria-disabled`, `aria-invalid`, `aria-expanded`, `aria-selected`, `aria-sort`).
-- Focus trap y restauración en `Dialog`.
+- Focus trap y restauración en `Dialog` y `Drawer`.
 - La última evidencia documentada de axe indica que se resolvieron las violaciones `color-contrast` conocidas; axe no se ejecutó el 2026-11-10.
 - El contraste del botón primario está resuelto en la paleta actual (coral-600 con blanco: 5.12:1). Ver `docs/tokens/paleta-visual.md` §6.1.
 

@@ -88,12 +88,54 @@ const iconMap: IconMap = {
   'empty:wifiOff': LucideIcons.WifiOff,
 };
 
-function toPascalCase(name: string): string {
-  const normalized = name
-    .replace(/[-_\s]+([a-zA-Z0-9])/g, (_match, char: string) => char.toUpperCase())
-    .replace(/^[a-z]/, (char) => char.toUpperCase());
+function isSeparatorCharacter(character: string): boolean {
+  return character === '-' || character === '_' || /\s/.test(character);
+}
 
-  return normalized;
+function isAsciiAlphanumeric(character: string): boolean {
+  const code = character.charCodeAt(0);
+  return (
+    (code >= 48 && code <= 57) ||
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122)
+  );
+}
+
+function toPascalCase(name: string): string {
+  const normalized: string[] = [];
+  let index = 0;
+
+  while (index < name.length) {
+    const character = name.charAt(index);
+
+    if (isSeparatorCharacter(character)) {
+      const separatorStart = index;
+      while (
+        index < name.length &&
+        isSeparatorCharacter(name.charAt(index))
+      ) {
+        index += 1;
+      }
+
+      const nextCharacter = name.charAt(index);
+      if (nextCharacter && isAsciiAlphanumeric(nextCharacter)) {
+        normalized.push(nextCharacter.toUpperCase());
+        index += 1;
+      } else {
+        normalized.push(name.slice(separatorStart, index));
+      }
+      continue;
+    }
+
+    normalized.push(
+      index === 0 && character >= 'a' && character <= 'z'
+        ? character.toUpperCase()
+        : character,
+    );
+    index += 1;
+  }
+
+  return normalized.join('');
 }
 
 function isLucideIcon(value: unknown): value is LucideIcon {
