@@ -1,20 +1,14 @@
 // @buildertechco/ui - Drawer Component
 // Panel deslizable accesible (ARIA role="dialog") anclado a un borde de la viewport
-// Arquitectura heredada de Dialog: portal a document.body, overlay, Escape, controlled open
+// Modal: portal a document.body, overlay, Escape, focus trap y fondo inert
 // Tamaños: sm, md, lg (pantalla completa: usa Dialog) | Posiciones: start, end, top, bottom
-// Restricción documentada: hereda el enfoque simple de Dialog (sin focus trap completo)
 
 'use client';
 
-import {
-  forwardRef,
-  useEffect,
-  useId,
-  useRef,
-  type HTMLAttributes,
-} from 'react';
+import { forwardRef, useId, useRef, type HTMLAttributes } from 'react';
 import { createPortal } from 'react-dom';
 import { clsx } from '@/lib/classnames';
+import { useModalFocus } from '@/lib/focus-trap';
 import { Icon } from '@/lib/icon';
 import type { DrawerProps } from './drawer.types';
 import { drawerStyles } from './drawer.styles';
@@ -57,8 +51,6 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
     ref,
   ) => {
     const panelRef = useRef<HTMLDivElement | null>(null);
-    const previousActiveElement = useRef<HTMLElement | null>(null);
-    const previousBodyOverflow = useRef<string>('');
     const titleId = useId();
     const descriptionId = useId();
     const hasHeader = Boolean(title || description);
@@ -71,33 +63,12 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
           ? 'Contenido del panel'
           : undefined;
 
-    useEffect(() => {
-      if (!open) return;
-
-      previousActiveElement.current = document.activeElement as HTMLElement;
-      previousBodyOverflow.current = document.body.style.overflow;
-
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && closeOnEscape) {
-          onClose();
-        }
-      };
-
-      document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-
-      // Al abrir, el foco va al panel (enfoque simple heredado de Dialog)
-      const focusTimer = window.setTimeout(() => {
-        panelRef.current?.focus();
-      }, 0);
-
-      return () => {
-        window.clearTimeout(focusTimer);
-        document.removeEventListener('keydown', handleKeyDown);
-        document.body.style.overflow = previousBodyOverflow.current;
-        previousActiveElement.current?.focus();
-      };
-    }, [open, closeOnEscape, onClose]);
+    useModalFocus({
+      open,
+      containerRef: panelRef,
+      onClose,
+      closeOnEscape,
+    });
 
     if (!open) return null;
 

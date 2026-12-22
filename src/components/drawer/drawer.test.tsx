@@ -209,15 +209,129 @@ describe('drawer', () => {
     expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
   });
 
-  test('enfoca el panel al abrirse', async () => {
+  test('enfoca el primer control disponible al abrirse', async () => {
     render(
       <Drawer open={true} onClose={() => undefined} portal={false}>
         Contenido
       </Drawer>,
     );
     await waitFor(() => {
-      // eslint-disable-next-line testing-library/no-node-access
-      expect(document.activeElement).toBe(screen.getByRole('dialog'));
+      expect(
+        screen.getByRole('button', { name: 'Cerrar panel' }),
+      ).toHaveFocus();
     });
+  });
+
+  test('restaura el foco al elemento previo cuando se cierra', async () => {
+    const { rerender } = render(
+      <>
+        <button type='button'>Abrir drawer</button>
+        <Drawer open={false} onClose={() => undefined} portal={false}>
+          Contenido
+        </Drawer>
+      </>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Abrir drawer' });
+    trigger.focus();
+
+    rerender(
+      <>
+        <button type='button'>Abrir drawer</button>
+        <Drawer open={true} onClose={() => undefined} portal={false}>
+          Contenido
+        </Drawer>
+      </>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Cerrar panel' }),
+      ).toHaveFocus(),
+    );
+
+    rerender(
+      <>
+        <button type='button'>Abrir drawer</button>
+        <Drawer open={false} onClose={() => undefined} portal={false}>
+          Contenido
+        </Drawer>
+      </>,
+    );
+
+    expect(trigger).toHaveFocus();
+  });
+
+  test('mantiene el foco cuando cambia onClose mientras sigue abierto', async () => {
+    const { rerender } = render(
+      <Drawer open={true} onClose={vi.fn()} portal={false}>
+        <button type='button'>Acción</button>
+      </Drawer>,
+    );
+    const action = screen.getByRole('button', { name: 'Acción' });
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Cerrar panel' }),
+      ).toHaveFocus(),
+    );
+    action.focus();
+
+    rerender(
+      <Drawer open={true} onClose={() => undefined} portal={false}>
+        <button type='button'>Acción</button>
+      </Drawer>,
+    );
+
+    expect(action).toHaveFocus();
+  });
+
+  test('inertiza el contenido externo mientras está abierto y lo restaura al cerrar', () => {
+    const { rerender, container } = render(
+      <>
+        <button type='button'>Contenido de fondo</button>
+        <Drawer open={true} onClose={() => undefined}>
+          Contenido
+        </Drawer>
+      </>,
+    );
+    expect(screen.getByText('Contenido de fondo')).toBeInTheDocument();
+    expect(container).toHaveAttribute('inert');
+
+    rerender(
+      <>
+        <button type='button'>Contenido de fondo</button>
+        <Drawer open={false} onClose={() => undefined}>
+          Contenido
+        </Drawer>
+      </>,
+    );
+
+    expect(container).not.toHaveAttribute('inert');
+  });
+
+  test('mantiene Tab y Shift+Tab dentro del drawer', async () => {
+    render(
+      <>
+        <button type='button'>Fuera</button>
+        <Drawer open={true} onClose={() => undefined} portal={false}>
+          <button type='button'>Primera acción</button>
+          <button type='button'>Última acción</button>
+        </Drawer>
+      </>,
+    );
+    const closeButton = screen.getByRole('button', { name: 'Cerrar panel' });
+    const lastAction = screen.getByRole('button', { name: 'Última acción' });
+
+    await waitFor(() => expect(closeButton).toHaveFocus());
+
+    lastAction.focus();
+    fireEvent.keyDown(lastAction, { key: 'Tab' });
+    expect(closeButton).toHaveFocus();
+
+    closeButton.focus();
+    fireEvent.keyDown(closeButton, { key: 'Tab', shiftKey: true });
+    expect(lastAction).toHaveFocus();
+
+    screen.getByRole('button', { name: 'Fuera' }).focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(closeButton).toHaveFocus();
   });
 });
