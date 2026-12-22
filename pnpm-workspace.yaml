@@ -56,7 +56,7 @@ catalog:
   # Testing
   playwright: '1.66.1'
   '@playwright/test': '1.66.1'
-  tsx: '4.23.15'
+  tsx: '4.23.16'
 
   # Code quality
   typescript: '5.9.3'
