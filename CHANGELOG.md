@@ -7,9 +7,29 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
-## [0.5.6] — Borrador (sin publicar)
+## [0.5.7] — Borrador (sin publicar)
 
-> `0.5.5` → `0.5.6` (**patch**, según `docs/gobernanza/versionado.md`): corrección de contraste de las variantes `strong` semánticas en tema oscuro (issue #73). `0.5.5` y anteriores siguen sin publicar; el próximo publish será la `0.5.6` e incluirá esas entradas.
+> `0.5.6` → `0.5.7` (**patch**, según `docs/gobernanza/versionado.md`): correcciones de accesibilidad de la issue #74 y actualizaciones de seguridad en Node.js 26.15.1 y la cadena transitiva de `parse5`.
+
+### Corregido
+
+- **Enlaces deshabilitados**: `LinkButton` y la rama `<a>` de `BackButton` salen del orden de Tab (`tabIndex=-1`), exponen `aria-disabled` y cancelan la activación con Enter/click sin invocar callbacks.
+- **Runtime Node.js**: se fija Node 26.15.1 en `.nvmrc` y CI para incluir el fix de seguridad [CVE-2026-143945](https://github.com/nodejs/nodejs.org/blob/main/apps/site/pages/en/blog/vulnerability/december-2026-json-parse-vulnerability.md) (26.15.0 y anteriores de la línea 26 estaban afectados); `engines.node` se mantiene en `>=26` por compatibilidad.
+- **Dependencia transitiva `parse5`**: se corrige `GHSA-wp8c-jm64-5g84` en la cadena de Docusaurus/Cheerio mediante `parse5@8.1.1` y `parse5-htmlparser2-tree-adapter@8.0.0`.
+- **Contraste de borde en tema claro**: `--btc-border-default` usa `warm-500` (`#66736C`), con 4.44:1 sobre `surface-200` y 3.93:1 sobre `surface-300` (≥3:1 para los límites de control); dark conserva `warm-400`.
+- **Targets de acciones compactas**: remove/close de Select (chip y clear), Badge, Alert, Toast y FileUpload quedan en ≥24×24 CSS px, manteniendo el tamaño del glifo. Una prueba Playwright mide los elementos renderizados.
+
+### Verificación
+
+- Node.js `26.15.1` verificado con `.nvmrc`, acción de CI y runtime local. `pnpm format:check` ✅; `pnpm quality:verify` ✅ (951 tests unit/integration, typecheck, lint y `check:design`); `pnpm test:static` ✅ (docs 7/7, security-hardening 10/10); `pnpm test:coverage` ✅ (90.68% líneas, 83.49% ramas); `pnpm test:docs-contract` ✅ (7/7); `pnpm audit --audit-level=high --json` ✅ (0 vulnerabilidades); `pnpm audit signatures` ✅ (1,711 paquetes verificados).
+- `pnpm test:storybook` ✅ (735 tests); `pnpm test:consumer` ✅ (69 exports JS + 2 CSS y Next.js 16.5.1); `pnpm build` ✅; `pnpm size-limit` ✅ (barrel 1.21/8 kB, componentes 110.23/130 kB, lib 7.92/12 kB, CSS 71.84/100 kB, JS 119.36/150 kB gzip).
+- `pnpm test:visual` ✅ 728/728 en 8 proyectos bajo Node.js 26.15.1 (712 regresiones visuales + 16 assertions de targets/teclado); una prueba flaky de EmptyState pasó al reintento y también en corrida aislada. Sin cambios de snapshots. El test de dimensiones espera a que termine la animación de entrada de Toast antes de medir.
+
+---
+
+## [0.5.6] — Publicado 2026-12-16
+
+> `0.5.5` → `0.5.6` (**patch**, según `docs/gobernanza/versionado.md`): corrección de contraste de las variantes `strong` semánticas en tema oscuro (issue #73). Publicada el 2026-12-16.
 
 ### Corregido
 

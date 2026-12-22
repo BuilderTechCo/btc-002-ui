@@ -54,7 +54,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
               onRemove?.();
             }}
             className={clsx(
-              'inline-flex items-center justify-center rounded-btc-full',
+              'inline-flex min-w-btc-6 min-h-btc-6 items-center justify-center rounded-btc-full',
               'hover:bg-btc-text-primary/10 transition-btc-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current',
               badgeStyles.remove[size],

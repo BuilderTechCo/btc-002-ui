@@ -80,6 +80,7 @@ Comportamiento:
 - El indicador de selección (check) es un elemento propio: no consume `iconEnd`.
 - `loading` muestra un spinner y deshabilita la interacción.
 - `clearable` muestra el botón de limpiar cuando hay selección.
+- Los botones para quitar chips y limpiar la selección tienen un target mínimo de 24×24 CSS px (WCAG 2.5.8 AA).
 - `invalid` aplica `aria-invalid="true"`, borde de error y `role="alert"` en `errorMessage`.
 
 ```tsx

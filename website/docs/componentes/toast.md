@@ -43,7 +43,7 @@ interface ToastProps extends HTMLAttributes<HTMLDivElement> {
 ```
 
 - `role="alert"`, `aria-live="polite"`, `aria-atomic="true"`.
-- El botón de cierre tiene `aria-label="Cerrar notificación"`.
+- El botón de cierre tiene `aria-label="Cerrar notificación"` y target mínimo de 24×24 CSS px (WCAG 2.5.8 AA).
 - La acción se renderiza como enlace subrayado.
 - Normalmente no se monta a mano: se usa `ToastProvider` + `useToast`.
 

@@ -46,16 +46,16 @@ export const selectStyles = {
   chip: 'inline-flex max-w-full items-center gap-btc-1 rounded-btc-sm bg-btc-raised px-btc-2 py-btc-1 text-btc-caption text-btc-text-primary',
   chipLabel: 'truncate',
   chipRemove:
-    'inline-flex size-4 shrink-0 items-center justify-center rounded-btc-full text-btc-text-muted hover:bg-btc-border-default hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
+    'inline-flex size-4 min-w-btc-6 min-h-btc-6 shrink-0 items-center justify-center rounded-btc-full text-btc-text-muted hover:bg-btc-border-default hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
   chipsRegion: 'flex min-w-0 flex-1 flex-wrap items-center gap-btc-1',
   placeholder: 'truncate text-btc-text-muted',
   triggerSuffix: 'flex shrink-0 items-center gap-btc-1',
 
   // Botón de limpiar (en trigger múltiple y absoluto en simple)
   clearButton:
-    'inline-flex size-5 items-center justify-center rounded-btc-sm text-btc-text-muted hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
+    'inline-flex size-5 min-w-btc-6 min-h-btc-6 items-center justify-center rounded-btc-sm text-btc-text-muted hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
   clearButtonAbsolute:
-    'absolute inset-y-0 right-btc-3 flex items-center px-btc-1 rounded-btc-sm text-btc-text-muted hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
+    'absolute inset-y-0 right-btc-3 flex min-w-btc-6 items-center justify-center px-btc-1 rounded-btc-sm text-btc-text-muted hover:text-btc-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
 
   // Indicadores de sufijo (chevron / spinner)
   suffixIcon:

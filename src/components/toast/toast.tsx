@@ -327,7 +327,7 @@ function Toast({
           type='button'
           onClick={() => (onDismiss ?? onClose)?.(id)}
           className={clsx(
-            'shrink-0 rounded-btc-md p-btc-1 text-btc-text-muted',
+            'inline-flex min-w-btc-6 min-h-btc-6 shrink-0 items-center justify-center rounded-btc-md p-btc-1 text-btc-text-muted',
             'hover:bg-btc-raised hover:text-btc-text-primary',
             'transition-btc-colors duration-btc-fast',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',

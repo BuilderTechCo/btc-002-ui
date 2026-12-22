@@ -41,7 +41,7 @@ export const fileUploadStyles = {
   fileSize: 'text-btc-caption text-btc-text-secondary',
 
   removeButton:
-    'rounded-btc-sm p-btc-1 text-btc-text-muted hover:text-btc-error transition-btc-colors duration-btc-base ease-btc-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
+    'inline-flex min-w-btc-6 min-h-btc-6 shrink-0 items-center justify-center rounded-btc-sm p-btc-1 text-btc-text-muted hover:text-btc-error transition-btc-colors duration-btc-base ease-btc-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-btc-border-focus',
 
   message: 'mt-btc-1 text-btc-error text-btc-control',
 

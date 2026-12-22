@@ -55,7 +55,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 | `info`    | `tone="info"`                                    |
 | `outline` | `emphasis="outline"`                             |
 
-- `removable` renderiza un `<button type="button">` interno con `aria-label={removeLabel}`.
+- `removable` renderiza un `<button type="button">` interno con `aria-label={removeLabel}` y target mínimo de 24×24 CSS px (WCAG 2.5.8 AA).
 - El badge en sí es un `<span>`.
 - Los tonos en `emphasis="soft"` usan los fondos suaves (`*-bg`); el antiguo `variant="success|warning|error|info"` equivalía a ese estilo.
 
