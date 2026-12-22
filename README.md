@@ -18,7 +18,7 @@
 | Métrica         | Estado verificado (2026-12-21 · v0.5.8 borrador)                                                                      |
 | :-------------- | :-------------------------------------------------------------------------------------------------------------------- |
 | **Componentes** | 66 públicos (16 base + 7 primitivas + 32 de la ampliación 0.4.x)                                                      |
-| **Tests**       | 959 unit/integration (71 archivos) + 735 tests de stories en 65 archivos; 712 snapshots visuales; 55 specs Playwright |
+| **Tests**       | 960 unit/integration (71 archivos) + 735 tests de stories en 65 archivos; 712 snapshots visuales; 55 specs Playwright |
 | **Diseño**      | `check:design`: 0 violaciones (12 reglas + guardarraíl)                                                               |
 | **Temas**       | Light y dark con roles semánticos y ratios WCAG documentados                                                          |
 | **UI externa**  | 0 dependencias: Dialog, Select, DropdownMenu, Toast… son nativos                                                      |
@@ -121,7 +121,7 @@ export default function RootLayout({ children }) {
 | **Utilidades**              | `clsx` (clsx + tailwind-merge), `Icon` (wrapper semántico de Lucide), helpers de fuentes Next.js en subpath separado                                                                                                                                                                                                                                                       |
 | **Validación**              | `check:design` — 12 reglas visuales + guardarraíl anti-lógica-de-negocio                                                                                                                                                                                                                                                                                                   |
 | **Storybook**               | Catálogo de 65 archivos de stories, controles, acciones, viewports, backgrounds, tema, accesibilidad y component tests                                                                                                                                                                                                                                                     |
-| **Tests**                   | 959 tests unit/integration (71 archivos) + 735 tests de stories (65 archivos) + 55 specs Playwright (verificados el 2026-12-21)                                                                                                                                                                                                                                            |
+| **Tests**                   | 960 tests unit/integration (71 archivos) + 735 tests de stories (65 archivos) + 55 specs Playwright (verificados el 2026-12-21)                                                                                                                                                                                                                                            |
 | **Documentación**           | Arquitectura, APIs, tokens, gobernanza, ADRs, navegadores y changelog                                                                                                                                                                                                                                                                                                      |
 
 ### Componentes
@@ -268,7 +268,7 @@ pnpm test
 | `unit`        | Node    | `src/lib/**/*.test.ts*`        | `src/test/setup-unit.ts` |
 | `integration` | jsdom   | `src/components/**/*.test.tsx` | `src/test/setup.ts`      |
 
-- **71 archivos de test**, **959 tests** (verificados el 2026-12-21).
+- **71 archivos de test**, **960 tests** (verificados el 2026-12-21).
 - Integration valida comportamiento con Testing Library: eventos, foco, teclado, ARIA y estado.
 - Unit valida utilidades puras (classnames, iconos, tipos).
 

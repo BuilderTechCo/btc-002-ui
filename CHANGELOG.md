@@ -26,8 +26,8 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Verificación
 
-- `pnpm format:check` ✅; `pnpm install --frozen-lockfile` ✅; `pnpm audit --audit-level=high --json` ✅ (0 vulnerabilidades); `pnpm audit signatures` ✅ (1.713 paquetes); `pnpm quality:verify` ✅ (959 tests unit/integration, typecheck, lint y `check:design`); `pnpm test:coverage` ✅ (91.30% líneas, 84.13% ramas); `pnpm test:static` ✅ (build, contratos, CVD 4/4, docs 7/7 y security-hardening 10/10; `check:suppressions` pasa con aviso informativo 57/58).
-- `pnpm test:storybook` ✅ (735 tests); `pnpm test:consumer` ✅ (69 exports JS + 2 CSS y Next.js 16.5.1); `pnpm build:storybook` ✅; `pnpm build:docs` ✅; `pnpm size-limit` ✅ (componentes 109.56/130 kB, lib 9.24/12 kB, JS total 120.01/150 kB gzip).
+- `pnpm format:check` ✅; `pnpm install --frozen-lockfile` ✅; `pnpm audit --audit-level=high --json` ✅ (0 vulnerabilidades); `pnpm audit signatures` ✅ (1.713 paquetes); `pnpm quality:verify` ✅ (960 tests unit/integration, typecheck, lint y `check:design`); `pnpm test:coverage` ✅ (91.32% líneas, 84.24% ramas); `pnpm test:static` ✅ (build, contratos, CVD 4/4, docs 7/7 y security-hardening 10/10; `check:suppressions` pasa con aviso informativo 57/58).
+- `pnpm test:storybook` ✅ (735 tests); `pnpm test:consumer` ✅ (69 exports JS + 2 CSS y Next.js 16.5.1); `pnpm build:storybook` ✅; `pnpm build:docs` ✅; `pnpm size-limit` ✅ (componentes 109.56/130 kB, lib 9.49/12 kB, JS total 120.26/150 kB gzip).
 - `pnpm test:visual` ✅ (728/728 en 8 proyectos con Playwright 1.66.1/Chromium 1260; sin cambios de snapshots). axe-core CLI 4.13.0: 0 violaciones en cada story abierto; Pa11y 9.1.1 WCAG2AA: sin incidencias dentro de `[role="dialog"]`. Verificación manual en Chromium: Tab/Shift+Tab contenidos y fondo exterior `inert`.
 
 ---
