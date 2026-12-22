@@ -18,7 +18,7 @@ en [ADR-006](../adrs/006-playwright-regresion-visual.md).
 ```bash
 git clone <repo> && cd btc-002-ui
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium   # Chromium 1255 (Playwright 1.65.1)
+pnpm exec playwright install chromium   # Chromium 1260 (Playwright 1.66.1)
 ```
 
 Un checkout limpio **no trae baselines** (`e2e/visual/snapshots/` está en

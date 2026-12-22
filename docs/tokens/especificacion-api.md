@@ -1129,7 +1129,7 @@ Todos se importan desde el barrel (`@buildertechco/ui`) y desde su sub-ruta (`@b
 | `StatusNetwork`        | `status-network`  | `role="status"`, `status` (operational/degraded/outage/maintenance)                                                            |
 | `Tooltip`              | `tooltip`         | `role="tooltip"` + `aria-describedby`, 4 lados, `delayMs`, controlado; sin portal                                              |
 | `Accordion`            | `accordion`       | compound `Item/Trigger/Content`, `type` (single/multiple), `collapsible`                                                       |
-| `Drawer`               | `drawer`          | portal a `document.body`, 4 lados, `size`, Escape/overlay, `aria-modal`                                                        |
+| `Drawer`               | `drawer`          | portal a `document.body`, 4 lados, `size`, Escape/overlay, `aria-modal`, fondo `inert`, focus trap y restauración              |
 
 ### Deuda conocida
 

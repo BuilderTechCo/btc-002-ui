@@ -55,9 +55,9 @@ Guía de trabajo para agentes y colaboradores del Design System `@buildertechco/
 | pnpm              | `12.23.0`                          |
 | React / React DOM | `19.3.1`                           |
 | TypeScript        | `5.9.3` (rango `^5.7.2`)           |
-| Vite              | `8.4.1` (Rolldown)                 |
+| Vite              | `8.4.4` (Rolldown)                 |
 | Vitest            | `5.1.2`                            |
-| Playwright        | `1.65.2` (Chromium 1255 instalado) |
+| Playwright        | `1.66.1` (Chromium 1260 instalado) |
 | Storybook         | `10.6.9`                           |
 | Tailwind CSS      | `4.3.5`                            |
 
@@ -213,7 +213,7 @@ pnpm test:consumer
 pnpm build
 ```
 
-- **Estado verificado (2026-12-21)**: 951 tests unit/integration (71 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales y 55 specs Playwright (incl. 16 assertions de targets/teclado); 0 violaciones `check:design`; cobertura 90.68% líneas / 83.49% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook`, `test:visual` (728/728) y `size-limit`. Las baselines visuales permanecen locales e intactas.
+- **Estado verificado (2026-12-21)**: 959 tests unit/integration (71 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales y 55 specs Playwright (incl. 16 assertions de targets/teclado); 0 violaciones `check:design`; cobertura 91.30% líneas / 84.13% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook`, `test:visual` (728/728) y `size-limit`. Las baselines visuales permanecen locales e intactas.
 - **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
 - Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit, OSV Vulnerability Scan; workflow `codeql.yml` de SAST semanal/PR) y release manual (`release.yml`, con atestación de procedencia del tarball); Husky + commitlint corren en local como fast checks (`pre-commit` sobre lo staged y `commit-msg`, < 30 s medidos), sin sustituir los gates completos ni a CI. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md`, `docs/gobernanza/security.md` y ADR-011/013. Los comandos completos están en `AGENTS.md`.
