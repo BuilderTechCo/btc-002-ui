@@ -54,7 +54,7 @@ catalog:
   tailwind-merge: '3.7.3'
 
   # Testing
-  playwright: '1.66.0'
+  playwright: '1.66.1'
   '@playwright/test': '1.66.0'
   tsx: '4.23.15'
 
