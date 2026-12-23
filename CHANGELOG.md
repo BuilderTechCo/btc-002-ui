@@ -19,6 +19,7 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 ### Cambiado
 
 - **Storybook 10.6.9 → 11.0.7** (solo dependencias de desarrollo; los 7 paquetes `@storybook/*` y `storybook` fijados exactos a `11.0.7`, alineados con `eslint-plugin-storybook@11.0.7` ya vigente): se retira `globalTypes.defaultValue` de `.storybook/preview.tsx` (API eliminada en SB 11; el valor inicial del tema ya vive en `initialGlobals`) y el flag `--no-open` del script `storybook` (retirado en SB 11, que ya no abre el navegador por defecto). Se incluye el nuevo `.storybook/storybook.lock` que genera Storybook 11. Sin cambios de API pública ni de componentes.
+- **Dependencia transitiva `domutils`**: override fijado a `4.1.0` en `pnpm-workspace.yaml` ante las GHSA-42h4-gpjh-8xhf y GHSA-67qx-9g9r-35qr (severidad alta) y asociadas vía Docusaurus (`renderkid`/`htmlparser2` y `cheerio`/`css-select`); `pnpm audit --audit-level=high` y el escaneo OSV vuelven a 0 vulnerabilidades.
 
 ### Verificación
 
