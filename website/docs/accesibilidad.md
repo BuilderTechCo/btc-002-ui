@@ -11,7 +11,7 @@ Objetivo: WCAG 2.2 AA. La verificación se apoya en el addon de axe de Storybook
 
 - Todos los controles son navegables con `Tab` y activables con `Enter`/`Space`.
 - `:focus-visible` usa `--btc-focus-ring-*`; nunca se elimina sin alternativa.
-- `Dialog` gestiona foco, `Escape` y retorno al disparador; `DropdownMenu` mantiene el patrón de menú.
+- `Dialog` gestiona foco, `Escape` y retorno al disparador; `DropdownMenu` implementa el patrón APG de menú (roving tabindex, flechas/Home/End, type-ahead, `Escape` restaura el foco y `Tab` cierra); `Tooltip` abre con el foco de su trigger y cierra con `Escape` o blur.
 - `ToastViewport` usa una región aria-live para anuncios.
 
 ## Contraste
@@ -44,7 +44,7 @@ La revisión manual sigue siendo necesaria en lectores de pantalla y en modo `pr
 
 Estas decisiones se revisaron en la auditoría de accesibilidad y se conservan deliberadamente:
 
-- **`Tooltip`**: no usa portal; si el contenedor tiene `overflow: hidden`, el tooltip puede recortarse. Se evaluará un portal opcional en una versión futura.
+- **`Tooltip`**: no usa portal; si el contenedor tiene `overflow: hidden`, el tooltip puede recortarse. Se evaluará un portal opcional en una versión futura. Además, el trigger debe ser focuseable por teclado: si no lo es, el tooltip no se abre con Tab y el componente avisa en desarrollo.
 - **`Select`**: el `<select>` nativo queda oculto con `aria-hidden` y el combobox propio expone `role="combobox"`, `aria-expanded` y `aria-activedescendant`.
 - **`Switch`**: usa `<button role="switch" aria-checked>`; es un patrón ARIA válido y conserva `:focus-visible`.
 - **`Breadcrumbs`**: el elipsis es decorativo (`aria-hidden="true"`).

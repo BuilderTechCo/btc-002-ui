@@ -39,6 +39,7 @@ interface TooltipProps {
 ```
 
 - El `trigger` lo aporta el consumidor dentro de `children`; el componente lo envuelve en un `<span>` sin romper el foco (`onFocusCapture`/`onBlurCapture`).
+- **Contrato de teclado**: el trigger debe ser focuseable por teclado (`<button>`, `<a href>`, un campo o `tabIndex={0}`). Si no lo es, el tooltip no podrá abrirse con Tab y el componente emite un aviso en desarrollo (`console.warn`); con un trigger focuseable, el foco abre el tooltip tras `delayMs` y `Escape`/blur lo cierran.
 - Abre con hover o foco tras `delayMs`; cierra con mouse leave, blur o `Escape`.
 - El modo controlado (`open`) tiene prioridad sobre el estado interno; `onOpenChange` informa de cada cambio.
 - Si `children` es un elemento React válido, el trigger recibe `aria-describedby={id}` fusionado con cualquier valor previo; si no lo es, el wrapper span lo expone.
@@ -62,6 +63,7 @@ interface TooltipProps {
 
 - El tooltip usa `role="tooltip"` y `id` generado con `useId`; el trigger lo referencia vía `aria-describedby` cuando está abierto.
 - El foco permanece en el trigger: el wrapper span tiene `tabIndex={-1}` y captura focus/blur de sus descendientes.
+- El trigger debe ser focuseable por teclado; en caso contrario se emite un aviso en desarrollo y el tooltip no es alcanzable con Tab.
 - `Escape` cierra el tooltip mientras está abierto (listener en `document` solo cuando está abierto).
 - El temporizador de apertura se limpia al desmontar y antes de programar uno nuevo.
 - El panel de axe de la story permite comprobar roles, nombres accesibles y contraste (paleta `bg-btc-raised` + `text-btc-text-primary`).

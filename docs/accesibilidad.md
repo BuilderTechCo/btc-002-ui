@@ -272,21 +272,21 @@ H1 — Título de página (uno por vista)
 
 ### ARIA Patterns por Componente
 
-| Componente | Role                           | Estados ARIA                                              | Keyboard              |
-| ---------- | ------------------------------ | --------------------------------------------------------- | --------------------- |
-| Button     | `button` nativo                | `aria-pressed`, `aria-expanded`, `aria-disabled`          | Enter, Space          |
-| Link       | `link` nativo                  | `aria-current="page"`                                     | Enter                 |
-| Input      | `textbox` nativo               | `aria-invalid`, `aria-describedby`, `aria-required`       | Tab                   |
-| Select     | `combobox`                     | `aria-expanded`, `aria-controls`, `aria-activedescendant` | Arrows, Enter, Escape |
-| Checkbox   | `checkbox` nativo              | `aria-checked`                                            | Space                 |
-| Radio      | `radio` nativo                 | `aria-checked`                                            | Arrows                |
-| Tabs       | `tablist` + `tab` + `tabpanel` | `aria-selected`, `aria-controls`, `aria-labelledby`       | Arrows, Home, End     |
-| Dialog     | `dialog` + `aria-modal="true"` | `aria-labelledby`, `aria-describedby`                     | Trap, Escape          |
-| Menu       | `menu` + `menuitem`            | `aria-expanded` en trigger                                | Arrows, Escape, Enter |
-| Tooltip    | `tooltip`                      | `aria-describedby` en trigger                             | Hover/Focus           |
-| Toast      | `status`/`alert`               | `aria-live="polite"/"assertive"`                          | No focus              |
-| Table      | `table` nativo                 | `scope="col/row"`, `aria-label` en wrapper                | Tab en wrapper        |
-| Accordion  | `region` + `button`            | `aria-expanded`, `aria-controls`                          | Enter, Space          |
+| Componente | Role                           | Estados ARIA                                              | Keyboard                                         |
+| ---------- | ------------------------------ | --------------------------------------------------------- | ------------------------------------------------ |
+| Button     | `button` nativo                | `aria-pressed`, `aria-expanded`, `aria-disabled`          | Enter, Space                                     |
+| Link       | `link` nativo                  | `aria-current="page"`                                     | Enter                                            |
+| Input      | `textbox` nativo               | `aria-invalid`, `aria-describedby`, `aria-required`       | Tab                                              |
+| Select     | `combobox`                     | `aria-expanded`, `aria-controls`, `aria-activedescendant` | Arrows, Enter, Escape                            |
+| Checkbox   | `checkbox` nativo              | `aria-checked`                                            | Space                                            |
+| Radio      | `radio` nativo                 | `aria-checked`                                            | Arrows                                           |
+| Tabs       | `tablist` + `tab` + `tabpanel` | `aria-selected`, `aria-controls`, `aria-labelledby`       | Arrows, Home, End                                |
+| Dialog     | `dialog` + `aria-modal="true"` | `aria-labelledby`, `aria-describedby`                     | Trap, Escape                                     |
+| Menu       | `menu` + `menuitem`            | `aria-expanded` en trigger                                | Arrows, Home/End, type-ahead, Escape, Enter, Tab |
+| Tooltip    | `tooltip`                      | `aria-describedby` en trigger                             | Hover/Focus (trigger focuseable)                 |
+| Toast      | `status`/`alert`               | `aria-live="polite"/"assertive"`                          | No focus                                         |
+| Table      | `table` nativo                 | `scope="col/row"`, `aria-label` en wrapper                | Tab en wrapper                                   |
+| Accordion  | `region` + `button`            | `aria-expanded`, `aria-controls`                          | Enter, Space                                     |
 
 ---
 

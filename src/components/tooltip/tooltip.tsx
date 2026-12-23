@@ -21,6 +21,37 @@ import { clsx } from '@/lib/classnames';
 import type { TooltipProps } from './tooltip.types';
 import { tooltipStyles } from './tooltip.styles';
 
+function isKeyboardFocusableTrigger(element: HTMLElement): boolean {
+  if (element.hasAttribute('disabled')) return false;
+  if (element.isContentEditable) return true;
+
+  const tag = element.tagName;
+  if (
+    tag === 'BUTTON' ||
+    tag === 'SELECT' ||
+    tag === 'TEXTAREA' ||
+    (tag === 'INPUT' && element.getAttribute('type') !== 'hidden')
+  ) {
+    return true;
+  }
+  if (tag === 'A' || tag === 'AREA') {
+    if (element.hasAttribute('href')) return true;
+    return element.hasAttribute('tabindex') && element.tabIndex >= 0;
+  }
+  return element.tabIndex >= 0;
+}
+
+function hasKeyboardFocusableTrigger(wrapper: HTMLElement): boolean {
+  const root = wrapper.firstElementChild;
+  if (!(root instanceof HTMLElement)) return false;
+
+  const candidates = [
+    root,
+    ...Array.from(root.querySelectorAll<HTMLElement>('*')),
+  ];
+  return candidates.some(isKeyboardFocusableTrigger);
+}
+
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
   (
     {
@@ -38,6 +69,16 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
     const tooltipId = useId();
     const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
     const timerRef = useRef<number | null>(null);
+    const wrapperRef = useRef<HTMLSpanElement | null>(null);
+
+    function setWrapperNode(node: HTMLSpanElement | null) {
+      wrapperRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    }
 
     // El modo controlado tiene prioridad sobre el estado interno
     const isOpen = controlledOpen ?? uncontrolledOpen;
@@ -76,6 +117,18 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
     // Limpia el timer pendiente al desmontar
     useEffect(() => clearTimer, [clearTimer]);
 
+    // Contrato de teclado: sin un trigger focuseable, el tooltip es
+    // inalcanzable por Tab. Se avisa solo en desarrollo (patrón de Icon).
+    useEffect(() => {
+      if (process.env.NODE_ENV === 'production') return;
+      const wrapper = wrapperRef.current;
+      if (!wrapper || !hasKeyboardFocusableTrigger(wrapper)) {
+        console.warn(
+          '[Tooltip] El trigger no es focuseable por teclado: usa un <button>, un <a> con href, un campo o tabIndex={0}; en caso contrario, el tooltip no podrá abrirse con teclado.',
+        );
+      }
+    }, []);
+
     // Escape cierra el tooltip mientras está abierto
     useEffect(() => {
       if (!isOpen) return;
@@ -111,7 +164,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
 
     return (
       <span
-        ref={ref}
+        ref={setWrapperNode}
         tabIndex={-1}
         className={clsx(tooltipStyles.wrapper, className)}
         aria-describedby={

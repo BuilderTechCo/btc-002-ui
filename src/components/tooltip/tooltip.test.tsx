@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import Tooltip from './tooltip';
@@ -17,6 +18,7 @@ describe('tooltip', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   test('no renderiza el tooltip por defecto', () => {
@@ -182,10 +184,15 @@ describe('tooltip', () => {
   });
 
   test('el wrapper span expone aria-describedby con children que no son elementos', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     render(
       <Tooltip content='Ayuda' delayMs={0}>
         Solo texto
       </Tooltip>,
+    );
+    // Sin elemento trigger focuseable: aviso en desarrollo
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('no es focuseable'),
     );
     const wrapper = screen.getByText('Solo texto');
     expect(wrapper).not.toHaveAttribute('aria-describedby');
@@ -221,6 +228,84 @@ describe('tooltip', () => {
     act(() => {
       vi.advanceTimersByTime(500);
     });
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
+
+  test('avisa en desarrollo si el trigger es un span no focuseable', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda'>
+        <span>Trigger</span>
+      </Tooltip>,
+    );
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('no es focuseable'),
+    );
+  });
+
+  test('avisa en desarrollo si el trigger es un enlace sin href', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda'>{createElement('a', null, 'Trigger')}</Tooltip>,
+    );
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('no es focuseable'),
+    );
+  });
+
+  test('avisa en desarrollo si el trigger está deshabilitado', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda'>
+        <button type='button' disabled>
+          Trigger
+        </button>
+      </Tooltip>,
+    );
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('no es focuseable'),
+    );
+  });
+
+  test('no avisa con un button nativo focuseable', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda'>
+        <button type='button'>Trigger</button>
+      </Tooltip>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  test('no avisa con un enlace con href', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda'>
+        <a href='/destino'>Trigger</a>
+      </Tooltip>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  test('con tabIndex={0} no avisa y el tooltip es usable solo con teclado', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <Tooltip content='Ayuda con teclado' delayMs={0}>
+        <span tabIndex={0}>Trigger</span>
+      </Tooltip>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+
+    const trigger = screen.getByText('Trigger');
+    fireEvent.focus(trigger);
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip).toHaveTextContent('Ayuda con teclado');
+    expect(trigger.getAttribute('aria-describedby')).toBe(tooltip.id);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 });

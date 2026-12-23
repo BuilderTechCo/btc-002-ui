@@ -58,7 +58,7 @@ Guía de trabajo para agentes y colaboradores del Design System `@buildertechco/
 | Vite              | `8.4.4` (Rolldown)                 |
 | Vitest            | `5.1.2`                            |
 | Playwright        | `1.66.1` (Chromium 1260 instalado) |
-| Storybook         | `10.6.9`                           |
+| Storybook         | `11.0.7`                           |
 | Tailwind CSS      | `4.3.5`                            |
 
 ---
@@ -129,7 +129,7 @@ pnpm lint
 pnpm quality:verify            # typecheck + lint + check:design + test
 pnpm size-limit                # budgets de tamaño sobre dist/ (exige build previo)
 pnpm serve:docs                # servir website/build
-pnpm storybook                 # http://127.0.0.1:6006 (auto-open)
+pnpm storybook                 # http://127.0.0.1:6006 (sin auto-open en SB 11)
 pnpm test                      # unit + integration
 pnpm test:consumer             # Vite/Tailwind package-consumer smoke test
 pnpm test:coverage             # cobertura unit + integration
@@ -151,14 +151,14 @@ pnpm typecheck
 
 ### Storybook
 
-- El auto-open se verificó interceptando `BROWSER`; abre `http://127.0.0.1:6006/`.
+- Storybook 11 ya no abre el navegador por defecto (`--no-open` se retiró); se abre manualmente `http://127.0.0.1:6006/`.
 - Si el puerto está ocupado por una instancia vieja, Storybook falla o sirve la versión anterior. Detén la instancia antes de reiniciar.
 - Cambios en `.storybook/main.ts` requieren reinicio; `preview.tsx` y `preview-head.html` recargan en caliente.
-- **Storybook 10.6.9**: `parameters.viewport.options` + `initialGlobals.viewport` son la API vigente; el antiguo `viewports`/`defaultViewport` ya no se usa.
+- **Storybook 11.0.7**: `parameters.viewport.options` + `initialGlobals.viewport` son la API vigente; el antiguo `viewports`/`defaultViewport` ya no se usa.
 - `preview-head.html` fuerza `#storybook-root { width: 100%; flex: 1 1 auto; }` para evitar el colapso de `layout: centered`.
 - El decorador global aplica `data-theme` en `<html>` y un contenedor de hasta 1280px: el contenido pequeño se centra y los componentes de ancho completo (tablas, formularios) ocupan el ancho disponible.
 - Addons: `@storybook/addon-links`, `@storybook/addon-a11y`, `@storybook/addon-docs` y `@storybook/addon-vitest`. Controls, Actions, Viewport, Backgrounds, Measure y Outline están en el core desde Storybook 9.
-- Tests de stories: Vitest browser mode con Chromium/Playwright. Requiere `~/.cache/ms-playwright/chromium-1255` (y `chromium_headless_shell-1255`).
+- Tests de stories: Vitest browser mode con Chromium/Playwright. Requiere `~/.cache/ms-playwright/chromium-1260` (y `chromium_headless_shell-1260`).
 
 ### Vitest
 
@@ -213,7 +213,7 @@ pnpm test:consumer
 pnpm build
 ```
 
-- **Estado verificado (2026-12-21)**: 960 tests unit/integration (71 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales y 55 specs Playwright (incl. 16 assertions de targets/teclado); 0 violaciones `check:design`; cobertura 91.32% líneas / 84.24% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook`, `test:visual` (728/728) y `size-limit`. Las baselines visuales permanecen locales e intactas.
+- **Estado verificado (2026-12-22)**: 976 tests unit/integration (71 archivos), 735 tests de Storybook en 65 archivos, 712 snapshots visuales y 55 specs Playwright (incl. 16 assertions de targets/teclado); 0 violaciones `check:design`; cobertura 92.4% líneas / 84.73% ramas (umbral 80%). Pasan `format:check`, `quality:verify`, `test:static`, `test:coverage`, `build`, `build:storybook`, `build:docs`, `test:consumer` (incl. fase Next.js 16.5.1), `test:storybook`, `test:visual` (728/728 en SB 11; corrida completa 720 + spec de ErrorState regenerado y reverificado 8/8 tras retirarse en SB 11 la inyección de acciones por `argTypesRegex`) y `size-limit`. Las baselines visuales permanecen locales e intactas (salvo la regeneración aprobada de ErrorState).
 - **Playwright**: `test:visual` no está en `quality:verify` (requiere Storybook/Chromium). Las baselines se regeneraron con aprobación explícita del DS Owner y se ignoran deliberadamente en `.gitignore`: no viajan al repositorio y deben regenerarse en cada checkout. El presupuesto de supresiones se ajustó al uso real (`prod.eslint-disable` 5/5; `test.eslint-disable` 58/58).
 - `check:contract` compara exports de `package.json` con `src/` y `dist/`; `check:component-files` valida la estructura de cada componente.
 - Hay CI (`ci.yml`: Quality Gates, Storybook Tests, Build & Size, Visual Smoke, Security Audit, OSV Vulnerability Scan; workflow `codeql.yml` de SAST semanal/PR) y release manual (`release.yml`, con atestación de procedencia del tarball); Husky + commitlint corren en local como fast checks (`pre-commit` sobre lo staged y `commit-msg`, < 30 s medidos), sin sustituir los gates completos ni a CI. La validación local sigue siendo obligatoria antes del commit/PR. Ver `docs/guias/ci-cd.md`, `docs/gobernanza/security.md` y ADR-011/013. Los comandos completos están en `AGENTS.md`.
