@@ -73,7 +73,10 @@ Comportamiento:
 
 - Portal a `document.body`, posicionamiento con `getBoundingClientRect` y colisiones.
 - Cierre con `Escape` y click fuera.
-- Navegación con `ArrowUp`/`ArrowDown`/`Home`/`End`.
+- Roving tabindex (patrón APG de menú): un solo `menuitem` habilitado es tabbable (`tabIndex=0`) y el resto usa `tabIndex=-1`; con el menú cerrado no quedan stops residuales.
+- Navegación con `ArrowUp`/`ArrowDown` (con wrap, saltando deshabilitados), `Home`/`End` y type-ahead por primera letra (cicla entre coincidencias, ignora acentos y el foco queda en el último si no hay más).
+- `ArrowUp` en el trigger abre el menú con el foco en el último item; `ArrowDown` (y click/Enter/Space), en el primero.
+- `Escape` y activar un `Item` cierran el menú y devuelven el foco al trigger; `Tab`/`Shift+Tab` cierran y continúan la navegación desde el trigger.
 - `role="menu"` / `role="menuitem"`; checkbox y radio usan `menuitemcheckbox` / `menuitemradio` con `aria-checked`.
 - `Trigger` requiere `aria-label` obligatorio (accesibilidad).
 - `Select` nativo oculto en modo combobox usa `role="presentation"` para evitar violaciones de axe.

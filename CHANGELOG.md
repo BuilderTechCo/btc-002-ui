@@ -7,6 +7,28 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.5.9] — Borrador (sin publicar)
+
+> `0.5.8` → `0.5.9` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible de accesibilidad de teclado en DropdownMenu y Tooltip (issue #76, R-034).
+
+### Corregido
+
+- **DropdownMenu — patrón APG de menú completo**: roving tabindex (un solo `menuitem` habilitado tabbable; con el menú cerrado no quedan stops residuales), navegación con `ArrowUp`/`ArrowDown` con wrap saltando deshabilitados, `Home`/`End` y type-ahead por primera letra que cicla entre coincidencias, salta deshabilitados e ignora acentos. `ArrowUp` en el trigger abre con el foco en el último item y `ArrowDown` en el primero. `Escape` y activar un `Item` cierran el menú y restauran el foco al trigger; `Tab`/`Shift+Tab` cierran el menú y continúan la navegación desde el trigger. Los `CheckboxItem`/`RadioItem` conservan el foco y el roving tras alternar su estado.
+- **Tooltip — contrato de trigger focuseable**: el trigger debe ser focuseable por teclado (`<button>`, `<a href>`, un campo o `tabIndex={0}`); si no lo es (p. ej. un `span` sin tabindex, un enlace sin `href`, texto suelto o un control deshabilitado), el componente emite un aviso `console.warn` en desarrollo y el tooltip no es alcanzable con Tab. Con un trigger focuseable, el comportamiento anterior se conserva (apertura con foco tras `delayMs`, cierre con blur/`Escape`, `aria-describedby` fusionado).
+
+### Cambiado
+
+- **Storybook 10.6.9 → 11.0.7** (solo dependencias de desarrollo; los 7 paquetes `@storybook/*` y `storybook` fijados exactos a `11.0.7`, alineados con `eslint-plugin-storybook@11.0.7` ya vigente): se retira `globalTypes.defaultValue` de `.storybook/preview.tsx` (API eliminada en SB 11; el valor inicial del tema ya vive en `initialGlobals`) y el flag `--no-open` del script `storybook` (retirado en SB 11, que ya no abre el navegador por defecto). Se incluye el nuevo `.storybook/storybook.lock` que genera Storybook 11. Sin cambios de API pública ni de componentes.
+
+### Verificación
+
+- `pnpm quality:verify` ✅ (976 tests unit/integration en 71 archivos, typecheck, lint y `check:design` sin violaciones); `pnpm test:static` ✅ (build, contratos de exports/componentes, CVD, docs 7/7 y security-hardening 10/10).
+- `pnpm test:storybook` ✅ (735 tests en 65 archivos, con auditoría axe por story: trigger/menu conservan nombre y estado `aria-expanded`/`aria-checked`); `pnpm build:storybook` ✅ con Storybook 11.0.7; `pnpm test:coverage` ✅ (92.4% de líneas, 84.73% de ramas; umbral 80%).
+- `pnpm test:consumer` ✅ (69 exports JS + 2 CSS y Next.js 16.5.1); `pnpm size-limit` ✅ (componentes 110.86/130 kB, JS total 121.57/150 kB gzip).
+- `pnpm test:visual` ✅ 728/728 en 8 proyectos con Storybook 11.0.7 (corrida completa 720 + spec de ErrorState regenerado y reverificado 8/8: SB 11 ya no inyecta acciones `on*` por `argTypesRegex`, así que la story Default de ErrorState ya no muestra los botones «Reintentar/Descartar» que la baseline local de SB 10 incluía).
+
+---
+
 ## [0.5.8] — Borrador (sin publicar)
 
 > `0.5.7` → `0.5.8` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible de accesibilidad en Dialog/Drawer y actualización compatible del grupo de dependencias de desarrollo.

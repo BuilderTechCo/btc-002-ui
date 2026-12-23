@@ -22,7 +22,7 @@ sidebar_label: 'Arquitectura — @buildertechco/ui'
 | **Regresión visual**                 | Playwright: 4 viewports × 2 temas = 8 proyectos; baselines locales ignoradas + smoke en CI. ADR-006 / ADR-010                                                        |
 | **Pipeline CI/CD**                   | GitHub Actions: 6 jobs (calidad, stories, build & size, smoke visual, auditoría, OSV) + CodeQL + release manual atestado. ADR-011 / ADR-013                          |
 | **Validación visual**                | `check:design`: 12 reglas + guardarraíl anti-lógica-de-negocio. ADR-007                                                                                              |
-| **Catálogo vivo**                    | Storybook 10.6.9 con controles, a11y y component tests. ADR-009                                                                                                      |
+| **Catálogo vivo**                    | Storybook 11.0.7 con controles, a11y y component tests. ADR-009                                                                                                      |
 
 ---
 

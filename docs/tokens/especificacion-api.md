@@ -1005,7 +1005,10 @@ Comportamiento:
 
 - Portal a `document.body`, posicionamiento con `getBoundingClientRect` y colisiones.
 - Cierre con `Escape` y click fuera.
-- Navegación con `ArrowUp`/`ArrowDown`/`Home`/`End`.
+- Roving tabindex (patrón APG de menú): un solo `menuitem` habilitado es tabbable (`tabIndex=0`) y el resto usa `tabIndex=-1`; con el menú cerrado no quedan stops residuales.
+- Navegación con `ArrowUp`/`ArrowDown` (con wrap, saltando deshabilitados), `Home`/`End` y type-ahead por primera letra (cicla entre coincidencias e ignora acentos).
+- `ArrowUp` en el trigger abre el menú con el foco en el último item; `ArrowDown` (y click/Enter/Space), en el primero.
+- `Escape` y activar un `Item` cierran el menú y devuelven el foco al trigger; `Tab`/`Shift+Tab` cierran y continúan la navegación desde el trigger.
 - `role="menu"` / `role="menuitem"`; checkbox y radio usan `menuitemcheckbox` / `menuitemradio` con `aria-checked`.
 - `Trigger` requiere `aria-label` obligatorio (accesibilidad).
 - `Select` nativo oculto en modo combobox usa `role="presentation"` para evitar violaciones de axe.
@@ -1078,58 +1081,58 @@ Los estilos se importan desde CSS usando `@buildertechco/ui/styles/globals.css` 
 
 ## 5. Notas transversales de accesibilidad
 
-| Componente        | Semántica / teclado                                                                   |
-| :---------------- | :------------------------------------------------------------------------------------ |
-| `Button`          | `<button>` nativo; `loading` lo deshabilita                                           |
-| `Dialog`          | `role="dialog"`, `aria-modal`, focus trap, `Escape`, restauración de foco             |
-| `Select`          | `<select>` nativo o combobox/listbox con `aria-activedescendant`                      |
-| `Table`           | `<th scope="col">`, `<button>` de orden, `aria-sort`, checkboxes etiquetados          |
-| `NavLink`         | `<a>` con `aria-current="page"` cuando `active`                                       |
-| `Badge` removible | Botón interno con `aria-label="Eliminar"`                                             |
-| `TextField`       | `label` asociado, `aria-invalid`, `aria-describedby`, toggle de password              |
-| `Toast`           | `role="alert"`, `aria-live="polite"`, cierre etiquetado                               |
-| `DropdownMenu`    | `role="menu"`, `menuitem`/`menuitemcheckbox`/`menuitemradio`, flechas/Home/End/Escape |
-| `Separator`       | `role="separator"` o `none` si es decorativo                                          |
-| `Label`           | `<label>` con `htmlFor`; asterisco `aria-hidden`                                      |
+| Componente        | Semántica / teclado                                                                                                     |
+| :---------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| `Button`          | `<button>` nativo; `loading` lo deshabilita                                                                             |
+| `Dialog`          | `role="dialog"`, `aria-modal`, focus trap, `Escape`, restauración de foco                                               |
+| `Select`          | `<select>` nativo o combobox/listbox con `aria-activedescendant`                                                        |
+| `Table`           | `<th scope="col">`, `<button>` de orden, `aria-sort`, checkboxes etiquetados                                            |
+| `NavLink`         | `<a>` con `aria-current="page"` cuando `active`                                                                         |
+| `Badge` removible | Botón interno con `aria-label="Eliminar"`                                                                               |
+| `TextField`       | `label` asociado, `aria-invalid`, `aria-describedby`, toggle de password                                                |
+| `Toast`           | `role="alert"`, `aria-live="polite"`, cierre etiquetado                                                                 |
+| `DropdownMenu`    | `role="menu"`, `menuitem`/`menuitemcheckbox`/`menuitemradio`, roving tabindex, flechas/Home/End, type-ahead, Escape/Tab |
+| `Separator`       | `role="separator"` o `none` si es decorativo                                                                            |
+| `Label`           | `<label>` con `htmlFor`; asterisco `aria-hidden`                                                                        |
 
 ## Ampliación 0.4.0 — 32 componentes nuevos
 
 Todos se importan desde el barrel (`@buildertechco/ui`) y desde su sub-ruta (`@buildertechco/ui/<kebab>`). La especificación completa (props, tipos, ejemplos y accesibilidad) vive en `website/docs/componentes/<kebab>.md`; cada uno incluye tests de comportamiento, stories con axe y spec visual.
 
-| Componente             | Sub-ruta          | API esencial                                                                                                                   |
-| :--------------------- | :---------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| `Heading`              | `heading`         | `level` (1-6, 2), `size`, `align`, `weight`, `truncate`                                                                        |
-| `Paragraph`            | `paragraph`       | `size` (body-l/body/control/caption), `muted`, `align`                                                                         |
-| `Text`                 | `text`            | polimórfico `as` (span/strong/em/code/small/label), `size`, `weight`, `muted`                                                  |
-| `Box`                  | `box`             | `as`, `padding`/`paddingX`/`paddingY`, `radius`, `elevation`, `background`, `border`                                           |
-| `Container`            | `container`       | `maxWidth` (sm/md/lg/xl/full), `centered`, `padding`                                                                           |
-| `List`                 | `list`            | `ordered`, `spacing`, `marker`                                                                                                 |
-| `Image`                | `image`           | `alt` obligatorio, `fit`, `ratio`, `roundedCorners`, `caption`                                                                 |
-| `Avatar`               | `avatar`          | `name`/`src`, `size` (xs-xl), `shape` (circle/square), fallback a iniciales                                                    |
-| `Kpi`                  | `kpi`             | `label`, `value`, `delta`/`deltaDirection`, `hint`, `size`                                                                     |
-| `TextArea`             | `textarea`        | patrón TextField: `label`, `helpText`, `error`/`errorMessage`, `size`, `resize`, `showCount`                                   |
-| `Checkbox`             | `checkbox`        | `label`, `description`, `indeterminate`, `onCheckedChange`, `error`                                                            |
-| `Switch`               | `switch`          | `role="switch"`, controlado/no controlado, `size` (sm/md/lg), `label`                                                          |
-| `Radio` / `RadioGroup` | `radio`           | `Radio` (item) + `RadioGroup` (`value`, `onValueChange`, orientación, error); compound `Radio.Group`                           |
-| `NumberField`          | `number-field`    | `type="number"` + steppers, `onValueChange(number                                                                              | undefined)` |
-| `PasswordField`        | `password-field`  | `showToggle` (`aria-pressed`), `showRequirements`, `onValueChange`                                                             |
-| `PhoneField`           | `phone-field`     | `type="tel"`, `countryCode` visual, `onValueChange`                                                                            |
-| `Slider`               | `slider`          | `input[type=range]` nativo, `min/max/step`, `onValueChange`, `showValue`                                                       |
-| `FileUpload`           | `file-upload`     | dropzone (`Enter`/`Space`/drag), `maxFiles`/`maxSizeBytes`, `onFilesChange`, lista con quitar                                  |
-| `LinkButton`           | `link-button`     | `<a>` con las variantes/tamaños de Button, `external`                                                                          |
-| `DownloadButton`       | `download-button` | `<a download>`, `variant` (primary/outline/ghost), icono download                                                              |
-| `ButtonGroup`          | `button-group`    | botones unidos (sin gap); **border y radius en el contenedor padre** con separadores `divide-*`; `orientation`, `role="group"` |
-| `Tabs`                 | `tabs`            | compound `Tabs.List/Tab/Panel`, roving tabindex, flechas/Home/End, controlado                                                  |
-| `Breadcrumbs`          | `breadcrumbs`     | `items`, `aria-current="page"`, `maxItems` con colapso                                                                         |
-| `Pagination`           | `pagination`      | `page`/`pageCount`, `onPageChange`, elipsis por `siblingCount`, `aria-current`                                                 |
-| `Sidebar`              | `sidebar`         | `aside>nav`, `collapsed` (`w-btc-sidebar-collapsed`), `label`                                                                  |
-| `Steps`                | `steps`           | `steps`, `current`, completado/actual/pendiente, `clickable` + `onStepClick`                                                   |
-| `Progress`             | `progress`        | `role="progressbar"`, determinado/indeterminado, `variant`, `size`, `showValue`                                                |
-| `Alert`                | `alert`           | `role="alert"`/`"status"`, 5 variantes con paleta de estado, `dismissible`, `action`                                           |
-| `StatusNetwork`        | `status-network`  | `role="status"`, `status` (operational/degraded/outage/maintenance)                                                            |
-| `Tooltip`              | `tooltip`         | `role="tooltip"` + `aria-describedby`, 4 lados, `delayMs`, controlado; sin portal                                              |
-| `Accordion`            | `accordion`       | compound `Item/Trigger/Content`, `type` (single/multiple), `collapsible`                                                       |
-| `Drawer`               | `drawer`          | portal a `document.body`, 4 lados, `size`, Escape/overlay, `aria-modal`, fondo `inert`, focus trap y restauración              |
+| Componente             | Sub-ruta          | API esencial                                                                                                                           |
+| :--------------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| `Heading`              | `heading`         | `level` (1-6, 2), `size`, `align`, `weight`, `truncate`                                                                                |
+| `Paragraph`            | `paragraph`       | `size` (body-l/body/control/caption), `muted`, `align`                                                                                 |
+| `Text`                 | `text`            | polimórfico `as` (span/strong/em/code/small/label), `size`, `weight`, `muted`                                                          |
+| `Box`                  | `box`             | `as`, `padding`/`paddingX`/`paddingY`, `radius`, `elevation`, `background`, `border`                                                   |
+| `Container`            | `container`       | `maxWidth` (sm/md/lg/xl/full), `centered`, `padding`                                                                                   |
+| `List`                 | `list`            | `ordered`, `spacing`, `marker`                                                                                                         |
+| `Image`                | `image`           | `alt` obligatorio, `fit`, `ratio`, `roundedCorners`, `caption`                                                                         |
+| `Avatar`               | `avatar`          | `name`/`src`, `size` (xs-xl), `shape` (circle/square), fallback a iniciales                                                            |
+| `Kpi`                  | `kpi`             | `label`, `value`, `delta`/`deltaDirection`, `hint`, `size`                                                                             |
+| `TextArea`             | `textarea`        | patrón TextField: `label`, `helpText`, `error`/`errorMessage`, `size`, `resize`, `showCount`                                           |
+| `Checkbox`             | `checkbox`        | `label`, `description`, `indeterminate`, `onCheckedChange`, `error`                                                                    |
+| `Switch`               | `switch`          | `role="switch"`, controlado/no controlado, `size` (sm/md/lg), `label`                                                                  |
+| `Radio` / `RadioGroup` | `radio`           | `Radio` (item) + `RadioGroup` (`value`, `onValueChange`, orientación, error); compound `Radio.Group`                                   |
+| `NumberField`          | `number-field`    | `type="number"` + steppers, `onValueChange(number                                                                                      | undefined)` |
+| `PasswordField`        | `password-field`  | `showToggle` (`aria-pressed`), `showRequirements`, `onValueChange`                                                                     |
+| `PhoneField`           | `phone-field`     | `type="tel"`, `countryCode` visual, `onValueChange`                                                                                    |
+| `Slider`               | `slider`          | `input[type=range]` nativo, `min/max/step`, `onValueChange`, `showValue`                                                               |
+| `FileUpload`           | `file-upload`     | dropzone (`Enter`/`Space`/drag), `maxFiles`/`maxSizeBytes`, `onFilesChange`, lista con quitar                                          |
+| `LinkButton`           | `link-button`     | `<a>` con las variantes/tamaños de Button, `external`                                                                                  |
+| `DownloadButton`       | `download-button` | `<a download>`, `variant` (primary/outline/ghost), icono download                                                                      |
+| `ButtonGroup`          | `button-group`    | botones unidos (sin gap); **border y radius en el contenedor padre** con separadores `divide-*`; `orientation`, `role="group"`         |
+| `Tabs`                 | `tabs`            | compound `Tabs.List/Tab/Panel`, roving tabindex, flechas/Home/End, controlado                                                          |
+| `Breadcrumbs`          | `breadcrumbs`     | `items`, `aria-current="page"`, `maxItems` con colapso                                                                                 |
+| `Pagination`           | `pagination`      | `page`/`pageCount`, `onPageChange`, elipsis por `siblingCount`, `aria-current`                                                         |
+| `Sidebar`              | `sidebar`         | `aside>nav`, `collapsed` (`w-btc-sidebar-collapsed`), `label`                                                                          |
+| `Steps`                | `steps`           | `steps`, `current`, completado/actual/pendiente, `clickable` + `onStepClick`                                                           |
+| `Progress`             | `progress`        | `role="progressbar"`, determinado/indeterminado, `variant`, `size`, `showValue`                                                        |
+| `Alert`                | `alert`           | `role="alert"`/`"status"`, 5 variantes con paleta de estado, `dismissible`, `action`                                                   |
+| `StatusNetwork`        | `status-network`  | `role="status"`, `status` (operational/degraded/outage/maintenance)                                                                    |
+| `Tooltip`              | `tooltip`         | `role="tooltip"` + `aria-describedby`, 4 lados, `delayMs`, controlado; trigger focuseable por teclado (aviso en dev si no); sin portal |
+| `Accordion`            | `accordion`       | compound `Item/Trigger/Content`, `type` (single/multiple), `collapsible`                                                               |
+| `Drawer`               | `drawer`          | portal a `document.body`, 4 lados, `size`, Escape/overlay, `aria-modal`, fondo `inert`, focus trap y restauración                      |
 
 ### Deuda conocida
 
