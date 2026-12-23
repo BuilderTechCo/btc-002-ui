@@ -1,5 +1,7 @@
+import { useState, type ReactNode } from 'react';
 import { describe, expect, vi, beforeEach, afterEach, test } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import DropdownMenu from './dropdown-menu';
 
 describe('dropdownMenu', () => {
@@ -11,6 +13,17 @@ describe('dropdownMenu', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
+
+  function renderMenu(items: ReactNode) {
+    return render(
+      <DropdownMenu>
+        <DropdownMenu.Trigger aria-label='Open Menu'>
+          Open Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>{items}</DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+  }
 
   test('renderiza trigger y contenido al abrir', () => {
     render(
@@ -644,5 +657,297 @@ describe('dropdownMenu', () => {
     expect(DropdownMenu.RadioItem).toBeDefined();
     expect(DropdownMenu.Separator).toBeDefined();
     expect(DropdownMenu.Label).toBeDefined();
+  });
+
+  test('roving tabindex: un solo item habilitado en 0 al abrir y ninguno con el menú cerrado', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Beta</DropdownMenu.Item>
+        <DropdownMenu.Item>Gamma</DropdownMenu.Item>
+      </>,
+    );
+
+    // Cerrado: sin stops residuales (los items no están montados)
+    expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+
+    const alpha = screen.getByRole('menuitem', { name: /alpha/i });
+    await waitFor(() => expect(alpha).toHaveFocus());
+    expect(alpha).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('menuitem', { name: /gamma/i })).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
+    expect(screen.getByRole('menuitem', { name: /beta/i })).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
+    expect(screen.getByRole('button', { name: /open menu/i })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  });
+
+  test('las flechas ArrowDown/ArrowUp recorren los items con wrap y saltan los deshabilitados', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Beta</DropdownMenu.Item>
+        <DropdownMenu.Item>Gamma</DropdownMenu.Item>
+        <DropdownMenu.Item>Delta</DropdownMenu.Item>
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const alpha = screen.getByRole('menuitem', { name: /alpha/i });
+    await waitFor(() => expect(alpha).toHaveFocus());
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /gamma/i })).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /delta/i })).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(alpha).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowUp}');
+    expect(screen.getByRole('menuitem', { name: /delta/i })).toHaveFocus();
+    expect(screen.getByRole('menuitem', { name: /delta/i })).toHaveAttribute(
+      'tabindex',
+      '0',
+    );
+    expect(alpha).toHaveAttribute('tabindex', '-1');
+  });
+
+  test('con Home y End se llega al primer y último item habilitado', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+        <DropdownMenu.Item>Beta</DropdownMenu.Item>
+        <DropdownMenu.Item>Gamma</DropdownMenu.Item>
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const alpha = screen.getByRole('menuitem', { name: /alpha/i });
+    await waitFor(() => expect(alpha).toHaveFocus());
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /beta/i })).toHaveFocus();
+
+    await userEvent.keyboard('{End}');
+    expect(screen.getByRole('menuitem', { name: /gamma/i })).toHaveFocus();
+
+    await userEvent.keyboard('{Home}');
+    expect(alpha).toHaveFocus();
+  });
+
+  test('type-ahead por primera letra cicla entre coincidencias y salta deshabilitados', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Apple</DropdownMenu.Item>
+        <DropdownMenu.Item>Apricot</DropdownMenu.Item>
+        <DropdownMenu.Item>Banana</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Blueberry</DropdownMenu.Item>
+        <DropdownMenu.Item>Cherry</DropdownMenu.Item>
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    const apple = screen.getByRole('menuitem', { name: /apple/i });
+    await waitFor(() => expect(apple).toHaveFocus());
+
+    await userEvent.keyboard('a');
+    expect(screen.getByRole('menuitem', { name: /apricot/i })).toHaveFocus();
+
+    await userEvent.keyboard('a');
+    expect(apple).toHaveFocus();
+
+    await userEvent.keyboard('b');
+    const banana = screen.getByRole('menuitem', { name: /banana/i });
+    expect(banana).toHaveFocus();
+
+    // La única "b" habilitada es Banana: Blueberry (disabled) se salta
+    await userEvent.keyboard('b');
+    expect(banana).toHaveFocus();
+
+    await userEvent.keyboard('x');
+    expect(banana).toHaveFocus();
+
+    await userEvent.keyboard('{Control>}b{/Control}');
+    expect(banana).toHaveFocus();
+  });
+
+  test('type-ahead normaliza acentos al buscar por primera letra', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Beta</DropdownMenu.Item>
+        <DropdownMenu.Item>Ámbar</DropdownMenu.Item>
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /beta/i })).toHaveFocus(),
+    );
+
+    await userEvent.keyboard('a');
+    expect(screen.getByRole('menuitem', { name: /ámbar/i })).toHaveFocus();
+  });
+
+  test('con ArrowUp en el trigger abre con foco en el último item y con ArrowDown en el primero', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+        <DropdownMenu.Item>Beta</DropdownMenu.Item>
+        <DropdownMenu.Item>Gamma</DropdownMenu.Item>
+      </>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /open menu/i });
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowUp' });
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /gamma/i })).toHaveFocus(),
+    );
+
+    fireEvent.keyDown(trigger, { key: 'Escape' });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+  });
+
+  test('con Tab se cierra el menú y el foco pasa al siguiente control; con Shift+Tab, al anterior', async () => {
+    render(
+      <>
+        <button type='button'>Before</button>
+        <DropdownMenu>
+          <DropdownMenu.Trigger aria-label='Open Menu'>
+            Open Menu
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Content>
+            <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+            <DropdownMenu.Item>Beta</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+        <button type='button'>After</button>
+      </>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /open menu/i });
+    fireEvent.click(trigger);
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+
+    await userEvent.tab();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /after/i })).toHaveFocus();
+
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+
+    await userEvent.tab({ shift: true });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /before/i })).toHaveFocus();
+  });
+
+  test('con Enter se activa el item enfocado sin Tab intermedio y el foco vuelve al trigger', async () => {
+    const onSelect = vi.fn();
+    render(
+      <DropdownMenu>
+        <DropdownMenu.Trigger aria-label='Open Menu'>
+          Open Menu
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+          <DropdownMenu.Item onSelect={onSelect}>Gamma</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open menu/i })).toHaveFocus();
+  });
+
+  test('con Escape desde un item se cierra el menú y el foco vuelve al trigger', async () => {
+    renderMenu(
+      <>
+        <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+        <DropdownMenu.Item>Beta</DropdownMenu.Item>
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open menu/i })).toHaveFocus();
+  });
+
+  test('el checkbox alterna con teclado y conserva foco y roving tras el cambio de estado', async () => {
+    function StatefulMenu() {
+      const [checked, setChecked] = useState(false);
+      return (
+        <DropdownMenu>
+          <DropdownMenu.Trigger aria-label='Open Menu'>
+            Open Menu
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Content>
+            <DropdownMenu.Item>Alpha</DropdownMenu.Item>
+            <DropdownMenu.CheckboxItem
+              value='active'
+              checked={checked}
+              onCheckedChange={setChecked}
+            >
+              Active
+            </DropdownMenu.CheckboxItem>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      );
+    }
+
+    render(<StatefulMenu />);
+
+    fireEvent.click(screen.getByRole('button', { name: /open menu/i }));
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveFocus(),
+    );
+
+    await userEvent.keyboard('{ArrowDown}');
+    const checkbox = screen.getByRole('menuitemcheckbox', {
+      name: /active/i,
+    });
+    expect(checkbox).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    expect(checkbox).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    expect(checkbox).toHaveFocus();
+    expect(checkbox).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('menuitem', { name: /alpha/i })).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
   });
 });

@@ -31,12 +31,41 @@ import type {
 } from './dropdown-menu.types';
 import { dropdownMenuStyles } from './dropdown-menu.styles';
 
+type MenuFocusTarget = 'first' | 'last';
+
 interface DropdownMenuContextValue {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  onOpenChange: (open: boolean, focusTarget?: MenuFocusTarget) => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
   contentId: string;
+  focusTargetRef: React.RefObject<MenuFocusTarget>;
+}
+
+const menuItemSelector = '[role^="menuitem"]:not([disabled])';
+
+function getEnabledMenuItems(container: HTMLElement | null): HTMLElement[] {
+  return Array.from(
+    container?.querySelectorAll<HTMLElement>(menuItemSelector) ?? [],
+  );
+}
+
+function setRovingTabIndex(items: HTMLElement[], active: HTMLElement): void {
+  for (const item of items) {
+    item.tabIndex = item === active ? 0 : -1;
+  }
+}
+
+function focusMenuItem(items: HTMLElement[], target: HTMLElement): void {
+  setRovingTabIndex(items, target);
+  target.focus();
+}
+
+function normalizeForTypeAhead(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }
 
 const DropdownMenuContext = createContext<DropdownMenuContextValue | null>(
@@ -47,9 +76,14 @@ function DropdownMenuRoot({ children, onOpenChange }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const focusTargetRef = useRef<MenuFocusTarget>('first');
   const contentId = useId();
 
-  function handleOpenChange(nextOpen: boolean) {
+  function handleOpenChange(
+    nextOpen: boolean,
+    focusTarget: MenuFocusTarget = 'first',
+  ) {
+    focusTargetRef.current = focusTarget;
     setOpen(nextOpen);
     onOpenChange?.(nextOpen);
   }
@@ -60,6 +94,7 @@ function DropdownMenuRoot({ children, onOpenChange }: DropdownMenuProps) {
     triggerRef,
     contentRef,
     contentId,
+    focusTargetRef,
   };
 
   return (
@@ -126,9 +161,12 @@ export const DropdownMenuTrigger = forwardRef<
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (event.defaultPrevented) return;
-          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          if (event.key === 'ArrowDown') {
             event.preventDefault();
-            onOpenChange(true);
+            onOpenChange(true, 'first');
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            onOpenChange(true, 'last');
           }
         }}
         className={clsx(dropdownMenuStyles.trigger, className)}
@@ -156,14 +194,23 @@ export const DropdownMenuContent = forwardRef<
       sideOffset = 4,
       avoidCollisions = true,
       className = '',
+      onFocusCapture,
       ...props
     },
     ref,
   ) => {
     const resolvedPlacement = placement ?? align ?? 'start';
-    const { open, onOpenChange, contentRef, triggerRef, contentId } =
-      useDropdownMenu();
+    const {
+      open,
+      onOpenChange,
+      contentRef,
+      triggerRef,
+      contentId,
+      focusTargetRef,
+    } = useDropdownMenu();
     const [mounted, setMounted] = useState(false);
+    const onOpenChangeRef = useRef(onOpenChange);
+    onOpenChangeRef.current = onOpenChange;
 
     useEffect(() => {
       setMounted(true);
@@ -284,9 +331,12 @@ export const DropdownMenuContent = forwardRef<
       if (!open) return;
 
       const focusFrame = window.requestAnimationFrame(() => {
-        contentRef.current
-          ?.querySelector<HTMLElement>('[role^="menuitem"]:not([disabled])')
-          ?.focus();
+        const items = getEnabledMenuItems(contentRef.current);
+        const target =
+          focusTargetRef.current === 'last'
+            ? items[items.length - 1]
+            : items[0];
+        if (target) focusMenuItem(items, target);
       });
 
       const handlePointerDown = (event: PointerEvent) => {
@@ -297,41 +347,85 @@ export const DropdownMenuContent = forwardRef<
         ) {
           return;
         }
-        onOpenChange(false);
+        onOpenChangeRef.current(false);
       };
 
       const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Escape') {
           event.preventDefault();
-          onOpenChange(false);
+          onOpenChangeRef.current(false);
           triggerRef.current?.focus();
           return;
         }
 
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        const container = contentRef.current;
+        const activeElement = document.activeElement;
+        const focusInMenu = Boolean(
+          container &&
+          (container.contains(activeElement) ||
+            activeElement === triggerRef.current),
+        );
+        if (!focusInMenu) return;
+
+        if (event.key === 'Tab') {
+          // Sin preventDefault: el foco vuelve al trigger y el Tab nativo
+          // continúa hasta el siguiente control (o el anterior con Shift).
+          onOpenChangeRef.current(false);
+          triggerRef.current?.focus();
           return;
         }
 
-        const items = Array.from(
-          contentRef.current?.querySelectorAll<HTMLElement>(
-            '[role^="menuitem"]:not([disabled])',
-          ) ?? [],
-        );
+        const items = getEnabledMenuItems(container);
         if (items.length === 0) return;
 
-        event.preventDefault();
-        const activeIndex = items.indexOf(
-          document.activeElement as HTMLElement,
-        );
+        const activeIndex = items.indexOf(activeElement as HTMLElement);
+        const lastIndex = items.length - 1;
 
         if (event.key === 'Home') {
-          items[0]?.focus();
+          event.preventDefault();
+          focusMenuItem(items, items[0] as HTMLElement);
         } else if (event.key === 'End') {
-          items[items.length - 1]?.focus();
+          event.preventDefault();
+          focusMenuItem(items, items[lastIndex] as HTMLElement);
         } else if (event.key === 'ArrowDown') {
-          items[(activeIndex + 1 + items.length) % items.length]?.focus();
-        } else {
-          items[(activeIndex - 1 + items.length) % items.length]?.focus();
+          event.preventDefault();
+          focusMenuItem(
+            items,
+            items[
+              (activeIndex + 1 + items.length) % items.length
+            ] as HTMLElement,
+          );
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          focusMenuItem(
+            items,
+            items[
+              activeIndex <= 0 ? lastIndex : activeIndex - 1
+            ] as HTMLElement,
+          );
+        } else if (
+          event.key.length === 1 &&
+          event.key !== ' ' &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          // Type-ahead APG: siguiente item (con wrap) cuya etiqueta empieza
+          // por la tecla; repetir la tecla cicla entre coincidencias.
+          const letter = normalizeForTypeAhead(event.key);
+          for (let offset = 1; offset <= items.length; offset++) {
+            const candidate = items[
+              (activeIndex + offset + items.length) % items.length
+            ] as HTMLElement;
+            const label = normalizeForTypeAhead(
+              candidate.textContent?.trim() ?? '',
+            );
+            if (label.startsWith(letter)) {
+              event.preventDefault();
+              focusMenuItem(items, candidate);
+              return;
+            }
+          }
         }
       };
 
@@ -343,7 +437,7 @@ export const DropdownMenuContent = forwardRef<
         document.removeEventListener('pointerdown', handlePointerDown);
         document.removeEventListener('keydown', handleKeyDown);
       };
-    }, [open, contentRef, triggerRef, onOpenChange]);
+    }, [open, contentRef, triggerRef, focusTargetRef]);
 
     if (!open || !mounted) return null;
 
@@ -363,6 +457,12 @@ export const DropdownMenuContent = forwardRef<
         role={dropdownMenuStyles.roles.menu}
         tabIndex={-1}
         className={clsx(dropdownMenuStyles.content, className)}
+        onFocusCapture={(event) => {
+          onFocusCapture?.(event);
+          const target = event.target as HTMLElement;
+          if (!target.matches(menuItemSelector)) return;
+          setRovingTabIndex(getEnabledMenuItems(contentRef.current), target);
+        }}
         {...props}
       >
         <div className={dropdownMenuStyles.contentLayout}>{children}</div>
@@ -394,12 +494,13 @@ export const DropdownMenuItem = forwardRef<
     },
     ref,
   ) => {
-    const { onOpenChange } = useDropdownMenu();
+    const { onOpenChange, triggerRef } = useDropdownMenu();
 
     function handleClick() {
       if (disabled) return;
       onSelect?.('');
       onOpenChange(false);
+      triggerRef.current?.focus();
     }
 
     return (
@@ -407,6 +508,7 @@ export const DropdownMenuItem = forwardRef<
         ref={ref}
         type='button'
         role={dropdownMenuStyles.roles.item}
+        tabIndex={-1}
         disabled={disabled}
         onClick={(event) => {
           onClick?.(event);
@@ -470,6 +572,7 @@ export const DropdownMenuCheckboxItem = forwardRef<
         ref={ref}
         type='button'
         role={dropdownMenuStyles.roles.checkboxItem}
+        tabIndex={-1}
         aria-checked={checked}
         disabled={disabled}
         onClick={(event) => {
@@ -525,6 +628,7 @@ export const DropdownMenuRadioItem = forwardRef<
         ref={ref}
         type='button'
         role={dropdownMenuStyles.roles.radioItem}
+        tabIndex={-1}
         aria-checked={checked}
         disabled={disabled}
         onClick={(event) => {
