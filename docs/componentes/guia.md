@@ -502,7 +502,7 @@ import { DropdownMenu } from '@buildertechco/ui';
 </DropdownMenu>;
 ```
 
-- Navegación con flechas, `Home`, `End` y cierre con `Escape`.
+- Navegación con flechas (wrap, salta deshabilitados), `Home`, `End` y type-ahead por primera letra; roving tabindex (un solo stop en la lista). `ArrowUp` en el trigger abre con foco en el último item. Cierre con `Escape` (restaura el foco), activación de un item o `Tab`/`Shift+Tab` (continúa desde el trigger).
 - Portal a `document.body` y posicionamiento con colisiones.
 - `DropdownMenu.Trigger` renderiza un `<button>`; no implementa `asChild`.
 
@@ -539,7 +539,8 @@ import { DropdownMenu } from '@buildertechco/ui';
 - `Select` múltiple implementa `aria-activedescendant`, chips y navegación por teclado.
 - `Table` usa `aria-sort` y botones reales en cabeceras ordenables.
 - `Toast` usa `role="alert"` y `aria-live="polite"`.
-- `DropdownMenu` usa `role="menu"` y variantes `menuitem*`.
+- `DropdownMenu` usa `role="menu"` y variantes `menuitem*`, con roving tabindex y type-ahead.
+- `Tooltip` requiere un trigger focuseable por teclado (`<button>`, `<a href>`, un campo o `tabIndex={0}`); si no lo es, avisa en desarrollo.
 
 **Contraste vigente** (0.4.0): el botón primario usa `coral-600` (`#C24229`) con texto blanco: **5.12:1** ✅ WCAG AA. Hover `coral-700` (6.61:1), pressed `coral-800` (8.95:1). Ratios y deuda en [`paleta-visual.md`](../tokens/paleta-visual.md). La ejecución histórica de axe sin `color-contrast` corresponde a la paleta anterior; axe se ejecutó con la suite de stories el 2026-11-27 (658 tests).
 
@@ -548,7 +549,7 @@ import { DropdownMenu } from '@buildertechco/ui';
 ## 7. Storybook
 
 ```bash
-pnpm storybook        # http://127.0.0.1:6006 (auto-open)
+pnpm storybook        # http://127.0.0.1:6006 (sin auto-open en SB 11)
 pnpm test:storybook   # stories en Chromium
 ```
 

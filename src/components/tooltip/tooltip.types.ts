@@ -24,7 +24,12 @@ export interface TooltipProps {
   /** Delay de apertura en ms al hacer hover o enfocar el trigger */
   delayMs?: number; // default: 200
 
-  /** Trigger del tooltip (elemento interactivo aportado por el consumidor) */
+  /**
+   * Trigger del tooltip (elemento aportado por el consumidor). Debe ser
+   * focuseable por teclado (`<button>`, `<a href>`, un campo o
+   * `tabIndex={0}`); si no lo es, el tooltip no se abre con Tab y se emite
+   * un aviso en desarrollo.
+   */
   children: ReactNode;
 
   /** Clases adicionales para el wrapper */
