@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { topProspectsStyles } from '@/lib/widgets/styles';
 import type { TopProspectsProps } from './top-prospects.types';
 
@@ -68,7 +69,14 @@ export const TopProspects = forwardRef<HTMLElement, TopProspectsProps>(
       ) : (
         <p className={topProspectsStyles.empty}>Sin prospectos</p>
       )}
-      {loading && <p className={topProspectsStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={topProspectsStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && <p className={topProspectsStyles.loading}>{retryLabel}</p>}
     </section>
   ),

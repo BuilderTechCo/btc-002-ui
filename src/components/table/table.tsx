@@ -160,9 +160,14 @@ export function Table<T = Record<string, unknown>>({
       <div
         className={clsx('overflow-x-auto', responsive && 'w-full', className)}
       >
+        <p role='status' className='sr-only'>
+          {caption ? `Cargando datos: ${caption}…` : 'Cargando datos…'}
+        </p>
         <table
+          aria-busy='true'
           className={clsx('w-full border-collapse', densityClasses[density])}
         >
+          {caption && <caption className='sr-only'>{caption}</caption>}
           <thead className={clsx(stickyHeader && 'sticky top-0 z-btc-sticky')}>
             <tr className='border-b border-btc-border-default bg-btc-surface'>
               {selectable && (

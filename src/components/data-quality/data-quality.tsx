@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { dataQualityStyles } from '@/lib/widgets/styles';
 import type { DataQualityProps } from './data-quality.types';
 
@@ -86,7 +87,14 @@ export const DataQuality = forwardRef<HTMLElement, DataQualityProps>(
           Umbral mínimo: {threshold}%
         </p>
       )}
-      {loading && <p className={dataQualityStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={dataQualityStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && <p className={dataQualityStyles.loading}>{retryLabel}</p>}
     </section>
   ),
