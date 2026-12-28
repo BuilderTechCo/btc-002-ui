@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { ResearchQueue } from './research-queue';
 
 describe('researchQueue', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<ResearchQueue loading states={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <ResearchQueue

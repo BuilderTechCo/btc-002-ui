@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { QualificationDistribution } from './qualification-distribution';
 
 describe('qualificationDistribution', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<QualificationDistribution loading levels={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(<QualificationDistribution levels={[{ level: 'A', count: 5 }]} />);
     expect(screen.getByRole('region')).toBeTruthy();

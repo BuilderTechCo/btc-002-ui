@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { ToQualify } from './to-qualify';
 
 describe('toQualify', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<ToQualify loading items={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <ToQualify

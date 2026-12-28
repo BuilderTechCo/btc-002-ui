@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { NoFollowUp } from './no-follow-up';
 
 describe('noFollowUp', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<NoFollowUp loading items={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <NoFollowUp items={[{ company: 'Acme', daysWithoutActivity: 7 }]} />,

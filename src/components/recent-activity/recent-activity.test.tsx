@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { RecentActivity } from './recent-activity';
 
 describe('recentActivity', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<RecentActivity loading events={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <RecentActivity
