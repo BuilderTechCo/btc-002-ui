@@ -63,7 +63,8 @@ Comportamiento:
 
 - Las cabeceras ordenables son `<button>` reales dentro de `<th scope="col">`; el `th` lleva `aria-sort="ascending" | "descending" | "none"`.
 - La selección usa checkboxes con estado indeterminado y `aria-label="Seleccionar todas las filas"`.
-- `caption` se renderiza como `<caption className="sr-only">`.
+- `caption` se renderiza como `<caption className="sr-only">` tanto con datos como durante la carga.
+- En loading, la tabla expone `aria-busy="true"` y una región `role="status"` polite anuncia «Cargando datos» (incluye el caption si existe).
 - `emptyState` y `loading` sustituyen el cuerpo.
 - `responsive` envuelve la tabla en un contenedor con scroll horizontal.
 

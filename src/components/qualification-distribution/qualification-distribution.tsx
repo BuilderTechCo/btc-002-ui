@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { qualificationDistributionStyles } from '@/lib/widgets/styles';
 import type { QualificationDistributionProps } from './qualification-distribution.types';
 
@@ -98,7 +99,12 @@ export const QualificationDistribution = forwardRef<
           <p className={qualificationDistributionStyles.empty}>Sin niveles</p>
         )}
         {loading && (
-          <p className={qualificationDistributionStyles.loading}>Cargando…</p>
+          <p
+            {...widgetLoadingStatusAttributes}
+            className={qualificationDistributionStyles.loading}
+          >
+            Cargando…
+          </p>
         )}
         {retryLabel && (
           <p className={qualificationDistributionStyles.loading}>

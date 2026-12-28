@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { prospectCardStyles } from '@/lib/widgets/styles';
 import type { ProspectCardProps } from './prospect-card.types';
 
@@ -100,7 +101,14 @@ export const ProspectCard = forwardRef<HTMLElement, ProspectCardProps>(
       ) : (
         <p className={prospectCardStyles.empty}>Sin prospecto</p>
       )}
-      {loading && <p className={prospectCardStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={prospectCardStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && <p className={prospectCardStyles.meta}>{retryLabel}</p>}
     </section>
   ),

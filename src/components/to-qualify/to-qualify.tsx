@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { toQualifyStyles } from '@/lib/widgets/styles';
 import type { ToQualifyProps } from './to-qualify.types';
 
@@ -77,7 +78,14 @@ export const ToQualify = forwardRef<HTMLElement, ToQualifyProps>(
       ) : (
         <p className={toQualifyStyles.empty}>Sin prospectos por calificar</p>
       )}
-      {loading && <p className={toQualifyStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={toQualifyStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && <p className={toQualifyStyles.loading}>{retryLabel}</p>}
       {href && items.length > limit && (
         <a

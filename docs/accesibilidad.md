@@ -169,7 +169,7 @@ pnpm test:storybook
 | Dialog/Modal            | Primer elemento enfocable al abrir → último al cerrar (return focus al trigger) |
 | Drawer (mobile sidebar) | Igual que dialog                                                                |
 | Popover/Menu            | Primer item → Escape cierra y retorna al trigger                                |
-| Toast                   | No trapa foco; solo anuncia via `aria-live`                                     |
+| Toast                   | `role="status"` polite; pausa auto-cierre con hover/foco, no trapa foco         |
 
 ---
 
@@ -250,12 +250,7 @@ pnpm test:storybook
   <nav role="navigation" aria-label="Principal"><!-- Sidebar --></nav>
   <main id="main" role="main"><!-- Contenido --></main>
   <footer role="contentinfo"><!-- Footer --></footer>
-  <div
-    id="btc-toast-container"
-    role="region"
-    aria-label="Notificaciones"
-    aria-live="polite"
-  ></div>
+  <div id="btc-toast-container" role="region" aria-label="Notificaciones"></div>
 </body>
 ```
 
@@ -272,6 +267,8 @@ H1 — Título de página (uno por vista)
 
 ### ARIA Patterns por Componente
 
+Los estados `loading` de los 11 widgets de dominio exponen `role="status"` con el anuncio «Cargando…».
+
 | Componente | Role                           | Estados ARIA                                              | Keyboard                                         |
 | ---------- | ------------------------------ | --------------------------------------------------------- | ------------------------------------------------ |
 | Button     | `button` nativo                | `aria-pressed`, `aria-expanded`, `aria-disabled`          | Enter, Space                                     |
@@ -284,8 +281,8 @@ H1 — Título de página (uno por vista)
 | Dialog     | `dialog` + `aria-modal="true"` | `aria-labelledby`, `aria-describedby`                     | Trap, Escape                                     |
 | Menu       | `menu` + `menuitem`            | `aria-expanded` en trigger                                | Arrows, Home/End, type-ahead, Escape, Enter, Tab |
 | Tooltip    | `tooltip`                      | `aria-describedby` en trigger                             | Hover/Focus (trigger focuseable)                 |
-| Toast      | `status`/`alert`               | `aria-live="polite"/"assertive"`                          | No focus                                         |
-| Table      | `table` nativo                 | `scope="col/row"`, `aria-label` en wrapper                | Tab en wrapper                                   |
+| Toast      | `status`                       | `aria-atomic="true"` (polite implícito)                   | No focus; auto-cierre pausa hover/focus          |
+| Table      | `table` nativo                 | `scope="col/row"`, `caption`, `aria-busy` durante carga   | Tab en wrapper                                   |
 | Accordion  | `region` + `button`            | `aria-expanded`, `aria-controls`                          | Enter, Space                                     |
 
 ---

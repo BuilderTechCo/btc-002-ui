@@ -12,7 +12,7 @@ Objetivo: WCAG 2.2 AA. La verificación se apoya en el addon de axe de Storybook
 - Todos los controles son navegables con `Tab` y activables con `Enter`/`Space`.
 - `:focus-visible` usa `--btc-focus-ring-*`; nunca se elimina sin alternativa.
 - `Dialog` gestiona foco, `Escape` y retorno al disparador; `DropdownMenu` implementa el patrón APG de menú (roving tabindex, flechas/Home/End, type-ahead, `Escape` restaura el foco y `Tab` cierra); `Tooltip` abre con el foco de su trigger y cierra con `Escape` o blur.
-- `ToastViewport` usa una región aria-live para anuncios.
+- `Toast` usa un único `role="status"` (polite implícito) y pausa el auto-cierre durante hover o foco-within. Las ramas loading de los 11 widgets de dominio y de `Table` se anuncian con `role="status"`; `Table` además expone `aria-busy="true"` y conserva su caption.
 
 ## Contraste
 

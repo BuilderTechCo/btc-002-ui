@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { researchQueueStyles } from '@/lib/widgets/styles';
 import type { ResearchQueueProps } from './research-queue.types';
 
@@ -88,7 +89,14 @@ export const ResearchQueue = forwardRef<HTMLElement, ResearchQueueProps>(
       ) : (
         <p className={researchQueueStyles.empty}>Sin estados</p>
       )}
-      {loading && <p className={researchQueueStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={researchQueueStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && (
         <p className={researchQueueStyles.loading}>{retryLabel}</p>
       )}

@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { discoverySourcesStyles } from '@/lib/widgets/styles';
 import type { DiscoverySourcesProps } from './discovery-sources.types';
 
@@ -80,7 +81,14 @@ export const DiscoverySources = forwardRef<HTMLElement, DiscoverySourcesProps>(
         {otherLabel && !loading && (
           <p className={discoverySourcesStyles.other}>{otherLabel}</p>
         )}
-        {loading && <p className={discoverySourcesStyles.loading}>Cargando…</p>}
+        {loading && (
+          <p
+            {...widgetLoadingStatusAttributes}
+            className={discoverySourcesStyles.loading}
+          >
+            Cargando…
+          </p>
+        )}
         {retryLabel && (
           <p className={discoverySourcesStyles.loading}>{retryLabel}</p>
         )}

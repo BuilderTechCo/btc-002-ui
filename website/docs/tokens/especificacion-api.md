@@ -396,8 +396,8 @@ Comportamiento:
 
 - Las cabeceras ordenables son `<button>` reales dentro de `<th scope="col">`; el `th` lleva `aria-sort="ascending" | "descending" | "none"`.
 - La selección usa checkboxes con estado indeterminado y `aria-label="Seleccionar todas las filas"`.
-- `caption` se renderiza como `<caption className="sr-only">`.
-- `emptyState` y `loading` sustituyen el cuerpo.
+- `caption` se renderiza como `<caption className="sr-only">` en las ramas de datos y carga.
+- Durante loading, la tabla expone `aria-busy="true"` y anuncia «Cargando datos» con una región `role="status"` polite; el caption se conserva como nombre accesible.
 - `responsive` envuelve la tabla en un contenedor con scroll horizontal.
 
 ```tsx
@@ -825,9 +825,10 @@ interface ToastProps extends HTMLAttributes<HTMLDivElement> {
 }
 ```
 
-- `role="alert"`, `aria-live="polite"`, `aria-atomic="true"`.
+- Único contrato live: `role="status"` + `aria-atomic="true"`; `status` implica polite y no se duplica `aria-live` ni se combina con `alert`.
+- El auto-cierre se pausa durante hover o foco-within y se reanuda con el tiempo restante (duration default: 5000 ms; 0: sin auto-cierre).
 - El botón de cierre tiene `aria-label="Cerrar notificación"`.
-- La acción se renderiza como enlace subrayado.
+- La acción se renderiza como botón subrayado.
 - Normalmente no se monta a mano: se usa `ToastProvider` + `useToast`.
 
 ### 3.2 ToastProvider
@@ -1083,19 +1084,19 @@ Los estilos se importan desde CSS usando `@buildertechco/ui/styles/globals.css` 
 
 ## 5. Notas transversales de accesibilidad
 
-| Componente        | Semántica / teclado                                                                   |
-| :---------------- | :------------------------------------------------------------------------------------ |
-| `Button`          | `<button>` nativo; `loading` lo deshabilita                                           |
-| `Dialog`          | `role="dialog"`, `aria-modal`, focus trap, `Escape`, restauración de foco             |
-| `Select`          | `<select>` nativo o combobox/listbox con `aria-activedescendant`                      |
-| `Table`           | `<th scope="col">`, `<button>` de orden, `aria-sort`, checkboxes etiquetados          |
-| `NavLink`         | `<a>` con `aria-current="page"` cuando `active`                                       |
-| `Badge` removible | Botón interno con `aria-label="Eliminar"`                                             |
-| `TextField`       | `label` asociado, `aria-invalid`, `aria-describedby`, toggle de password              |
-| `Toast`           | `role="alert"`, `aria-live="polite"`, cierre etiquetado                               |
-| `DropdownMenu`    | `role="menu"`, `menuitem`/`menuitemcheckbox`/`menuitemradio`, flechas/Home/End/Escape |
-| `Separator`       | `role="separator"` o `none` si es decorativo                                          |
-| `Label`           | `<label>` con `htmlFor`; asterisco `aria-hidden`                                      |
+| Componente        | Semántica / teclado                                                                                         |
+| :---------------- | :---------------------------------------------------------------------------------------------------------- |
+| `Button`          | `<button>` nativo; `loading` lo deshabilita                                                                 |
+| `Dialog`          | `role="dialog"`, `aria-modal`, focus trap, `Escape`, restauración de foco                                   |
+| `Select`          | `<select>` nativo o combobox/listbox con `aria-activedescendant`                                            |
+| `Table`           | `<th scope="col">`, `<button>` de orden, `aria-sort`, checkboxes; loading con `aria-busy` y `role="status"` |
+| `NavLink`         | `<a>` con `aria-current="page"` cuando `active`                                                             |
+| `Badge` removible | Botón interno con `aria-label="Eliminar"`                                                                   |
+| `TextField`       | `label` asociado, `aria-invalid`, `aria-describedby`, toggle de password                                    |
+| `Toast`           | `role="status"` (polite implícito), cierre etiquetado; auto-cierre pausa con hover/foco                     |
+| `DropdownMenu`    | `role="menu"`, `menuitem`/`menuitemcheckbox`/`menuitemradio`, flechas/Home/End/Escape                       |
+| `Separator`       | `role="separator"` o `none` si es decorativo                                                                |
+| `Label`           | `<label>` con `htmlFor`; asterisco `aria-hidden`                                                            |
 
 ## Ampliación 0.4.0 — 32 componentes nuevos
 

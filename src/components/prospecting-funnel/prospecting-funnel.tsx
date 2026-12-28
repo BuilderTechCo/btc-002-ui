@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { prospectingFunnelStyles } from '@/lib/widgets/styles';
 import type { ProspectingFunnelProps } from './prospecting-funnel.types';
 
@@ -69,7 +70,12 @@ export const ProspectingFunnel = forwardRef<
           <p className={prospectingFunnelStyles.empty}>Sin etapas</p>
         )}
         {loading && (
-          <p className={prospectingFunnelStyles.loading}>Cargando…</p>
+          <p
+            {...widgetLoadingStatusAttributes}
+            className={prospectingFunnelStyles.loading}
+          >
+            Cargando…
+          </p>
         )}
         {retryLabel && (
           <p className={prospectingFunnelStyles.loading}>{retryLabel}</p>

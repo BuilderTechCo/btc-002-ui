@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { recentActivityStyles } from '@/lib/widgets/styles';
 import type { RecentActivityProps } from './recent-activity.types';
 
@@ -147,7 +148,14 @@ export const RecentActivity = forwardRef<HTMLElement, RecentActivityProps>(
       ) : (
         <p className={recentActivityStyles.empty}>Sin actividad</p>
       )}
-      {loading && <p className={recentActivityStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={recentActivityStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && (
         <p className={recentActivityStyles.loading}>{retryLabel}</p>
       )}
