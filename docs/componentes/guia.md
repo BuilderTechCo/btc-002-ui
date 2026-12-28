@@ -537,8 +537,9 @@ import { DropdownMenu } from '@buildertechco/ui';
 - Los componentes usan HTML nativo siempre que es posible (`button`, `label`, `hr`, `table`, `select`).
 - `Dialog` implementa focus trap, `Escape`, overlay y restauración de foco.
 - `Select` múltiple implementa `aria-activedescendant`, chips y navegación por teclado.
-- `Table` usa `aria-sort` y botones reales en cabeceras ordenables.
-- `Toast` usa `role="alert"` y `aria-live="polite"`.
+- `Table` usa `aria-sort` y botones reales en cabeceras ordenables; durante la carga expone `aria-busy="true"`, conserva el caption y anuncia el estado con `role="status"`.
+- Los 11 widgets de dominio anuncian el estado `loading` con el patrón compartido `role="status"`.
+- `Toast` usa únicamente `role="status"` (polite implícito) y pausa su temporizador mientras el puntero o el foco están dentro.
 - `DropdownMenu` usa `role="menu"` y variantes `menuitem*`, con roving tabindex y type-ahead.
 - `Tooltip` requiere un trigger focuseable por teclado (`<button>`, `<a href>`, un campo o `tabIndex={0}`); si no lo es, avisa en desarrollo.
 

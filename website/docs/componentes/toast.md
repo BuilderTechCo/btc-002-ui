@@ -42,9 +42,10 @@ interface ToastProps extends HTMLAttributes<HTMLDivElement> {
 }
 ```
 
-- `role="alert"`, `aria-live="polite"`, `aria-atomic="true"`.
+- Usa un único contrato polite: `role="status"` con `aria-atomic="true"`; `status` ya implica `aria-live="polite"`, por lo que no se duplica `aria-live` ni se combina con `role="alert"`.
+- El auto-cierre (5000 ms por defecto; `duration={0}` lo desactiva) se pausa mientras el puntero o el foco están dentro del toast y reanuda con el tiempo restante.
 - El botón de cierre tiene `aria-label="Cerrar notificación"` y target mínimo de 24×24 CSS px (WCAG 2.5.8 AA).
-- La acción se renderiza como enlace subrayado.
+- La acción se renderiza como un botón subrayado.
 - Normalmente no se monta a mano: se usa `ToastProvider` + `useToast`.
 
 ## Accesibilidad

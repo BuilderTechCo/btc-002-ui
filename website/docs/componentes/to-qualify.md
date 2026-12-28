@@ -25,7 +25,7 @@ Consulta `to-qualify.types.ts` para las props exactas. Todos los datos son aport
 
 ## Accesibilidad
 
-Renderiza un `section` con `aria-label`; los datos se muestran como texto y listas semánticas.
+Renderiza un `section` con `aria-label`; los datos se muestran como texto y listas semánticas. El estado `loading` se anuncia mediante una región `role="status"` polite.
 
 ## Comportamiento responsive
 
