@@ -61,7 +61,7 @@ describe('toast (direct)', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
     expect(screen.getByText('Test Title')).toBeInTheDocument();
     expect(screen.getByText('Test message')).toBeInTheDocument();
   });
@@ -90,7 +90,7 @@ describe('toast (direct)', () => {
         />,
       );
 
-      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeInTheDocument();
       unmount();
     });
   });
@@ -107,7 +107,7 @@ describe('toast (direct)', () => {
       />,
     );
 
-    const toast = screen.getByRole('alert');
+    const toast = screen.getByRole('status');
     expect(toast).toHaveClass('bg-btc-success-bg');
     expect(toast).toHaveClass('border-btc-success/20');
   });
@@ -124,7 +124,7 @@ describe('toast (direct)', () => {
       />,
     );
 
-    const toast = screen.getByRole('alert');
+    const toast = screen.getByRole('status');
     expect(toast).toHaveClass('bg-btc-error-bg');
     expect(toast).toHaveClass('border-btc-error/20');
   });
@@ -221,13 +221,96 @@ describe('toast (direct)', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(5000);
     });
 
     expect(onClose).toHaveBeenCalledWith('auto-1');
+  });
+
+  test('pauses on hover and resumes with only the remaining duration', () => {
+    const onClose = vi.fn();
+    render(
+      <Toast
+        id='hover-pause-1'
+        title='Hover pause'
+        duration={5000}
+        onClose={onClose}
+        variantStyle={variantStyles.neutral}
+      />,
+    );
+
+    const toast = screen.getByRole('status');
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    fireEvent.pointerEnter(toast);
+
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.pointerLeave(toast);
+    act(() => {
+      vi.advanceTimersByTime(2999);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(onClose).toHaveBeenCalledWith('hover-pause-1');
+  });
+
+  test('pauses while keyboard focus is within the toast and resumes on blur', () => {
+    const onClose = vi.fn();
+    render(
+      <>
+        <Toast
+          id='focus-pause-1'
+          title='Focus pause'
+          duration={5000}
+          action={{ label: 'Undo', onClick: vi.fn() }}
+          onClose={onClose}
+          variantStyle={variantStyles.neutral}
+        />
+        <button type='button'>Outside</button>
+      </>,
+    );
+
+    const actionButton = screen.getByRole('button', { name: 'Undo' });
+    const closeButton = screen.getByRole('button', {
+      name: /cerrar notificación/i,
+    });
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    fireEvent.focusIn(actionButton);
+    act(() => {
+      vi.advanceTimersByTime(6000);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.focusOut(actionButton, { relatedTarget: closeButton });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.focusOut(closeButton, {
+      relatedTarget: screen.getByRole('button', { name: 'Outside' }),
+    });
+    act(() => {
+      vi.advanceTimersByTime(2999);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(onClose).toHaveBeenCalledWith('focus-pause-1');
   });
 
   test('does not auto-dismiss when duration is 0', () => {
@@ -242,14 +325,14 @@ describe('toast (direct)', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(10000);
     });
 
     expect(onClose).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   test('clears timer on unmount', () => {
@@ -311,7 +394,7 @@ describe('toast (direct)', () => {
     );
 
     // Icon is present when variant is rendered
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 });
 
@@ -530,7 +613,7 @@ describe('toast accessibility', () => {
     vi.restoreAllMocks();
   });
 
-  test('has role="alert"', () => {
+  test('uses a polite status role without an assertive alert role', () => {
     render(
       <Toast
         id='a11y-1'
@@ -540,20 +623,23 @@ describe('toast accessibility', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  test('has aria-live="polite"', () => {
+  test('relies on the implicit polite live setting of role=status', () => {
     render(
       <Toast
         id='a11y-2'
-        title='Alert'
+        title='Status'
         onClose={vi.fn()}
         variantStyle={variantStyles.neutral}
       />,
     );
 
-    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'polite');
+    const toast = screen.getByRole('status');
+    expect(toast).not.toHaveAttribute('aria-live');
+    expect(toast).toHaveAttribute('aria-atomic', 'true');
   });
 
   test('has aria-label on dismiss button', () => {

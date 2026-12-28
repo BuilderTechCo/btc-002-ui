@@ -7,6 +7,25 @@ y el proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [0.6.0] — Borrador (sin publicar)
+
+> `0.5.9` → `0.6.0` (**minor**, según `docs/gobernanza/versionado.md`): incorpora comportamiento accesible compatible nuevo en Toast, Table y 11 widgets (issue #77, R-019/R-033).
+
+### Corregido
+
+- **Toast**: usa solo `role="status"` (anuncio polite implícito; sin `role="alert"` ni `aria-live` redundante). Pausa el auto-cierre al pasar el puntero o mientras el foco está dentro y reanuda con el tiempo restante, sin extender la duración.
+- **Widgets de dominio**: los estados de carga de ProspectCard, ProspectingFunnel, ResearchQueue, ToQualify, TopProspects, RecentActivity, DiscoverySources, DataQuality, QualificationDistribution, NoFollowUp y ActiveOrganization usan una región `role="status"` del patrón compartido.
+- **Table**: la rama loading establece `aria-busy="true"`, conserva el `caption` accesible y anuncia «Cargando datos» mediante una región polite.
+
+### Verificación
+
+- `pnpm format:check` ✅; `pnpm quality:verify` ✅ (990 tests unit/integration, typecheck, lint, `check:design` 0 violaciones); `pnpm test:coverage` ✅ (92.57% líneas, 85.36% ramas).
+- `pnpm test:static` ✅ (contratos/build, CVD 4/4, docs 7/7, security-hardening 10/10); `pnpm test:storybook` ✅ (735 tests en 65 archivos, axe); `pnpm test:consumer` ✅ (69 exports JS + 2 CSS, Next.js 16.5.1); `pnpm build`, `pnpm build:storybook`, `pnpm build:docs` y `pnpm size-limit` ✅ (componentes 111.76/130 kB, JS total 122.59/150 kB gzip).
+- `pnpm test:visual` ✅ 728/728 en 8 proyectos; no se actualizaron snapshots.
+- Prueba manual con lector de pantalla: **NO EVALUABLE**; no se probó un par navegador+AT en esta sesión. Axe/DOM verifican roles y estados, no el anuncio real de voz.
+
+---
+
 ## [0.5.9] — Borrador (sin publicar)
 
 > `0.5.8` → `0.5.9` (**patch**, según `docs/gobernanza/versionado.md`): corrección compatible de accesibilidad de teclado en DropdownMenu y Tooltip (issue #76, R-034).

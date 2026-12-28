@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { activeOrganizationStyles } from '@/lib/widgets/styles';
 import type { ActiveOrganizationProps } from './active-organization.types';
 
@@ -86,7 +87,14 @@ export const ActiveOrganization = forwardRef<
       ) : (
         <p className={activeOrganizationStyles.empty}>Sin organización</p>
       )}
-      {loading && <p className={activeOrganizationStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={activeOrganizationStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && (
         <p className={activeOrganizationStyles.loading}>{retryLabel}</p>
       )}

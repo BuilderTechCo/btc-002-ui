@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { TopProspects } from './top-prospects';
 
 describe('topProspects', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<TopProspects loading items={[]} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <TopProspects

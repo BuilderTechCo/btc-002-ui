@@ -8,6 +8,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type HTMLAttributes,
   type ReactNode,
@@ -254,22 +255,75 @@ function Toast({
 }: ToastProps & { variantStyle?: ToastStyle }) {
   const resolvedVariant = resolveToastVariant(tone, legacyVariant);
   const resolvedStyle = variantStyle ?? variantStyles[resolvedVariant];
+  const toastRef = useRef<HTMLDivElement>(null);
+  const [pointerInside, setPointerInside] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const isPaused = pointerInside || focusWithin;
+  const remainingDurationRef = useRef(duration);
+  const timerStartedAtRef = useRef<number | null>(null);
+  const dismissCallbackRef = useRef(onDismiss ?? onClose);
+  dismissCallbackRef.current = onDismiss ?? onClose;
 
   useEffect(() => {
-    if (duration > 0) {
-      const timer = window.setTimeout(
-        () => (onDismiss ?? onClose)?.(id),
-        duration,
-      );
-      return () => window.clearTimeout(timer);
-    }
-  }, [id, duration, onClose, onDismiss]);
+    remainingDurationRef.current = duration;
+  }, [id, duration]);
+
+  useEffect(() => {
+    if (!(duration > 0) || isPaused) return;
+
+    timerStartedAtRef.current = Date.now();
+    const timer = window.setTimeout(
+      () => {
+        remainingDurationRef.current = 0;
+        timerStartedAtRef.current = null;
+        dismissCallbackRef.current?.(id);
+      },
+      Math.max(0, remainingDurationRef.current),
+    );
+
+    return () => {
+      window.clearTimeout(timer);
+      if (timerStartedAtRef.current !== null) {
+        remainingDurationRef.current = Math.max(
+          0,
+          remainingDurationRef.current -
+            (Date.now() - timerStartedAtRef.current),
+        );
+        timerStartedAtRef.current = null;
+      }
+    };
+  }, [id, duration, isPaused]);
+
+  useEffect(() => {
+    const toast = toastRef.current;
+    if (!toast) return;
+
+    const handlePointerEnter = () => setPointerInside(true);
+    const handlePointerLeave = () => setPointerInside(false);
+    const handleFocusIn = () => setFocusWithin(true);
+    const handleFocusOut = (event: FocusEvent) => {
+      const nextTarget = event.relatedTarget;
+      if (!(nextTarget instanceof Node) || !toast.contains(nextTarget)) {
+        setFocusWithin(false);
+      }
+    };
+
+    toast.addEventListener('pointerenter', handlePointerEnter);
+    toast.addEventListener('pointerleave', handlePointerLeave);
+    toast.addEventListener('focusin', handleFocusIn);
+    toast.addEventListener('focusout', handleFocusOut);
+
+    return () => {
+      toast.removeEventListener('pointerenter', handlePointerEnter);
+      toast.removeEventListener('pointerleave', handlePointerLeave);
+      toast.removeEventListener('focusin', handleFocusIn);
+      toast.removeEventListener('focusout', handleFocusOut);
+    };
+  }, []);
 
   return (
     <div
-      role='alert'
-      aria-live='polite'
-      aria-atomic='true'
+      ref={toastRef}
       className={clsx(
         'flex w-full items-start gap-btc-3',
         'rounded-btc-lg border p-btc-4 shadow-btc-4',
@@ -279,6 +333,9 @@ function Toast({
         className,
       )}
       {...props}
+      role='status'
+      aria-live={undefined}
+      aria-atomic='true'
     >
       <div
         className={clsx(

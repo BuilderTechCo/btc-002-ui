@@ -99,6 +99,23 @@ describe('table', () => {
     expect(screen.getByRole('table')).toBeInTheDocument();
   });
 
+  test('loading exposes a busy table, preserves its caption and announces the status', () => {
+    render(
+      <Table
+        columns={columns}
+        data={data}
+        rowKey='id'
+        loading
+        loadingRows={3}
+        caption='Usuarios'
+      />,
+    );
+
+    const table = screen.getByRole('table', { name: 'Usuarios' });
+    expect(table).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando datos');
+  });
+
   test('handles row selection when selectable', () => {
     const onSelectionChange = vi.fn();
     render(

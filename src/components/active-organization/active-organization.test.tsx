@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { ActiveOrganization } from './active-organization';
 
 describe('activeOrganization', () => {
+  test('anuncia el estado de carga mediante una región status', () => {
+    render(<ActiveOrganization loading />);
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
   test('renderiza los datos recibidos', () => {
     render(
       <ActiveOrganization

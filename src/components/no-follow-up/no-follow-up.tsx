@@ -4,6 +4,7 @@
 
 import { forwardRef } from 'react';
 import { clsx } from '@/lib/classnames';
+import { widgetLoadingStatusAttributes } from '@/lib/widgets/loading-status';
 import { noFollowUpStyles } from '@/lib/widgets/styles';
 import type { NoFollowUpProps } from './no-follow-up.types';
 
@@ -75,7 +76,14 @@ export const NoFollowUp = forwardRef<HTMLElement, NoFollowUpProps>(
       ) : (
         <p className={noFollowUpStyles.empty}>Sin prospectos pendientes</p>
       )}
-      {loading && <p className={noFollowUpStyles.loading}>Cargando…</p>}
+      {loading && (
+        <p
+          {...widgetLoadingStatusAttributes}
+          className={noFollowUpStyles.loading}
+        >
+          Cargando…
+        </p>
+      )}
       {retryLabel && <p className={noFollowUpStyles.loading}>{retryLabel}</p>}
       {href && (
         <a
